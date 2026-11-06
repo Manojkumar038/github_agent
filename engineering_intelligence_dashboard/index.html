@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Engineering Intelligence Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Engineering Intelligence Dashboard home">
+        <span class="brand-mark" aria-hidden="true">EI</span>
+        <span>Engineering Intelligence</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="new-analysis" class="button button-secondary" type="button" hidden>New analysis</button>
+        <button id="download-report" class="button button-secondary" type="button" hidden>Download report</button>
+        <label class="button button-primary file-button" for="report-file">Open saved report</label>
+      </div>
+      <input id="report-file" type="file" accept=".json,application/json" hidden>
+    </header>
+
+    <main id="app-main">
+      <section id="analyzer" class="analyzer-shell">
+        <div class="analyzer-copy">
+          <p class="eyebrow">DELIVERY HEALTH · ENGINEERING ANALYTICS</p>
+          <h1>Understand how your<br><span>engineering team delivers.</span></h1>
+          <p class="intro-copy">Enter a GitHub repository. The agent will collect available evidence, analyze it, and build your dashboard.</p>
+          <form id="analysis-form" class="analysis-form">
+            <label for="repository-url">GitHub repository</label>
+            <div class="repository-input-wrap">
+              <span aria-hidden="true">github.com/</span>
+              <input id="repository-url" name="repository_url" type="text" required
+                placeholder="owner/repository or https://github.com/owner/repository"
+                autocomplete="url" spellcheck="false">
+              <button id="analyze-button" class="button button-primary" type="submit">
+                <span>Analyze repository</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="privacy-note">The app runs locally. Your repository URL and analysis context are sent to the configured AI provider; the GitHub token stays on this machine and is used only for GitHub API requests. A project CSV is used only when its repository matches.</p>
+          </form>
+          <p id="load-error" class="load-error" role="alert" hidden></p>
+        </div>
+        <div class="analyzer-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-outer"></div>
+          <div class="visual-orbit orbit-inner"></div>
+          <div class="visual-center"><span class="brand-mark">EI</span></div>
+          <span class="visual-node node-repo">Repository</span>
+          <span class="visual-node node-code">Commits</span>
+          <span class="visual-node node-flow">Delivery</span>
+          <span class="visual-node node-signal">Insights</span>
+        </div>
+      </section>
+
+      <section id="progress-panel" class="progress-panel" aria-live="polite" hidden>
+        <div class="progress-orb"><span></span></div>
+        <div class="progress-copy">
+          <p class="eyebrow">AGENT ANALYSIS IN PROGRESS</p>
+          <h2 id="progress-title">Connecting to your repository</h2>
+          <p id="progress-message">Preparing the analysis…</p>
+          <ol id="analysis-steps" class="analysis-steps">
+            <li data-step="agent"><span></span>Start the analysis agent</li>
+            <li data-step="sources"><span></span>Check schema and matching project data</li>
+            <li data-step="github"><span></span>Collect live GitHub evidence</li>
+            <li data-step="pull_requests"><span></span>Inspect pull-request lifecycle</li>
+            <li data-step="repair"><span></span>Validate report format and retry if needed</li>
+            <li data-step="complete"><span></span>Validate and build the dashboard</li>
+          </ol>
+          <button id="cancel-analysis" class="button button-secondary" type="button">Cancel analysis</button>
+        </div>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div id="summary"></div>
+        <div class="toolbar">
+          <label class="search-control">
+            <span>Filter features</span>
+            <input id="feature-search" type="search" placeholder="Search by name or key">
+          </label>
+          <label class="search-control">
+            <span>Insight severity</span>
+            <select id="severity-filter">
+              <option value="all">All severities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="info">Info</option>
+            </select>
+          </label>
+          <span id="repository-label" class="repository-label"></span>
+        </div>
+        <div id="dashboard-sections"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

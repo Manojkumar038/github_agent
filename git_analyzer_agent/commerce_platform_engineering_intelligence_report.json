@@ -1,0 +1,76 @@
+{
+  "report_title": "ENGINEERING INTELLIGENCE REPORT",
+  "repository_name": "Commerce Platform",
+  "repository_type": "Synthetic Repository",
+  "analysis_mode": "simulation",
+  "sections": {
+    "lead_time_overview": {
+      "initial_production_delivery": {
+        "value": "15d 5h",
+        "definition": "Initial delivery: first implementation commit to first successful production deployment."
+      },
+      "features_analyzed": 7
+    },
+    "feature_lead_times": [
+      {
+        "feature": "Initial application",
+        "lead_time": "15d 5h"
+      },
+      {
+        "feature": "Catalog search",
+        "lead_time": "5d 4h"
+      },
+      {
+        "feature": "Shopping cart API",
+        "lead_time": "12d 5h"
+      },
+      {
+        "feature": "Payment retry",
+        "lead_time": "17d 4h"
+      },
+      {
+        "feature": "Order history",
+        "lead_time": "7d 4h"
+      },
+      {
+        "feature": "Checkout observability",
+        "lead_time": "9d 4h"
+      },
+      {
+        "feature": "Payment hotfix",
+        "lead_time": "3h 41m"
+      }
+    ],
+    "feature_lead_time_definition": "Feature lead time is measured from the earliest linked commit to the first successful production deployment.",
+    "delivery_lifecycle": {
+      "development_to_pr_merge": "10d 22h 40m",
+      "dev_deployment_to_test_deployment": "19h 48m",
+      "test_deployment_to_production": "3d 4h 44m"
+    },
+    "bottlenecks_detected": [
+      {
+        "title": "Code rework — Shopping cart",
+        "details": "Revert, failed test, corrective commits, and review feedback indicate repeated implementation changes."
+      },
+      {
+        "title": "Review delay — Checkout observability",
+        "details": "PR waited 72 hours for its first review."
+      },
+      {
+        "title": "Pipeline configuration — Payments",
+        "details": "Test deployment failed because PAYMENT_PROVIDER_URL was missing; the subsequent attempt succeeded."
+      },
+      {
+        "title": "Change approval — Production",
+        "details": "ServiceNow change request took 44h 30m from submission to approval."
+      }
+    ],
+    "recommended_actions": [
+      "Reduce PR review waiting time through reviewer assignment and escalation.",
+      "Add regression tests earlier for complex features.",
+      "Validate required environment secrets before deployment.",
+      "Track ServiceNow approval time separately from engineering time."
+    ],
+    "disclaimer": "Generated from synthetic GitHub, Jira, and ServiceNow data. Findings are evidence-based signals, not individual developer performance scores."
+  }
+}

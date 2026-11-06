@@ -9,10 +9,24 @@ from git_analyzer_agent.analysis.repository_data_extractor import (
     _build_environment_summary,
     _deployment_matches_feature_branch,
     _summarize_branch_human_commits,
+    _is_probable_feature_branch,
     calculate_pull_request_lifecycle,
     days_between,
 )
-from git_analyzer_agent.github_report_generator import hours_to_days
+from git_analyzer_agent.github_report_generator import (
+    hours_to_days,
+    is_probable_feature_branch,
+)
+import tools.commits as github_commits
+
+
+def test_environment_and_backup_branches_are_not_features():
+    for branch in ("promotion/dev", "promotion/test", "promotion/prod", "backup/old"):
+        assert not _is_probable_feature_branch(branch, "main")
+        assert not is_probable_feature_branch(branch, "main")
+
+    assert _is_probable_feature_branch("feature/transfer", "main")
+    assert is_probable_feature_branch("feature/transfer", "main")
 
 
 def test_hours_to_days_round_trip():
@@ -114,3 +128,50 @@ def test_pull_request_lifecycle_leaves_unavailable_timings_none():
     assert lifecycle["created_to_first_review_hours"] is None
     assert lifecycle["approval_to_merge_hours"] is None
     assert lifecycle["created_to_merge_hours"] is None
+
+
+def test_get_github_commits_fetches_all_pages(monkeypatch):
+    pages = [
+        [
+            {
+                "sha": f"commit-{index}",
+                "commit": {
+                    "message": f"message {index}",
+                    "author": {"name": "Alice", "email": "alice@example.com", "date": "2026-01-01T00:00:00Z"},
+                    "committer": {"date": "2026-01-01T00:00:00Z"},
+                },
+                "html_url": f"https://github.com/example/repo/commit/{index}",
+                "parents": [],
+            }
+            for index in range(100)
+        ],
+        [
+            {
+                "sha": f"commit-{index}",
+                "commit": {
+                    "message": f"message {index}",
+                    "author": {"name": "Alice", "email": "alice@example.com", "date": "2026-01-01T00:00:00Z"},
+                    "committer": {"date": "2026-01-01T00:00:00Z"},
+                },
+                "html_url": f"https://github.com/example/repo/commit/{index}",
+                "parents": [],
+            }
+            for index in range(100, 102)
+        ],
+    ]
+    requested_endpoints = []
+
+    def fake_github_get(endpoint):
+        requested_endpoints.append(endpoint)
+        return pages.pop(0)
+
+    monkeypatch.setattr(github_commits, "github_get", fake_github_get)
+
+    result = github_commits.get_github_commits("example", "repo", "main")
+
+    assert result["commit_count"] == 102
+    assert [commit["sha"] for commit in result["commits"][-2:]] == ["commit-100", "commit-101"]
+    assert requested_endpoints == [
+        "/repos/example/repo/commits?per_page=100&page=1&sha=main",
+        "/repos/example/repo/commits?per_page=100&page=2&sha=main",
+    ]

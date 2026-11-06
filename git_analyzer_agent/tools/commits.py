@@ -6,14 +6,25 @@ def get_github_commits(
     repo: str,
     branch: str | None = None,
 ) -> dict:
-    """Return commits with metadata and changed-file information."""
+    """Return all commits on a branch with metadata and changed-file information."""
 
-    endpoint = f"/repos/{owner}/{repo}/commits?per_page=100"
+    commits = []
+    page = 1
+    while True:
+        endpoint = f"/repos/{owner}/{repo}/commits?per_page=100&page={page}"
+        if branch:
+            endpoint += f"&sha={branch}"
 
-    if branch:
-        endpoint += f"&sha={branch}"
+        page_commits = github_get(endpoint)
+        if not isinstance(page_commits, list):
+            raise ValueError("GitHub commits response must be a list.")
+        if not page_commits:
+            break
 
-    commits = github_get(endpoint)
+        commits.extend(page_commits)
+        if len(page_commits) < 100:
+            break
+        page += 1
 
     results = []
 

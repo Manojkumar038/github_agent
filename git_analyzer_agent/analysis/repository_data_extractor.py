@@ -210,7 +210,9 @@ def _is_probable_feature_branch(branch_name: str, default_branch: str | None) ->
     if normalized in excluded_exact:
         return False
 
-    if normalized.startswith(("dependabot/", "renovate/", "refs/")):
+    if normalized.startswith(
+        ("backup/", "dependabot/", "promotion/", "refs/", "renovate/")
+    ):
         return False
 
     return True

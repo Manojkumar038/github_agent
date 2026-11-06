@@ -1,0 +1,2555 @@
+{
+  "dataset_metadata": {
+    "dataset_name": "commerce-platform-engineering-intelligence",
+    "dataset_version": "1.0.0",
+    "synthetic": true,
+    "description": "Small, internally consistent test dataset for GitHub engineering intelligence, lead-time analysis, bottleneck detection, Jira dependency analysis, and ServiceNow change approval analysis.",
+    "timezone": "UTC",
+    "timestamp_format": "ISO 8601 UTC",
+    "lead_time_unit": "elapsed calendar time",
+    "project": {
+      "name": "Commerce Platform",
+      "repository": "acme-demo/commerce-platform",
+      "default_branch": "main",
+      "environments": [
+        "dev",
+        "test",
+        "prod"
+      ],
+      "stack": [
+        "Node.js",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    "measurement_definitions": {
+      "initial_application_lead_time": "From the earliest recorded application implementation commit to the first successful production deployment.",
+      "feature_lead_time": "From the earliest feature-specific development commit to the first successful production deployment containing that feature.",
+      "development_duration": "Earliest feature-specific implementation commit to PR merge into the integration branch, unless a more specific development-complete event is available.",
+      "dev_to_test_duration": "Successful dev deployment to first successful test deployment for the same feature or release.",
+      "test_to_prod_duration": "Successful test deployment to first successful production deployment for the same feature or release.",
+      "review_wait": "PR marked ready for review to first submitted review, when both events are available.",
+      "approval_wait": "Time from PR ready-for-review or change request submission to the required approval event.",
+      "deployment_success": "A deployment event with status 'success'; failed or cancelled attempts do not count as successful delivery.",
+      "calendar_elapsed_time": "Use timestamp subtraction in UTC. Do not infer business hours from this dataset.",
+      "causality_rule": "Treat correlations as hypotheses unless explicit ticket, review, workflow, or change-request evidence supports the cause."
+    }
+  },
+  "contributors": [
+    {
+      "login": "maya-shah",
+      "display_name": "Maya Shah",
+      "team": "backend",
+      "role": "Software Engineer"
+    },
+    {
+      "login": "liam-chen",
+      "display_name": "Liam Chen",
+      "team": "backend",
+      "role": "Software Engineer"
+    },
+    {
+      "login": "noah-patel",
+      "display_name": "Noah Patel",
+      "team": "platform",
+      "role": "Platform Engineer"
+    },
+    {
+      "login": "sophia-reed",
+      "display_name": "Sophia Reed",
+      "team": "qa",
+      "role": "QA Engineer"
+    },
+    {
+      "login": "ethan-brooks",
+      "display_name": "Ethan Brooks",
+      "team": "reviewers",
+      "role": "Senior Engineer"
+    },
+    {
+      "login": "olivia-martin",
+      "display_name": "Olivia Martin",
+      "team": "release-management",
+      "role": "Release Manager"
+    }
+  ],
+  "branches": [
+    {
+      "name": "main",
+      "type": "protected",
+      "created_at": "2026-01-05T09:00:00Z",
+      "purpose": "Production-ready integration branch"
+    },
+    {
+      "name": "develop",
+      "type": "integration",
+      "created_at": "2026-01-05T09:05:00Z",
+      "purpose": "Development integration branch"
+    },
+    {
+      "name": "feature/initial-platform",
+      "type": "feature",
+      "created_at": "2026-01-05T09:10:00Z",
+      "deleted_at": "2026-01-20T15:00:00Z",
+      "issue_id": "COM-1"
+    },
+    {
+      "name": "feature/catalog-search",
+      "type": "feature",
+      "created_at": "2026-01-21T09:00:00Z",
+      "deleted_at": "2026-01-26T14:00:00Z",
+      "issue_id": "COM-2"
+    },
+    {
+      "name": "feature/cart-api",
+      "type": "feature",
+      "created_at": "2026-01-22T10:00:00Z",
+      "deleted_at": "2026-02-03T17:00:00Z",
+      "issue_id": "COM-3"
+    },
+    {
+      "name": "feature/payment-retry",
+      "type": "feature",
+      "created_at": "2026-01-28T09:00:00Z",
+      "deleted_at": "2026-02-14T16:00:00Z",
+      "issue_id": "COM-4"
+    },
+    {
+      "name": "feature/order-history",
+      "type": "feature",
+      "created_at": "2026-02-04T09:00:00Z",
+      "deleted_at": "2026-02-11T13:00:00Z",
+      "issue_id": "COM-5"
+    },
+    {
+      "name": "feature/checkout-observability",
+      "type": "feature",
+      "created_at": "2026-02-10T09:00:00Z",
+      "deleted_at": "2026-02-19T15:00:00Z",
+      "issue_id": "COM-6"
+    },
+    {
+      "name": "hotfix/payment-timeout",
+      "type": "hotfix",
+      "created_at": "2026-02-15T08:30:00Z",
+      "deleted_at": "2026-02-16T12:00:00Z",
+      "issue_id": "COM-7"
+    }
+  ],
+  "features": [
+    {
+      "feature_id": "FEAT-001",
+      "name": "Initial application platform",
+      "issue_id": "COM-1",
+      "branch": "feature/initial-platform",
+      "pull_request_ids": [
+        "PR-1"
+      ],
+      "commit_ids": [
+        "C-001",
+        "C-002",
+        "C-003",
+        "C-004",
+        "C-005",
+        "C-006",
+        "C-007"
+      ],
+      "first_development_at": "2026-01-05T09:20:00Z",
+      "first_dev_deployment_id": "DEP-001",
+      "first_test_deployment_id": "DEP-002",
+      "first_prod_deployment_id": "DEP-003",
+      "release_id": "REL-001"
+    },
+    {
+      "feature_id": "FEAT-002",
+      "name": "Catalog search endpoint",
+      "issue_id": "COM-2",
+      "branch": "feature/catalog-search",
+      "pull_request_ids": [
+        "PR-2"
+      ],
+      "commit_ids": [
+        "C-008",
+        "C-009",
+        "C-010",
+        "C-011",
+        "C-012"
+      ],
+      "first_development_at": "2026-01-21T09:15:00Z",
+      "first_dev_deployment_id": "DEP-004",
+      "first_test_deployment_id": "DEP-005",
+      "first_prod_deployment_id": "DEP-006",
+      "release_id": "REL-002"
+    },
+    {
+      "feature_id": "FEAT-003",
+      "name": "Shopping cart API",
+      "issue_id": "COM-3",
+      "branch": "feature/cart-api",
+      "pull_request_ids": [
+        "PR-3"
+      ],
+      "commit_ids": [
+        "C-013",
+        "C-014",
+        "C-015",
+        "C-016",
+        "C-017",
+        "C-018",
+        "C-019"
+      ],
+      "first_development_at": "2026-01-22T10:10:00Z",
+      "first_dev_deployment_id": "DEP-007",
+      "first_test_deployment_id": "DEP-008",
+      "first_prod_deployment_id": "DEP-009",
+      "release_id": "REL-003"
+    },
+    {
+      "feature_id": "FEAT-004",
+      "name": "Payment retry and idempotency",
+      "issue_id": "COM-4",
+      "branch": "feature/payment-retry",
+      "pull_request_ids": [
+        "PR-4"
+      ],
+      "commit_ids": [
+        "C-020",
+        "C-021",
+        "C-022",
+        "C-023",
+        "C-024",
+        "C-025",
+        "C-026",
+        "C-027"
+      ],
+      "first_development_at": "2026-01-28T09:10:00Z",
+      "first_dev_deployment_id": "DEP-010",
+      "first_test_deployment_id": "DEP-011",
+      "first_prod_deployment_id": "DEP-012",
+      "release_id": "REL-004"
+    },
+    {
+      "feature_id": "FEAT-005",
+      "name": "Order history endpoint",
+      "issue_id": "COM-5",
+      "branch": "feature/order-history",
+      "pull_request_ids": [
+        "PR-5"
+      ],
+      "commit_ids": [
+        "C-028",
+        "C-029",
+        "C-030",
+        "C-031"
+      ],
+      "first_development_at": "2026-02-04T09:10:00Z",
+      "first_dev_deployment_id": "DEP-013",
+      "first_test_deployment_id": "DEP-014",
+      "first_prod_deployment_id": "DEP-015",
+      "release_id": "REL-005"
+    },
+    {
+      "feature_id": "FEAT-006",
+      "name": "Checkout observability",
+      "issue_id": "COM-6",
+      "branch": "feature/checkout-observability",
+      "pull_request_ids": [
+        "PR-6"
+      ],
+      "commit_ids": [
+        "C-032",
+        "C-033",
+        "C-034",
+        "C-035",
+        "C-036"
+      ],
+      "first_development_at": "2026-02-10T09:10:00Z",
+      "first_dev_deployment_id": "DEP-016",
+      "first_test_deployment_id": "DEP-017",
+      "first_prod_deployment_id": "DEP-018",
+      "release_id": "REL-006"
+    },
+    {
+      "feature_id": "FEAT-007",
+      "name": "Payment timeout hotfix",
+      "issue_id": "COM-7",
+      "branch": "hotfix/payment-timeout",
+      "pull_request_ids": [
+        "PR-7"
+      ],
+      "commit_ids": [
+        "C-037",
+        "C-038",
+        "C-039"
+      ],
+      "first_development_at": "2026-02-15T08:35:00Z",
+      "first_dev_deployment_id": "DEP-019",
+      "first_test_deployment_id": "DEP-020",
+      "first_prod_deployment_id": "DEP-021",
+      "release_id": "REL-007"
+    }
+  ],
+  "commits": [
+    {
+      "id": "C-001",
+      "sha": "a100001",
+      "branch": "feature/initial-platform",
+      "author": "maya-shah",
+      "committed_at": "2026-01-05T09:20:00Z",
+      "message": "COM-1 scaffold Express service and TypeScript configuration",
+      "files_changed": [
+        "package.json",
+        "tsconfig.json",
+        "src/server.ts"
+      ],
+      "additions": 86,
+      "deletions": 0,
+      "parents": [],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-002",
+      "sha": "a100002",
+      "branch": "feature/initial-platform",
+      "author": "maya-shah",
+      "committed_at": "2026-01-06T11:10:00Z",
+      "message": "COM-1 add health endpoint and request logging",
+      "files_changed": [
+        "src/routes/health.ts",
+        "src/middleware/logger.ts"
+      ],
+      "additions": 54,
+      "deletions": 2,
+      "parents": [
+        "a100001"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-003",
+      "sha": "a100003",
+      "branch": "feature/initial-platform",
+      "author": "noah-patel",
+      "committed_at": "2026-01-07T14:25:00Z",
+      "message": "COM-1 add Dockerfile and container healthcheck",
+      "files_changed": [
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "additions": 39,
+      "deletions": 1,
+      "parents": [
+        "a100002"
+      ],
+      "kind": "infrastructure"
+    },
+    {
+      "id": "C-004",
+      "sha": "a100004",
+      "branch": "feature/initial-platform",
+      "author": "maya-shah",
+      "committed_at": "2026-01-09T10:45:00Z",
+      "message": "COM-1 configure PostgreSQL connection pool",
+      "files_changed": [
+        "src/db/pool.ts",
+        "src/config.ts"
+      ],
+      "additions": 61,
+      "deletions": 4,
+      "parents": [
+        "a100003"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-005",
+      "sha": "a100005",
+      "branch": "feature/initial-platform",
+      "author": "maya-shah",
+      "committed_at": "2026-01-12T16:20:00Z",
+      "message": "COM-1 fix startup failure when DATABASE_URL is absent",
+      "files_changed": [
+        "src/config.ts",
+        "src/server.ts"
+      ],
+      "additions": 18,
+      "deletions": 9,
+      "parents": [
+        "a100004"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-006",
+      "sha": "a100006",
+      "branch": "feature/initial-platform",
+      "author": "noah-patel",
+      "committed_at": "2026-01-14T13:30:00Z",
+      "message": "COM-1 add GitHub Actions build and test workflow",
+      "files_changed": [
+        ".github/workflows/ci.yml"
+      ],
+      "additions": 72,
+      "deletions": 0,
+      "parents": [
+        "a100005"
+      ],
+      "kind": "ci"
+    },
+    {
+      "id": "C-007",
+      "sha": "a100007",
+      "branch": "feature/initial-platform",
+      "author": "maya-shah",
+      "committed_at": "2026-01-15T10:00:00Z",
+      "message": "COM-1 add smoke test and deployment manifest",
+      "files_changed": [
+        "tests/health.test.ts",
+        "deploy/app.yaml"
+      ],
+      "additions": 48,
+      "deletions": 0,
+      "parents": [
+        "a100006"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-008",
+      "sha": "b200008",
+      "branch": "feature/catalog-search",
+      "author": "liam-chen",
+      "committed_at": "2026-01-21T09:15:00Z",
+      "message": "COM-2 add catalog search query handler",
+      "files_changed": [
+        "src/catalog/search.ts"
+      ],
+      "additions": 64,
+      "deletions": 0,
+      "parents": [
+        "a100007"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-009",
+      "sha": "b200009",
+      "branch": "feature/catalog-search",
+      "author": "liam-chen",
+      "committed_at": "2026-01-21T15:45:00Z",
+      "message": "COM-2 add search filters and pagination",
+      "files_changed": [
+        "src/catalog/search.ts",
+        "tests/catalog.test.ts"
+      ],
+      "additions": 49,
+      "deletions": 7,
+      "parents": [
+        "b200008"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-010",
+      "sha": "b200010",
+      "branch": "feature/catalog-search",
+      "author": "liam-chen",
+      "committed_at": "2026-01-22T10:25:00Z",
+      "message": "COM-2 fix empty query handling after failing test",
+      "files_changed": [
+        "src/catalog/search.ts",
+        "tests/catalog.test.ts"
+      ],
+      "additions": 17,
+      "deletions": 8,
+      "parents": [
+        "b200009"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-011",
+      "sha": "b200011",
+      "branch": "feature/catalog-search",
+      "author": "liam-chen",
+      "committed_at": "2026-01-22T14:40:00Z",
+      "message": "COM-2 normalize search term and correct pagination boundary",
+      "files_changed": [
+        "src/catalog/search.ts",
+        "tests/catalog.test.ts"
+      ],
+      "additions": 23,
+      "deletions": 11,
+      "parents": [
+        "b200010"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-012",
+      "sha": "b200012",
+      "branch": "feature/catalog-search",
+      "author": "liam-chen",
+      "committed_at": "2026-01-23T09:30:00Z",
+      "message": "COM-2 add regression test for empty search",
+      "files_changed": [
+        "tests/catalog.test.ts"
+      ],
+      "additions": 21,
+      "deletions": 0,
+      "parents": [
+        "b200011"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-013",
+      "sha": "c300013",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-22T10:10:00Z",
+      "message": "COM-3 introduce cart model and repository",
+      "files_changed": [
+        "src/cart/cart.model.ts",
+        "src/cart/cart.repository.ts"
+      ],
+      "additions": 91,
+      "deletions": 0,
+      "parents": [
+        "a100007"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-014",
+      "sha": "c300014",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-23T12:30:00Z",
+      "message": "COM-3 add cart create and update endpoints",
+      "files_changed": [
+        "src/cart/cart.routes.ts"
+      ],
+      "additions": 104,
+      "deletions": 3,
+      "parents": [
+        "c300013"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-015",
+      "sha": "c300015",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-25T09:00:00Z",
+      "message": "COM-3 handle duplicate item updates",
+      "files_changed": [
+        "src/cart/cart.service.ts",
+        "tests/cart.test.ts"
+      ],
+      "additions": 42,
+      "deletions": 8,
+      "parents": [
+        "c300014"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-016",
+      "sha": "c300016",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-26T16:15:00Z",
+      "message": "COM-3 revert incorrect quantity merge behavior",
+      "files_changed": [
+        "src/cart/cart.service.ts"
+      ],
+      "additions": 6,
+      "deletions": 12,
+      "parents": [
+        "c300015"
+      ],
+      "kind": "revert"
+    },
+    {
+      "id": "C-017",
+      "sha": "c300017",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-27T11:35:00Z",
+      "message": "COM-3 fix cart quantity merge and add regression coverage",
+      "files_changed": [
+        "src/cart/cart.service.ts",
+        "tests/cart.test.ts"
+      ],
+      "additions": 37,
+      "deletions": 14,
+      "parents": [
+        "c300016"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-018",
+      "sha": "c300018",
+      "branch": "feature/cart-api",
+      "author": "liam-chen",
+      "committed_at": "2026-01-28T13:20:00Z",
+      "message": "COM-3 add validation for negative quantities",
+      "files_changed": [
+        "src/cart/cart.validation.ts",
+        "tests/cart.test.ts"
+      ],
+      "additions": 33,
+      "deletions": 0,
+      "parents": [
+        "c300017"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-019",
+      "sha": "c300019",
+      "branch": "feature/cart-api",
+      "author": "maya-shah",
+      "committed_at": "2026-01-29T09:50:00Z",
+      "message": "COM-3 document cart API errors",
+      "files_changed": [
+        "docs/cart-api.md"
+      ],
+      "additions": 44,
+      "deletions": 0,
+      "parents": [
+        "c300018"
+      ],
+      "kind": "docs"
+    },
+    {
+      "id": "C-020",
+      "sha": "d400020",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-01-28T09:10:00Z",
+      "message": "COM-4 add payment retry service",
+      "files_changed": [
+        "src/payment/retry.ts"
+      ],
+      "additions": 72,
+      "deletions": 0,
+      "parents": [
+        "b200012"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-021",
+      "sha": "d400021",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-01-29T14:15:00Z",
+      "message": "COM-4 add retry backoff configuration",
+      "files_changed": [
+        "src/payment/retry.ts",
+        "src/config.ts"
+      ],
+      "additions": 35,
+      "deletions": 4,
+      "parents": [
+        "d400020"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-022",
+      "sha": "d400022",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-01-30T10:30:00Z",
+      "message": "COM-4 correct retry counter reset after timeout",
+      "files_changed": [
+        "src/payment/retry.ts",
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 24,
+      "deletions": 10,
+      "parents": [
+        "d400021"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-023",
+      "sha": "d400023",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-02-02T16:00:00Z",
+      "message": "COM-4 handle provider timeout and duplicate callback",
+      "files_changed": [
+        "src/payment/retry.ts",
+        "src/payment/webhook.ts"
+      ],
+      "additions": 46,
+      "deletions": 13,
+      "parents": [
+        "d400022"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-024",
+      "sha": "d400024",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-02-03T12:20:00Z",
+      "message": "COM-4 add idempotency key support",
+      "files_changed": [
+        "src/payment/idempotency.ts",
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 59,
+      "deletions": 0,
+      "parents": [
+        "d400023"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-025",
+      "sha": "d400025",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-02-04T15:10:00Z",
+      "message": "COM-4 fix duplicate charge scenario found in integration test",
+      "files_changed": [
+        "src/payment/idempotency.ts",
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 28,
+      "deletions": 9,
+      "parents": [
+        "d400024"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-026",
+      "sha": "d400026",
+      "branch": "feature/payment-retry",
+      "author": "ethan-brooks",
+      "committed_at": "2026-02-05T11:45:00Z",
+      "message": "COM-4 address review feedback for retry limits and logging",
+      "files_changed": [
+        "src/payment/retry.ts",
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 18,
+      "deletions": 7,
+      "parents": [
+        "d400025"
+      ],
+      "kind": "review-fix"
+    },
+    {
+      "id": "C-027",
+      "sha": "d400027",
+      "branch": "feature/payment-retry",
+      "author": "liam-chen",
+      "committed_at": "2026-02-06T09:30:00Z",
+      "message": "COM-4 add timeout and idempotency regression tests",
+      "files_changed": [
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 38,
+      "deletions": 0,
+      "parents": [
+        "d400026"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-028",
+      "sha": "e500028",
+      "branch": "feature/order-history",
+      "author": "maya-shah",
+      "committed_at": "2026-02-04T09:10:00Z",
+      "message": "COM-5 add order history query",
+      "files_changed": [
+        "src/orders/history.ts"
+      ],
+      "additions": 61,
+      "deletions": 0,
+      "parents": [
+        "c300019"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-029",
+      "sha": "e500029",
+      "branch": "feature/order-history",
+      "author": "maya-shah",
+      "committed_at": "2026-02-05T10:50:00Z",
+      "message": "COM-5 add pagination and ownership checks",
+      "files_changed": [
+        "src/orders/history.ts",
+        "tests/order-history.test.ts"
+      ],
+      "additions": 47,
+      "deletions": 2,
+      "parents": [
+        "e500028"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-030",
+      "sha": "e500030",
+      "branch": "feature/order-history",
+      "author": "maya-shah",
+      "committed_at": "2026-02-06T13:25:00Z",
+      "message": "COM-5 fix timezone boundary in order date filter",
+      "files_changed": [
+        "src/orders/history.ts",
+        "tests/order-history.test.ts"
+      ],
+      "additions": 19,
+      "deletions": 6,
+      "parents": [
+        "e500029"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-031",
+      "sha": "e500031",
+      "branch": "feature/order-history",
+      "author": "maya-shah",
+      "committed_at": "2026-02-06T16:40:00Z",
+      "message": "COM-5 add timezone boundary regression test",
+      "files_changed": [
+        "tests/order-history.test.ts"
+      ],
+      "additions": 16,
+      "deletions": 0,
+      "parents": [
+        "e500030"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-032",
+      "sha": "f600032",
+      "branch": "feature/checkout-observability",
+      "author": "noah-patel",
+      "committed_at": "2026-02-10T09:10:00Z",
+      "message": "COM-6 add checkout request correlation ID",
+      "files_changed": [
+        "src/middleware/correlation.ts"
+      ],
+      "additions": 44,
+      "deletions": 0,
+      "parents": [
+        "d400027"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-033",
+      "sha": "f600033",
+      "branch": "feature/checkout-observability",
+      "author": "noah-patel",
+      "committed_at": "2026-02-11T11:30:00Z",
+      "message": "COM-6 add structured checkout timing logs",
+      "files_changed": [
+        "src/checkout/checkout.service.ts",
+        "src/logging/checkout.ts"
+      ],
+      "additions": 73,
+      "deletions": 0,
+      "parents": [
+        "f600032"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "C-034",
+      "sha": "f600034",
+      "branch": "feature/checkout-observability",
+      "author": "noah-patel",
+      "committed_at": "2026-02-12T15:00:00Z",
+      "message": "COM-6 correct missing correlation ID on error path",
+      "files_changed": [
+        "src/middleware/correlation.ts",
+        "tests/correlation.test.ts"
+      ],
+      "additions": 21,
+      "deletions": 5,
+      "parents": [
+        "f600033"
+      ],
+      "kind": "fix"
+    },
+    {
+      "id": "C-035",
+      "sha": "f600035",
+      "branch": "feature/checkout-observability",
+      "author": "noah-patel",
+      "committed_at": "2026-02-13T10:15:00Z",
+      "message": "COM-6 add correlation ID propagation test",
+      "files_changed": [
+        "tests/correlation.test.ts"
+      ],
+      "additions": 24,
+      "deletions": 0,
+      "parents": [
+        "f600034"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-036",
+      "sha": "f600036",
+      "branch": "feature/checkout-observability",
+      "author": "noah-patel",
+      "committed_at": "2026-02-13T14:45:00Z",
+      "message": "COM-6 document log fields for support team",
+      "files_changed": [
+        "docs/observability.md"
+      ],
+      "additions": 29,
+      "deletions": 0,
+      "parents": [
+        "f600035"
+      ],
+      "kind": "docs"
+    },
+    {
+      "id": "C-037",
+      "sha": "a700037",
+      "branch": "hotfix/payment-timeout",
+      "author": "liam-chen",
+      "committed_at": "2026-02-15T08:35:00Z",
+      "message": "COM-7 handle payment provider timeout without duplicate submission",
+      "files_changed": [
+        "src/payment/retry.ts"
+      ],
+      "additions": 17,
+      "deletions": 5,
+      "parents": [
+        "d400027"
+      ],
+      "kind": "hotfix"
+    },
+    {
+      "id": "C-038",
+      "sha": "a700038",
+      "branch": "hotfix/payment-timeout",
+      "author": "liam-chen",
+      "committed_at": "2026-02-15T09:50:00Z",
+      "message": "COM-7 add timeout regression test",
+      "files_changed": [
+        "tests/payment-retry.test.ts"
+      ],
+      "additions": 22,
+      "deletions": 0,
+      "parents": [
+        "a700037"
+      ],
+      "kind": "test"
+    },
+    {
+      "id": "C-039",
+      "sha": "a700039",
+      "branch": "hotfix/payment-timeout",
+      "author": "noah-patel",
+      "committed_at": "2026-02-15T10:20:00Z",
+      "message": "COM-7 adjust production timeout configuration",
+      "files_changed": [
+        "deploy/prod.yaml"
+      ],
+      "additions": 4,
+      "deletions": 2,
+      "parents": [
+        "a700038"
+      ],
+      "kind": "config"
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": "PR-1",
+      "number": 1,
+      "title": "COM-1 Establish initial service, health endpoint, database, and deployment baseline",
+      "author": "maya-shah",
+      "head_branch": "feature/initial-platform",
+      "base_branch": "develop",
+      "created_at": "2026-01-05T10:00:00Z",
+      "ready_for_review_at": "2026-01-15T10:30:00Z",
+      "first_review_at": "2026-01-15T15:00:00Z",
+      "approved_at": "2026-01-16T10:00:00Z",
+      "merged_at": "2026-01-16T12:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-001",
+        "C-002",
+        "C-003",
+        "C-004",
+        "C-005",
+        "C-006",
+        "C-007"
+      ],
+      "changed_files": 9,
+      "additions": 378,
+      "deletions": 16,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-01-15T15:00:00Z",
+          "state": "commented",
+          "body": "Please make database configuration fail fast and include a smoke test."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-01-16T10:00:00Z",
+          "state": "approved",
+          "body": "Follow-up changes look good."
+        }
+      ],
+      "labels": [
+        "platform",
+        "initial-release"
+      ]
+    },
+    {
+      "id": "PR-2",
+      "number": 2,
+      "title": "COM-2 Add catalog search with filters and pagination",
+      "author": "liam-chen",
+      "head_branch": "feature/catalog-search",
+      "base_branch": "develop",
+      "created_at": "2026-01-21T10:00:00Z",
+      "ready_for_review_at": "2026-01-23T10:00:00Z",
+      "first_review_at": "2026-01-23T11:00:00Z",
+      "approved_at": "2026-01-23T12:00:00Z",
+      "merged_at": "2026-01-23T13:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-008",
+        "C-009",
+        "C-010",
+        "C-011",
+        "C-012"
+      ],
+      "changed_files": 3,
+      "additions": 174,
+      "deletions": 26,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-01-23T11:00:00Z",
+          "state": "commented",
+          "body": "Add a regression test for empty search terms and verify pagination boundaries."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-01-23T12:00:00Z",
+          "state": "approved",
+          "body": "Regression cases now covered."
+        }
+      ],
+      "labels": [
+        "feature",
+        "catalog"
+      ]
+    },
+    {
+      "id": "PR-3",
+      "number": 3,
+      "title": "COM-3 Add shopping cart API and quantity validation",
+      "author": "maya-shah",
+      "head_branch": "feature/cart-api",
+      "base_branch": "develop",
+      "created_at": "2026-01-22T11:00:00Z",
+      "ready_for_review_at": "2026-01-29T10:00:00Z",
+      "first_review_at": "2026-01-30T14:00:00Z",
+      "approved_at": "2026-02-02T09:00:00Z",
+      "merged_at": "2026-02-02T11:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-013",
+        "C-014",
+        "C-015",
+        "C-016",
+        "C-017",
+        "C-018",
+        "C-019"
+      ],
+      "changed_files": 8,
+      "additions": 357,
+      "deletions": 37,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-01-30T14:00:00Z",
+          "state": "changes_requested",
+          "body": "Duplicate item updates are inconsistent. Add regression coverage and verify negative quantities."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-02T09:00:00Z",
+          "state": "approved",
+          "body": "Quantity behavior and tests are now consistent."
+        }
+      ],
+      "labels": [
+        "feature",
+        "cart",
+        "rework-indicator"
+      ]
+    },
+    {
+      "id": "PR-4",
+      "number": 4,
+      "title": "COM-4 Implement payment retry and idempotency controls",
+      "author": "liam-chen",
+      "head_branch": "feature/payment-retry",
+      "base_branch": "develop",
+      "created_at": "2026-01-28T10:00:00Z",
+      "ready_for_review_at": "2026-02-06T10:00:00Z",
+      "first_review_at": "2026-02-06T11:00:00Z",
+      "approved_at": "2026-02-09T10:00:00Z",
+      "merged_at": "2026-02-09T12:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-020",
+        "C-021",
+        "C-022",
+        "C-023",
+        "C-024",
+        "C-025",
+        "C-026",
+        "C-027"
+      ],
+      "changed_files": 7,
+      "additions": 320,
+      "deletions": 43,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-06T11:00:00Z",
+          "state": "commented",
+          "body": "Please demonstrate idempotency when the provider times out after accepting a request."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-09T10:00:00Z",
+          "state": "approved",
+          "body": "Timeout and duplicate callback cases are now covered."
+        }
+      ],
+      "labels": [
+        "feature",
+        "payments",
+        "high-risk"
+      ]
+    },
+    {
+      "id": "PR-5",
+      "number": 5,
+      "title": "COM-5 Add paginated order history endpoint",
+      "author": "maya-shah",
+      "head_branch": "feature/order-history",
+      "base_branch": "develop",
+      "created_at": "2026-02-04T10:00:00Z",
+      "ready_for_review_at": "2026-02-06T17:00:00Z",
+      "first_review_at": "2026-02-07T09:00:00Z",
+      "approved_at": "2026-02-07T10:00:00Z",
+      "merged_at": "2026-02-07T11:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-028",
+        "C-029",
+        "C-030",
+        "C-031"
+      ],
+      "changed_files": 4,
+      "additions": 143,
+      "deletions": 8,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-07T09:00:00Z",
+          "state": "commented",
+          "body": "Confirm timezone behavior at date boundaries."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-07T10:00:00Z",
+          "state": "approved",
+          "body": "Boundary test added."
+        }
+      ],
+      "labels": [
+        "feature",
+        "orders"
+      ]
+    },
+    {
+      "id": "PR-6",
+      "number": 6,
+      "title": "COM-6 Add checkout correlation IDs and structured timing logs",
+      "author": "noah-patel",
+      "head_branch": "feature/checkout-observability",
+      "base_branch": "develop",
+      "created_at": "2026-02-10T10:00:00Z",
+      "ready_for_review_at": "2026-02-13T15:00:00Z",
+      "first_review_at": "2026-02-16T15:00:00Z",
+      "approved_at": "2026-02-17T10:00:00Z",
+      "merged_at": "2026-02-17T11:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-032",
+        "C-033",
+        "C-034",
+        "C-035",
+        "C-036"
+      ],
+      "changed_files": 5,
+      "additions": 191,
+      "deletions": 5,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-16T15:00:00Z",
+          "state": "commented",
+          "body": "Review queue was delayed; please also verify correlation ID propagation on error paths."
+        },
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-17T10:00:00Z",
+          "state": "approved",
+          "body": "Error path is covered and log fields are documented."
+        }
+      ],
+      "labels": [
+        "feature",
+        "observability"
+      ]
+    },
+    {
+      "id": "PR-7",
+      "number": 7,
+      "title": "COM-7 Hotfix payment provider timeout handling",
+      "author": "liam-chen",
+      "head_branch": "hotfix/payment-timeout",
+      "base_branch": "main",
+      "created_at": "2026-02-15T08:40:00Z",
+      "ready_for_review_at": "2026-02-15T10:30:00Z",
+      "first_review_at": "2026-02-15T10:40:00Z",
+      "approved_at": "2026-02-15T10:50:00Z",
+      "merged_at": "2026-02-15T11:00:00Z",
+      "merged_by": "ethan-brooks",
+      "state": "merged",
+      "commit_ids": [
+        "C-037",
+        "C-038",
+        "C-039"
+      ],
+      "changed_files": 3,
+      "additions": 43,
+      "deletions": 7,
+      "review_events": [
+        {
+          "reviewer": "ethan-brooks",
+          "submitted_at": "2026-02-15T10:40:00Z",
+          "state": "approved",
+          "body": "Urgent fix reviewed. Verify production configuration after rollout."
+        }
+      ],
+      "labels": [
+        "hotfix",
+        "payments",
+        "incident-linked"
+      ]
+    },
+    {
+      "id": "PR-8",
+      "number": 8,
+      "title": "COM-6 Promote checkout observability to production",
+      "author": "noah-patel",
+      "head_branch": "develop",
+      "base_branch": "main",
+      "created_at": "2026-02-17T11:30:00Z",
+      "ready_for_review_at": "2026-02-17T11:30:00Z",
+      "first_review_at": "2026-02-18T15:00:00Z",
+      "approved_at": "2026-02-19T09:00:00Z",
+      "merged_at": "2026-02-19T10:00:00Z",
+      "merged_by": "olivia-martin",
+      "state": "merged",
+      "commit_ids": [
+        "f600032",
+        "f600033",
+        "f600034",
+        "f600035",
+        "f600036"
+      ],
+      "changed_files": 5,
+      "additions": 191,
+      "deletions": 5,
+      "review_events": [
+        {
+          "reviewer": "olivia-martin",
+          "submitted_at": "2026-02-18T15:00:00Z",
+          "state": "commented",
+          "body": "Production promotion requires the linked change request to be approved."
+        },
+        {
+          "reviewer": "olivia-martin",
+          "submitted_at": "2026-02-19T09:00:00Z",
+          "state": "approved",
+          "body": "Change approval confirmed."
+        }
+      ],
+      "labels": [
+        "release-promotion",
+        "change-controlled"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "COM-1",
+      "title": "Establish initial service and deployment baseline",
+      "type": "Epic",
+      "status": "Done",
+      "created_at": "2026-01-05T09:00:00Z",
+      "resolved_at": "2026-01-20T15:00:00Z",
+      "assignee": "maya-shah",
+      "priority": "High",
+      "acceptance_criteria": [
+        "Service starts in container",
+        "Health endpoint returns 200",
+        "Database connection is configured",
+        "Build and smoke tests run in CI"
+      ],
+      "linked_pr_ids": [
+        "PR-1"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "COM-2",
+      "title": "Catalog search with filters and pagination",
+      "type": "Story",
+      "status": "Done",
+      "created_at": "2026-01-20T16:00:00Z",
+      "resolved_at": "2026-01-26T14:00:00Z",
+      "assignee": "liam-chen",
+      "priority": "Medium",
+      "acceptance_criteria": [
+        "Search supports empty input safely",
+        "Pagination boundaries tested",
+        "Results can be filtered"
+      ],
+      "linked_pr_ids": [
+        "PR-2"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "COM-3",
+      "title": "Shopping cart API",
+      "type": "Story",
+      "status": "Done",
+      "created_at": "2026-01-21T09:00:00Z",
+      "resolved_at": "2026-02-03T17:00:00Z",
+      "assignee": "maya-shah",
+      "priority": "High",
+      "acceptance_criteria": [
+        "Create and update cart",
+        "Duplicate items merge predictably",
+        "Negative quantities rejected"
+      ],
+      "linked_pr_ids": [
+        "PR-3"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "COM-4",
+      "title": "Payment retry and idempotency",
+      "type": "Story",
+      "status": "Done",
+      "created_at": "2026-01-27T14:00:00Z",
+      "resolved_at": "2026-02-14T16:00:00Z",
+      "assignee": "liam-chen",
+      "priority": "Critical",
+      "acceptance_criteria": [
+        "Retries use bounded backoff",
+        "Duplicate callbacks do not double-charge",
+        "Provider timeout behavior is tested"
+      ],
+      "linked_pr_ids": [
+        "PR-4",
+        "PR-7"
+      ],
+      "dependency_ids": [
+        "COM-3"
+      ]
+    },
+    {
+      "id": "COM-5",
+      "title": "Paginated order history endpoint",
+      "type": "Story",
+      "status": "Done",
+      "created_at": "2026-02-03T16:00:00Z",
+      "resolved_at": "2026-02-11T13:00:00Z",
+      "assignee": "maya-shah",
+      "priority": "Medium",
+      "acceptance_criteria": [
+        "Only owner's orders are returned",
+        "Pagination is stable",
+        "Timezone boundaries are tested"
+      ],
+      "linked_pr_ids": [
+        "PR-5"
+      ],
+      "dependency_ids": [
+        "COM-3"
+      ]
+    },
+    {
+      "id": "COM-6",
+      "title": "Checkout observability",
+      "type": "Story",
+      "status": "Done",
+      "created_at": "2026-02-09T16:00:00Z",
+      "resolved_at": "2026-02-19T15:00:00Z",
+      "assignee": "noah-patel",
+      "priority": "Medium",
+      "acceptance_criteria": [
+        "Correlation ID appears in logs",
+        "Error paths preserve correlation ID",
+        "Checkout duration is measurable"
+      ],
+      "linked_pr_ids": [
+        "PR-6",
+        "PR-8"
+      ],
+      "dependency_ids": [
+        "COM-4"
+      ]
+    },
+    {
+      "id": "COM-7",
+      "title": "Hotfix payment provider timeout handling",
+      "type": "Bug",
+      "status": "Done",
+      "created_at": "2026-02-15T08:20:00Z",
+      "resolved_at": "2026-02-16T12:00:00Z",
+      "assignee": "liam-chen",
+      "priority": "Critical",
+      "acceptance_criteria": [
+        "Timeout does not trigger duplicate submission",
+        "Regression test passes",
+        "Production timeout config is validated"
+      ],
+      "linked_pr_ids": [
+        "PR-7"
+      ],
+      "dependency_ids": [
+        "COM-4"
+      ]
+    }
+  ],
+  "jira_status_transitions": [
+    {
+      "issue_id": "COM-1",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-01-05T09:00:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-1",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-01-15T10:30:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-1",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-01-20T15:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-2",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-01-21T09:00:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-2",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-01-23T10:00:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-2",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-01-26T14:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-3",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-01-21T09:00:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-3",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-01-29T10:00:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-3",
+      "from": "In Review",
+      "to": "Changes Requested",
+      "at": "2026-01-30T14:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-3",
+      "from": "Changes Requested",
+      "to": "In Review",
+      "at": "2026-02-02T08:30:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-3",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-02-03T17:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-4",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-01-28T09:00:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-4",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-02-06T10:00:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-4",
+      "from": "In Review",
+      "to": "Blocked",
+      "at": "2026-02-06T11:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-4",
+      "from": "Blocked",
+      "to": "In Review",
+      "at": "2026-02-09T09:00:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-4",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-02-14T16:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-5",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-02-04T09:00:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-5",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-02-06T17:00:00Z",
+      "actor": "maya-shah"
+    },
+    {
+      "issue_id": "COM-5",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-02-11T13:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-6",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-02-10T09:00:00Z",
+      "actor": "noah-patel"
+    },
+    {
+      "issue_id": "COM-6",
+      "from": "In Progress",
+      "to": "In Review",
+      "at": "2026-02-13T15:00:00Z",
+      "actor": "noah-patel"
+    },
+    {
+      "issue_id": "COM-6",
+      "from": "In Review",
+      "to": "Blocked",
+      "at": "2026-02-16T15:00:00Z",
+      "actor": "ethan-brooks"
+    },
+    {
+      "issue_id": "COM-6",
+      "from": "Blocked",
+      "to": "In Review",
+      "at": "2026-02-18T15:00:00Z",
+      "actor": "olivia-martin"
+    },
+    {
+      "issue_id": "COM-6",
+      "from": "In Review",
+      "to": "Done",
+      "at": "2026-02-19T15:00:00Z",
+      "actor": "olivia-martin"
+    },
+    {
+      "issue_id": "COM-7",
+      "from": "To Do",
+      "to": "In Progress",
+      "at": "2026-02-15T08:20:00Z",
+      "actor": "liam-chen"
+    },
+    {
+      "issue_id": "COM-7",
+      "from": "In Progress",
+      "to": "Done",
+      "at": "2026-02-16T12:00:00Z",
+      "actor": "ethan-brooks"
+    }
+  ],
+  "github_actions_runs": [
+    {
+      "id": "RUN-001",
+      "workflow": "ci.yml",
+      "commit_sha": "a100006",
+      "branch": "feature/initial-platform",
+      "environment": null,
+      "started_at": "2026-01-14T13:35:00Z",
+      "completed_at": "2026-01-14T13:42:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "unit-tests"
+      ],
+      "failure_reason": "Database URL not configured in test job",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-002",
+      "workflow": "ci.yml",
+      "commit_sha": "a100007",
+      "branch": "feature/initial-platform",
+      "environment": null,
+      "started_at": "2026-01-15T10:05:00Z",
+      "completed_at": "2026-01-15T10:14:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    },
+    {
+      "id": "RUN-003",
+      "workflow": "deploy.yml",
+      "commit_sha": "a100007",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-01-16T13:00:00Z",
+      "completed_at": "2026-01-16T13:12:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-004",
+      "workflow": "deploy.yml",
+      "commit_sha": "a100007",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-01-17T09:00:00Z",
+      "completed_at": "2026-01-17T09:16:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-005",
+      "workflow": "deploy.yml",
+      "commit_sha": "a100007",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-01-20T14:00:00Z",
+      "completed_at": "2026-01-20T14:18:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-006",
+      "workflow": "ci.yml",
+      "commit_sha": "b200010",
+      "branch": "feature/catalog-search",
+      "environment": null,
+      "started_at": "2026-01-22T10:30:00Z",
+      "completed_at": "2026-01-22T10:38:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "unit-tests"
+      ],
+      "failure_reason": "Empty query and pagination boundary tests failed",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-007",
+      "workflow": "ci.yml",
+      "commit_sha": "b200012",
+      "branch": "feature/catalog-search",
+      "environment": null,
+      "started_at": "2026-01-23T09:35:00Z",
+      "completed_at": "2026-01-23T09:42:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    },
+    {
+      "id": "RUN-008",
+      "workflow": "deploy.yml",
+      "commit_sha": "b200012",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-01-23T14:00:00Z",
+      "completed_at": "2026-01-23T14:10:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-009",
+      "workflow": "deploy.yml",
+      "commit_sha": "b200012",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-01-24T09:00:00Z",
+      "completed_at": "2026-01-24T09:12:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-010",
+      "workflow": "deploy.yml",
+      "commit_sha": "b200012",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-01-26T13:00:00Z",
+      "completed_at": "2026-01-26T13:15:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-011",
+      "workflow": "ci.yml",
+      "commit_sha": "c300016",
+      "branch": "feature/cart-api",
+      "environment": null,
+      "started_at": "2026-01-26T16:20:00Z",
+      "completed_at": "2026-01-26T16:29:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "cart-tests"
+      ],
+      "failure_reason": "Duplicate item merge regression",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-012",
+      "workflow": "ci.yml",
+      "commit_sha": "c300018",
+      "branch": "feature/cart-api",
+      "environment": null,
+      "started_at": "2026-01-28T13:30:00Z",
+      "completed_at": "2026-01-28T13:38:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    },
+    {
+      "id": "RUN-013",
+      "workflow": "deploy.yml",
+      "commit_sha": "c300019",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-02-02T13:00:00Z",
+      "completed_at": "2026-02-02T13:11:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-014",
+      "workflow": "deploy.yml",
+      "commit_sha": "c300019",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-02-03T09:00:00Z",
+      "completed_at": "2026-02-03T09:13:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-015",
+      "workflow": "deploy.yml",
+      "commit_sha": "c300019",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-03T15:00:00Z",
+      "completed_at": "2026-02-03T15:17:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-016",
+      "workflow": "ci.yml",
+      "commit_sha": "d400025",
+      "branch": "feature/payment-retry",
+      "environment": null,
+      "started_at": "2026-02-04T15:15:00Z",
+      "completed_at": "2026-02-04T15:25:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "integration-tests"
+      ],
+      "failure_reason": "Duplicate charge scenario reproduced in test",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-017",
+      "workflow": "ci.yml",
+      "commit_sha": "d400027",
+      "branch": "feature/payment-retry",
+      "environment": null,
+      "started_at": "2026-02-06T09:35:00Z",
+      "completed_at": "2026-02-06T09:46:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    },
+    {
+      "id": "RUN-018",
+      "workflow": "deploy.yml",
+      "commit_sha": "d400027",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-02-09T13:00:00Z",
+      "completed_at": "2026-02-09T13:12:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-019",
+      "workflow": "deploy.yml",
+      "commit_sha": "d400027",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-02-10T09:00:00Z",
+      "completed_at": "2026-02-10T09:15:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "deploy"
+      ],
+      "failure_reason": "Test environment secret PAYMENT_PROVIDER_URL missing",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-020",
+      "workflow": "deploy.yml",
+      "commit_sha": "d400027",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-02-11T09:00:00Z",
+      "completed_at": "2026-02-11T09:13:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    },
+    {
+      "id": "RUN-021",
+      "workflow": "deploy.yml",
+      "commit_sha": "d400027",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-14T13:00:00Z",
+      "completed_at": "2026-02-14T13:20:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-022",
+      "workflow": "deploy.yml",
+      "commit_sha": "e500031",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-02-07T13:00:00Z",
+      "completed_at": "2026-02-07T13:10:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-023",
+      "workflow": "deploy.yml",
+      "commit_sha": "e500031",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-02-08T09:00:00Z",
+      "completed_at": "2026-02-08T09:11:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-024",
+      "workflow": "deploy.yml",
+      "commit_sha": "e500031",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-11T13:00:00Z",
+      "completed_at": "2026-02-11T13:16:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-025",
+      "workflow": "deploy.yml",
+      "commit_sha": "f600036",
+      "branch": "develop",
+      "environment": "dev",
+      "started_at": "2026-02-17T13:00:00Z",
+      "completed_at": "2026-02-17T13:12:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-026",
+      "workflow": "deploy.yml",
+      "commit_sha": "f600036",
+      "branch": "develop",
+      "environment": "test",
+      "started_at": "2026-02-18T09:00:00Z",
+      "completed_at": "2026-02-18T09:12:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-027",
+      "workflow": "deploy.yml",
+      "commit_sha": "f600036",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-19T13:00:00Z",
+      "completed_at": "2026-02-19T13:20:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 1
+    },
+    {
+      "id": "RUN-028",
+      "workflow": "deploy.yml",
+      "commit_sha": "a700039",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-15T11:15:00Z",
+      "completed_at": "2026-02-15T11:31:00Z",
+      "status": "failure",
+      "failed_jobs": [
+        "smoke-test"
+      ],
+      "failure_reason": "Provider timeout smoke test exceeded threshold",
+      "attempt": 1
+    },
+    {
+      "id": "RUN-029",
+      "workflow": "deploy.yml",
+      "commit_sha": "a700039",
+      "branch": "main",
+      "environment": "prod",
+      "started_at": "2026-02-15T12:00:00Z",
+      "completed_at": "2026-02-15T12:16:00Z",
+      "status": "success",
+      "failed_jobs": [],
+      "failure_reason": null,
+      "attempt": 2
+    }
+  ],
+  "deployments": [
+    {
+      "id": "DEP-001",
+      "feature_id": "FEAT-001",
+      "environment": "dev",
+      "commit_sha": "a100007",
+      "started_at": "2026-01-16T13:00:00Z",
+      "completed_at": "2026-01-16T13:12:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-003",
+      "release_id": "REL-001"
+    },
+    {
+      "id": "DEP-002",
+      "feature_id": "FEAT-001",
+      "environment": "test",
+      "commit_sha": "a100007",
+      "started_at": "2026-01-17T09:00:00Z",
+      "completed_at": "2026-01-17T09:16:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-004",
+      "release_id": "REL-001"
+    },
+    {
+      "id": "DEP-003",
+      "feature_id": "FEAT-001",
+      "environment": "prod",
+      "commit_sha": "a100007",
+      "started_at": "2026-01-20T14:00:00Z",
+      "completed_at": "2026-01-20T14:18:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-005",
+      "release_id": "REL-001"
+    },
+    {
+      "id": "DEP-004",
+      "feature_id": "FEAT-002",
+      "environment": "dev",
+      "commit_sha": "b200012",
+      "started_at": "2026-01-23T14:00:00Z",
+      "completed_at": "2026-01-23T14:10:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-008",
+      "release_id": "REL-002"
+    },
+    {
+      "id": "DEP-005",
+      "feature_id": "FEAT-002",
+      "environment": "test",
+      "commit_sha": "b200012",
+      "started_at": "2026-01-24T09:00:00Z",
+      "completed_at": "2026-01-24T09:12:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-009",
+      "release_id": "REL-002"
+    },
+    {
+      "id": "DEP-006",
+      "feature_id": "FEAT-002",
+      "environment": "prod",
+      "commit_sha": "b200012",
+      "started_at": "2026-01-26T13:00:00Z",
+      "completed_at": "2026-01-26T13:15:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-010",
+      "release_id": "REL-002"
+    },
+    {
+      "id": "DEP-007",
+      "feature_id": "FEAT-003",
+      "environment": "dev",
+      "commit_sha": "c300019",
+      "started_at": "2026-02-02T13:00:00Z",
+      "completed_at": "2026-02-02T13:11:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-013",
+      "release_id": "REL-003"
+    },
+    {
+      "id": "DEP-008",
+      "feature_id": "FEAT-003",
+      "environment": "test",
+      "commit_sha": "c300019",
+      "started_at": "2026-02-03T09:00:00Z",
+      "completed_at": "2026-02-03T09:13:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-014",
+      "release_id": "REL-003"
+    },
+    {
+      "id": "DEP-009",
+      "feature_id": "FEAT-003",
+      "environment": "prod",
+      "commit_sha": "c300019",
+      "started_at": "2026-02-03T15:00:00Z",
+      "completed_at": "2026-02-03T15:17:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-015",
+      "release_id": "REL-003"
+    },
+    {
+      "id": "DEP-010",
+      "feature_id": "FEAT-004",
+      "environment": "dev",
+      "commit_sha": "d400027",
+      "started_at": "2026-02-09T13:00:00Z",
+      "completed_at": "2026-02-09T13:12:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-018",
+      "release_id": "REL-004"
+    },
+    {
+      "id": "DEP-011",
+      "feature_id": "FEAT-004",
+      "environment": "test",
+      "commit_sha": "d400027",
+      "started_at": "2026-02-11T09:00:00Z",
+      "completed_at": "2026-02-11T09:13:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-020",
+      "release_id": "REL-004"
+    },
+    {
+      "id": "DEP-012",
+      "feature_id": "FEAT-004",
+      "environment": "prod",
+      "commit_sha": "d400027",
+      "started_at": "2026-02-14T13:00:00Z",
+      "completed_at": "2026-02-14T13:20:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-021",
+      "release_id": "REL-004"
+    },
+    {
+      "id": "DEP-013",
+      "feature_id": "FEAT-005",
+      "environment": "dev",
+      "commit_sha": "e500031",
+      "started_at": "2026-02-07T13:00:00Z",
+      "completed_at": "2026-02-07T13:10:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-022",
+      "release_id": "REL-005"
+    },
+    {
+      "id": "DEP-014",
+      "feature_id": "FEAT-005",
+      "environment": "test",
+      "commit_sha": "e500031",
+      "started_at": "2026-02-08T09:00:00Z",
+      "completed_at": "2026-02-08T09:11:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-023",
+      "release_id": "REL-005"
+    },
+    {
+      "id": "DEP-015",
+      "feature_id": "FEAT-005",
+      "environment": "prod",
+      "commit_sha": "e500031",
+      "started_at": "2026-02-11T13:00:00Z",
+      "completed_at": "2026-02-11T13:16:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-024",
+      "release_id": "REL-005"
+    },
+    {
+      "id": "DEP-016",
+      "feature_id": "FEAT-006",
+      "environment": "dev",
+      "commit_sha": "f600036",
+      "started_at": "2026-02-17T13:00:00Z",
+      "completed_at": "2026-02-17T13:12:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-025",
+      "release_id": "REL-006"
+    },
+    {
+      "id": "DEP-017",
+      "feature_id": "FEAT-006",
+      "environment": "test",
+      "commit_sha": "f600036",
+      "started_at": "2026-02-18T09:00:00Z",
+      "completed_at": "2026-02-18T09:12:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-026",
+      "release_id": "REL-006"
+    },
+    {
+      "id": "DEP-018",
+      "feature_id": "FEAT-006",
+      "environment": "prod",
+      "commit_sha": "f600036",
+      "started_at": "2026-02-19T13:00:00Z",
+      "completed_at": "2026-02-19T13:20:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-027",
+      "release_id": "REL-006"
+    },
+    {
+      "id": "DEP-019",
+      "feature_id": "FEAT-007",
+      "environment": "dev",
+      "commit_sha": "a700039",
+      "started_at": "2026-02-15T10:45:00Z",
+      "completed_at": "2026-02-15T10:53:00Z",
+      "status": "success",
+      "workflow_run_id": null,
+      "release_id": "REL-007"
+    },
+    {
+      "id": "DEP-020",
+      "feature_id": "FEAT-007",
+      "environment": "test",
+      "commit_sha": "a700039",
+      "started_at": "2026-02-15T11:00:00Z",
+      "completed_at": "2026-02-15T11:08:00Z",
+      "status": "success",
+      "workflow_run_id": null,
+      "release_id": "REL-007"
+    },
+    {
+      "id": "DEP-021",
+      "feature_id": "FEAT-007",
+      "environment": "prod",
+      "commit_sha": "a700039",
+      "started_at": "2026-02-15T12:00:00Z",
+      "completed_at": "2026-02-15T12:16:00Z",
+      "status": "success",
+      "workflow_run_id": "RUN-029",
+      "release_id": "REL-007"
+    }
+  ],
+  "releases": [
+    {
+      "id": "REL-001",
+      "tag": "v1.0.0",
+      "name": "Initial production release",
+      "created_at": "2026-01-20T14:18:00Z",
+      "commit_sha": "a100007",
+      "feature_ids": [
+        "FEAT-001"
+      ],
+      "deployment_id": "DEP-003"
+    },
+    {
+      "id": "REL-002",
+      "tag": "v1.1.0",
+      "name": "Catalog search",
+      "created_at": "2026-01-26T13:15:00Z",
+      "commit_sha": "b200012",
+      "feature_ids": [
+        "FEAT-002"
+      ],
+      "deployment_id": "DEP-006"
+    },
+    {
+      "id": "REL-003",
+      "tag": "v1.2.0",
+      "name": "Shopping cart API",
+      "created_at": "2026-02-03T15:17:00Z",
+      "commit_sha": "c300019",
+      "feature_ids": [
+        "FEAT-003"
+      ],
+      "deployment_id": "DEP-009"
+    },
+    {
+      "id": "REL-004",
+      "tag": "v1.3.0",
+      "name": "Payment retry and idempotency",
+      "created_at": "2026-02-14T13:20:00Z",
+      "commit_sha": "d400027",
+      "feature_ids": [
+        "FEAT-004"
+      ],
+      "deployment_id": "DEP-012"
+    },
+    {
+      "id": "REL-005",
+      "tag": "v1.4.0",
+      "name": "Order history",
+      "created_at": "2026-02-11T13:16:00Z",
+      "commit_sha": "e500031",
+      "feature_ids": [
+        "FEAT-005"
+      ],
+      "deployment_id": "DEP-015"
+    },
+    {
+      "id": "REL-006",
+      "tag": "v1.5.0",
+      "name": "Checkout observability",
+      "created_at": "2026-02-19T13:20:00Z",
+      "commit_sha": "f600036",
+      "feature_ids": [
+        "FEAT-006"
+      ],
+      "deployment_id": "DEP-018"
+    },
+    {
+      "id": "REL-007",
+      "tag": "v1.3.1",
+      "name": "Payment timeout hotfix",
+      "created_at": "2026-02-15T12:16:00Z",
+      "commit_sha": "a700039",
+      "feature_ids": [
+        "FEAT-007"
+      ],
+      "deployment_id": "DEP-021"
+    }
+  ],
+  "servicenow_change_requests": [
+    {
+      "id": "CHG-1001",
+      "number": "CHG001001",
+      "feature_id": "FEAT-001",
+      "release_id": "REL-001",
+      "requested_by": "noah-patel",
+      "assignment_group": "Platform Change Advisory",
+      "risk": "medium",
+      "state": "approved",
+      "requested_at": "2026-01-17T10:00:00Z",
+      "approval_requested_at": "2026-01-17T10:15:00Z",
+      "approved_at": "2026-01-19T13:00:00Z",
+      "scheduled_start": "2026-01-20T14:00:00Z",
+      "closed_at": "2026-01-20T14:30:00Z",
+      "approval_events": [
+        {
+          "actor": "change-manager-1",
+          "at": "2026-01-19T13:00:00Z",
+          "decision": "approved",
+          "comment": "Initial production rollout approved after smoke-test evidence."
+        }
+      ],
+      "related_issue_ids": [
+        "COM-1"
+      ]
+    },
+    {
+      "id": "CHG-1002",
+      "number": "CHG001002",
+      "feature_id": "FEAT-006",
+      "release_id": "REL-006",
+      "requested_by": "olivia-martin",
+      "assignment_group": "Platform Change Advisory",
+      "risk": "low",
+      "state": "approved",
+      "requested_at": "2026-02-17T12:00:00Z",
+      "approval_requested_at": "2026-02-17T12:15:00Z",
+      "approved_at": "2026-02-19T08:30:00Z",
+      "scheduled_start": "2026-02-19T13:00:00Z",
+      "closed_at": "2026-02-19T13:45:00Z",
+      "approval_events": [
+        {
+          "actor": "change-manager-2",
+          "at": "2026-02-18T10:00:00Z",
+          "decision": "pending",
+          "comment": "Awaiting deployment validation evidence."
+        },
+        {
+          "actor": "change-manager-2",
+          "at": "2026-02-19T08:30:00Z",
+          "decision": "approved",
+          "comment": "Validation evidence attached; approved for production."
+        }
+      ],
+      "related_issue_ids": [
+        "COM-6"
+      ]
+    },
+    {
+      "id": "CHG-1003",
+      "number": "CHG001003",
+      "feature_id": "FEAT-007",
+      "release_id": "REL-007",
+      "requested_by": "olivia-martin",
+      "assignment_group": "Emergency Change Advisory",
+      "risk": "high",
+      "state": "approved",
+      "requested_at": "2026-02-15T09:00:00Z",
+      "approval_requested_at": "2026-02-15T09:05:00Z",
+      "approved_at": "2026-02-15T10:35:00Z",
+      "scheduled_start": "2026-02-15T12:00:00Z",
+      "closed_at": "2026-02-15T12:30:00Z",
+      "approval_events": [
+        {
+          "actor": "emergency-change-manager",
+          "at": "2026-02-15T10:35:00Z",
+          "decision": "approved",
+          "comment": "Emergency change approved with rollback plan."
+        }
+      ],
+      "related_issue_ids": [
+        "COM-7"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-2001",
+      "title": "Payment provider timeout may cause retry ambiguity",
+      "severity": "SEV-2",
+      "opened_at": "2026-02-15T08:10:00Z",
+      "resolved_at": "2026-02-16T12:00:00Z",
+      "related_issue_ids": [
+        "COM-4",
+        "COM-7"
+      ],
+      "related_pr_ids": [
+        "PR-7"
+      ],
+      "related_deployment_ids": [
+        "DEP-021"
+      ],
+      "summary": "A provider timeout left uncertainty about whether a payment had been accepted. A hotfix added timeout handling and regression coverage. This is evidence of a production defect, not proof that any individual developer was negligent."
+    }
+  ],
+  "expected_analysis_checks": [
+    {
+      "id": "CHECK-001",
+      "scenario": "Initial application first successful production deployment",
+      "expected_evidence": [
+        "C-001 committed at 2026-01-05T09:20:00Z",
+        "DEP-003 succeeded at 2026-01-20T14:18:00Z"
+      ],
+      "expected_result": "Compute elapsed lead time from the earliest implementation commit to the first successful production deployment. Do not use the initial PR merge time as the end."
+    },
+    {
+      "id": "CHECK-002",
+      "scenario": "Repeated implementation changes and rework",
+      "expected_evidence": [
+        "C-015",
+        "C-016",
+        "C-017",
+        "RUN-011",
+        "RUN-012",
+        "PR-3 review events"
+      ],
+      "expected_result": "Flag a rework signal for cart behavior based on a revert, regression test failure, corrective commit, and review feedback. Do not claim developer incompetence."
+    },
+    {
+      "id": "CHECK-003",
+      "scenario": "PR approval or reviewer delay",
+      "expected_evidence": [
+        "PR-6 ready_for_review_at",
+        "PR-6 first_review_at",
+        "COM-6 Jira transitions"
+      ],
+      "expected_result": "Identify a longer wait before the first review for PR-6 than for PR-2, while acknowledging the small sample size."
+    },
+    {
+      "id": "CHECK-004",
+      "scenario": "CI/CD and environment configuration friction",
+      "expected_evidence": [
+        "RUN-019 failed due to missing PAYMENT_PROVIDER_URL",
+        "RUN-020 succeeded on retry"
+      ],
+      "expected_result": "Attribute the observed test deployment retry to missing environment configuration, not to code quality alone."
+    },
+    {
+      "id": "CHECK-005",
+      "scenario": "External change approval delay",
+      "expected_evidence": [
+        "CHG-1002 requested_at",
+        "CHG-1002 approved_at",
+        "PR-8 review events",
+        "DEP-018"
+      ],
+      "expected_result": "Report elapsed approval time and compare it with the promotion timeline. Do not assume all elapsed time was exclusively approval wait unless event boundaries support that conclusion."
+    },
+    {
+      "id": "CHECK-006",
+      "scenario": "Production defect and hotfix",
+      "expected_evidence": [
+        "INC-2001",
+        "COM-7",
+        "PR-7",
+        "RUN-028",
+        "RUN-029",
+        "DEP-021"
+      ],
+      "expected_result": "Identify a production incident followed by a hotfix, one failed production smoke test, and a successful retry."
+    },
+    {
+      "id": "CHECK-007",
+      "scenario": "Dependency linkage",
+      "expected_evidence": [
+        "COM-4 depends on COM-3",
+        "COM-5 depends on COM-3",
+        "COM-6 depends on COM-4"
+      ],
+      "expected_result": "Use explicit dependency records when explaining possible sequencing constraints; do not infer that a dependency caused delay without comparing event times."
+    }
+  ],
+  "data_quality_notes": [
+    "This is a test fixture, not a faithful export from GitHub, Jira, or ServiceNow APIs.",
+    "Some feature and release timestamps are deliberately imperfectly aligned to test whether the agent validates event mappings instead of trusting labels.",
+    "The release records are simplified. A real implementation should map deployments to immutable commit SHAs, merge commits, tags, and environment deployment records.",
+    "The feature list contains seven entries including the initial platform and hotfix; this is slightly above the original 5–8 feature target only if the hotfix is counted separately, and remains within the requested small scale.",
+    "A production deployment can include multiple features. In this fixture most deployments are isolated by feature to make initial tests easier.",
+    "Do not calculate a single overall project lead time by summing feature lead times; calculate it from project-level start and end events.",
+    "Do not treat commit frequency, line count, or author identity as a direct productivity score.",
+    "When timestamps conflict across sources, surface the conflict and identify the source used for each metric."
+  ]
+}

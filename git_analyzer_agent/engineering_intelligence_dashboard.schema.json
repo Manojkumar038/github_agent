@@ -1,0 +1,1752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/engineering-intelligence-dashboard.schema.json",
+  "title": "Engineering Intelligence Dashboard Response",
+  "description": "Strict response contract for an agent that analyzes an Epic, its Features, Stories, sprint delivery, Git activity, PRs, CI and DEV-to-TEST-to-PROD deployment flow. Return null for unavailable values and preserve source provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repository",
+    "filters",
+    "epic",
+    "executive_summary",
+    "features",
+    "deployment_pipeline",
+    "sprint_analytics",
+    "engineering_analytics",
+    "contributor_analytics",
+    "insights",
+    "data_quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full_name",
+        "default_branch",
+        "timezone"
+      ],
+      "properties": {
+        "full_name": {
+          "type": "string"
+        },
+        "default_branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone, e.g. Asia/Kolkata."
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epic_key",
+        "start_date",
+        "end_date",
+        "timezone",
+        "filter_basis",
+        "date_range_inclusive"
+      ],
+      "properties": {
+        "epic_key": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "filter_basis": {
+          "type": "string",
+          "enum": [
+            "event_timestamp",
+            "work_item_timestamp",
+            "both"
+          ],
+          "description": "State which timestamps are filtered by the selected date range. Do not overwrite the actual Epic lifecycle dates with this filter."
+        },
+        "date_range_inclusive": {
+          "type": "boolean",
+          "const": true
+        },
+        "include_synthetic_data": {
+          "type": "boolean"
+        },
+        "include_actual_platform_data": {
+          "type": "boolean"
+        }
+      }
+    },
+    "epic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "name",
+        "description",
+        "status",
+        "priority",
+        "owner",
+        "planned_start_date",
+        "planned_end_date",
+        "actual_start_at",
+        "actual_end_at",
+        "lifecycle_start_event",
+        "lifecycle_end_event",
+        "lead_time",
+        "feature_count",
+        "story_count"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "to_do",
+            "in_progress",
+            "blocked",
+            "done",
+            "unknown"
+          ]
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planned_start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "planned_end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "actual_start_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "actual_end_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lifecycle_start_event": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact event used as lifecycle start, e.g. earliest linked implementation commit."
+        },
+        "lifecycle_end_event": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact event used as lifecycle end, e.g. first successful production deployment."
+        },
+        "lead_time": {
+          "$ref": "#/$defs/metric"
+        },
+        "feature_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "story_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "jira_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "executive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_status",
+        "kpis",
+        "feature_progress",
+        "top_risks",
+        "headline"
+      ],
+      "properties": {
+        "overall_status": {
+          "type": "string",
+          "enum": [
+            "healthy",
+            "at_risk",
+            "critical",
+            "incomplete_data",
+            "unknown"
+          ]
+        },
+        "headline": {
+          "type": "string"
+        },
+        "kpis": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          },
+          "description": "Include epic lead time, feature count, story completion, production deployment count, PR cycle time and CI reliability where calculable."
+        },
+        "feature_progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "done",
+            "in_progress",
+            "blocked",
+            "not_started",
+            "completion_percent"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "done": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "in_progress": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "not_started": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "completion_percent": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "top_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "description": "One object per Feature under the selected Epic. Its hover_summary must contain the concise information needed for a hover card; detail fields power the feature drill-down.",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    },
+    "deployment_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_order",
+        "stages",
+        "cycles",
+        "metrics",
+        "runtime_deployment_note"
+      ],
+      "properties": {
+        "expected_order": {
+          "type": "array",
+          "const": [
+            "DEV",
+            "TEST",
+            "PROD"
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deployment_stage"
+          },
+          "description": "Environment-level aggregate. Keep each workflow execution as its own event; do not infer that a successful workflow means an application was deployed."
+        },
+        "cycles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycle_id",
+              "feature_key",
+              "started_at",
+              "completed_at",
+              "status",
+              "stages",
+              "provenance"
+            ],
+            "properties": {
+              "cycle_id": {
+                "type": "string"
+              },
+              "feature_key": {
+                "type": "string"
+              },
+              "started_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "completed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "duration_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "rolled_back",
+                  "in_progress",
+                  "partial",
+                  "not_observed"
+                ]
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/deployment_stage"
+                }
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              }
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          },
+          "description": "Include promotion duration DEV-to-TEST, TEST-to-PROD, total promotion duration, successful production deployments, failed production attempts and rollback count."
+        },
+        "runtime_deployment_note": {
+          "type": "string",
+          "description": "Explicitly state whether these records represent runtime deployments, simulated deployments or metadata-only workflow executions."
+        }
+      }
+    },
+    "sprint_analytics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sprints",
+        "trend_metrics",
+        "sprint_comparison",
+        "scope_changes"
+      ],
+      "properties": {
+        "sprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sprint"
+          }
+        },
+        "trend_metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "sprint_comparison": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sprint_id",
+              "planned_stories",
+              "completed_stories",
+              "carryover_stories",
+              "completion_percent"
+            ],
+            "properties": {
+              "sprint_id": {
+                "type": "string"
+              },
+              "planned_stories": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completed_stories": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "carryover_stories": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "completion_percent": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "scope_changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sprint_id",
+              "added",
+              "removed",
+              "note"
+            ],
+            "properties": {
+              "sprint_id": {
+                "type": "string"
+              },
+              "added": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "removed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "engineering_analytics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commits",
+        "pull_requests",
+        "ci",
+        "deployments",
+        "story_traceability"
+      ],
+      "properties": {
+        "commits": {
+          "$ref": "#/$defs/engineering_metrics"
+        },
+        "pull_requests": {
+          "$ref": "#/$defs/engineering_metrics"
+        },
+        "ci": {
+          "$ref": "#/$defs/engineering_metrics"
+        },
+        "deployments": {
+          "$ref": "#/$defs/engineering_metrics"
+        },
+        "story_traceability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "story_key",
+              "commit_count",
+              "pull_request_count",
+              "ci_run_count",
+              "deployment_count",
+              "evidence_refs"
+            ],
+            "properties": {
+              "story_key": {
+                "type": "string"
+              },
+              "commit_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pull_request_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ci_run_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "deployment_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence_ref"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contributor_analytics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contributors",
+        "workload_distribution",
+        "collaboration_observations"
+      ],
+      "properties": {
+        "contributors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contributor"
+          }
+        },
+        "workload_distribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "contributor_id",
+              "commit_count",
+              "story_count",
+              "pr_count"
+            ],
+            "properties": {
+              "contributor_id": {
+                "type": "string"
+              },
+              "commit_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "story_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pr_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "collaboration_observations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "insights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "title",
+          "observation",
+          "impact",
+          "recommendation",
+          "evidence_refs",
+          "confidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "info"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "delivery",
+              "lead_time",
+              "pr_review",
+              "ci",
+              "deployment",
+              "quality",
+              "capacity",
+              "data_quality"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence_ref"
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_status",
+        "sources",
+        "limitations",
+        "missing_data",
+        "calculation_rules"
+      ],
+      "properties": {
+        "overall_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "insufficient"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_data": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calculation_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unmatched_records": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "event_reality",
+        "source_name",
+        "record_count",
+        "notes"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "jira_api",
+            "github_api",
+            "synthetic_fixture",
+            "derived"
+          ]
+        },
+        "event_reality": {
+          "type": "string",
+          "enum": [
+            "actual_platform_event",
+            "actual_platform_object_synthetic_scenario",
+            "synthetic_fixture",
+            "metadata_only_execution",
+            "derived_calculation"
+          ]
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "record_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "display_value",
+        "status",
+        "definition",
+        "numerator",
+        "denominator",
+        "provenance"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "seconds",
+            "hours",
+            "days",
+            "count",
+            "percent",
+            "story_points",
+            "ratio",
+            "text"
+          ]
+        },
+        "display_value": {
+          "type": "string",
+          "description": "Preformatted display string for cards and charts, e.g. 12d 4h, 61.8%, or N/A."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "calculated",
+            "partial",
+            "not_available",
+            "not_applicable",
+            "incomplete"
+          ]
+        },
+        "definition": {
+          "type": "string"
+        },
+        "numerator": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "start_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "record_id",
+        "url",
+        "source_type",
+        "event_reality"
+      ],
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "jira_issue",
+            "commit",
+            "pull_request",
+            "ci_run",
+            "deployment",
+            "release",
+            "sprint"
+          ]
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "jira_api",
+            "github_api",
+            "synthetic_fixture",
+            "derived"
+          ]
+        },
+        "event_reality": {
+          "type": "string",
+          "enum": [
+            "actual_platform_event",
+            "actual_platform_object_synthetic_scenario",
+            "synthetic_fixture",
+            "metadata_only_execution",
+            "derived_calculation"
+          ]
+        }
+      }
+    },
+    "engineering_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "successful",
+        "failed",
+        "cancelled",
+        "merged",
+        "closed_unmerged",
+        "cycle_time",
+        "success_rate",
+        "records",
+        "by_source",
+        "metrics"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successful": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cancelled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "merged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed_unmerged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cycle_time": {
+          "$ref": "#/$defs/metric"
+        },
+        "success_rate": {
+          "$ref": "#/$defs/metric"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_ref"
+          }
+        },
+        "by_source": {
+          "type": "array",
+          "description": "Keep actual platform evidence and synthetic fixture evidence in separate rows. Do not combine their counts into one total.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_type",
+              "event_reality",
+              "total",
+              "successful",
+              "failed",
+              "cancelled",
+              "merged",
+              "closed_unmerged"
+            ],
+            "properties": {
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "jira_api",
+                  "github_api",
+                  "synthetic_fixture",
+                  "derived"
+                ]
+              },
+              "event_reality": {
+                "type": "string",
+                "enum": [
+                  "actual_platform_event",
+                  "actual_platform_object_synthetic_scenario",
+                  "synthetic_fixture",
+                  "metadata_only_execution",
+                  "derived_calculation"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "successful": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cancelled": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "merged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "closed_unmerged": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          },
+          "description": "Add domain-specific metrics such as median/average PR cycle time, review turnaround, CI duration, rerun rate, deployment frequency and production change-failure rate."
+        }
+      }
+    },
+    "deployment_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "status",
+        "started_at",
+        "completed_at",
+        "duration_seconds",
+        "runtime_deployed",
+        "execution_mode",
+        "workflow_run",
+        "provenance",
+        "notes"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string",
+          "enum": [
+            "DEV",
+            "TEST",
+            "PROD"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_observed",
+            "pending",
+            "in_progress",
+            "succeeded",
+            "failed",
+            "rolled_back",
+            "skipped"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "runtime_deployed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True only when the application was actually deployed to a runtime. Metadata-only GitHub Actions jobs must be false."
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "runtime_deployment",
+            "metadata_only",
+            "simulated",
+            "unknown"
+          ]
+        },
+        "workflow_run": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "name",
+            "branch",
+            "commit_sha",
+            "conclusion",
+            "url"
+          ],
+          "properties": {
+            "run_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "branch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "commit_sha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "conclusion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "name",
+        "description",
+        "status",
+        "priority",
+        "owner",
+        "planned_start_date",
+        "planned_end_date",
+        "actual_start_at",
+        "actual_end_at",
+        "lead_time",
+        "hover_summary",
+        "metrics",
+        "deployment_cycles",
+        "sprint_breakdown",
+        "stories",
+        "risks",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "to_do",
+            "in_progress",
+            "blocked",
+            "done",
+            "unknown"
+          ]
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planned_start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "planned_end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "actual_start_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "actual_end_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lead_time": {
+          "$ref": "#/$defs/metric"
+        },
+        "hover_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status_label",
+            "lead_time_label",
+            "story_progress_label",
+            "deployment_status_label",
+            "commit_count",
+            "pr_count",
+            "ci_failure_count",
+            "risk_level"
+          ],
+          "properties": {
+            "status_label": {
+              "type": "string"
+            },
+            "lead_time_label": {
+              "type": "string"
+            },
+            "story_progress_label": {
+              "type": "string"
+            },
+            "deployment_status_label": {
+              "type": "string"
+            },
+            "commit_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pr_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ci_failure_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "risk_level": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "none",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "deployment_cycles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycle_id",
+              "status",
+              "duration_seconds",
+              "stages"
+            ],
+            "properties": {
+              "cycle_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "succeeded",
+                  "failed",
+                  "rolled_back",
+                  "partial",
+                  "in_progress",
+                  "not_observed"
+                ]
+              },
+              "duration_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/deployment_stage"
+                }
+              }
+            }
+          }
+        },
+        "sprint_breakdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sprint_id",
+              "story_count",
+              "completed_story_count",
+              "commit_count",
+              "pr_count"
+            ],
+            "properties": {
+              "sprint_id": {
+                "type": "string"
+              },
+              "story_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completed_story_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "commit_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "pr_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "stories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/story"
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "summary",
+        "issue_type",
+        "status",
+        "assignee",
+        "sprint_id",
+        "story_points",
+        "created_at",
+        "started_at",
+        "completed_at",
+        "lead_time",
+        "commit_count",
+        "pr_count",
+        "ci_run_count",
+        "deployment_count",
+        "evidence_refs",
+        "provenance"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "issue_type": {
+          "type": "string",
+          "enum": [
+            "story",
+            "task",
+            "bug",
+            "sub_task",
+            "unknown"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sprint_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "story_points": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lead_time": {
+          "$ref": "#/$defs/metric"
+        },
+        "commit_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pr_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ci_run_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deployment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_ref"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "sprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sprint_id",
+        "name",
+        "start_date",
+        "end_date",
+        "goal",
+        "status",
+        "planned_story_count",
+        "completed_story_count",
+        "carryover_story_count",
+        "story_points_planned",
+        "story_points_completed",
+        "completion_rate",
+        "lead_time",
+        "commit_count",
+        "pr_count",
+        "ci_run_count",
+        "deployment_count",
+        "feature_keys",
+        "provenance"
+      ],
+      "properties": {
+        "sprint_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "end_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "goal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "active",
+            "completed",
+            "unknown"
+          ]
+        },
+        "planned_story_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_story_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "carryover_story_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "story_points_planned": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "story_points_completed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completion_rate": {
+          "$ref": "#/$defs/metric"
+        },
+        "lead_time": {
+          "$ref": "#/$defs/metric"
+        },
+        "commit_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pr_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ci_run_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "deployment_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "feature_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contributor_id",
+        "display_name",
+        "role",
+        "commit_count",
+        "story_count",
+        "pr_count",
+        "review_count",
+        "ci_failure_associations",
+        "provenance"
+      ],
+      "properties": {
+        "contributor_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "story_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pr_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ci_failure_associations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    }
+  }
+}

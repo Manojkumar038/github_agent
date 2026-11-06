@@ -1,0 +1,3684 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-05T21:35:58Z",
+  "repository": {
+    "full_name": "Manojkumar038/banking-platform",
+    "default_branch": "main",
+    "timezone": "UTC",
+    "url": "https://github.com/Manojkumar038/banking-platform"
+  },
+  "filters": {
+    "epic_key": "EPIC-100",
+    "start_date": "2026-01-05",
+    "end_date": "2026-11-05",
+    "timezone": "UTC",
+    "filter_basis": "both",
+    "date_range_inclusive": true,
+    "include_synthetic_data": true,
+    "include_actual_platform_data": true
+  },
+  "epic": {
+    "id": "EPIC-100",
+    "key": "EPIC-100",
+    "name": "Digital Banking Platform",
+    "description": "Synthetic six-month digital banking delivery scenario covering authentication, account management, payments, transfers and notifications.",
+    "status": "in_progress",
+    "priority": "Critical",
+    "owner": null,
+    "planned_start_date": "2026-01-05",
+    "planned_end_date": "2026-06-26",
+    "actual_start_at": "2026-01-05T09:00:00Z",
+    "actual_end_at": null,
+    "lifecycle_start_event": "DEMO-EPIC-START-001",
+    "lifecycle_end_event": null,
+    "lead_time": {
+      "value": 4136.0,
+      "unit": "hours",
+      "display_value": "172d 8h",
+      "status": "partial",
+      "definition": "Elapsed age from illustrative epic start to demo snapshot; the epic is in progress, not completed lead time.",
+      "numerator": 4136.0,
+      "denominator": 1,
+      "start_at": "2026-01-05T09:00:00Z",
+      "end_at": "2026-06-26T17:00:00Z",
+      "provenance": {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "Illustrative generated demo scenario",
+        "record_count": 1,
+        "notes": "Simulated timestamps; not verified Jira events."
+      }
+    },
+    "feature_count": 3,
+    "story_count": 18,
+    "jira_url": null
+  },
+  "executive_summary": {
+    "overall_status": "incomplete_data",
+    "headline": "DEMO SCENARIO - Live GitHub repository facts are retained. Epic lifecycle, sprint history, PR/review records and runtime deployment examples below are generated to demonstrate the populated dashboard; they are not actual Jira, PR or production records.",
+    "kpis": {
+      "epic_lead_time": {
+        "value": 4136.0,
+        "unit": "hours",
+        "display_value": "172d 8h",
+        "status": "partial",
+        "definition": "Elapsed age from illustrative epic start to demo snapshot; the epic is in progress, not completed lead time.",
+        "numerator": 4136.0,
+        "denominator": 1,
+        "start_at": "2026-01-05T09:00:00Z",
+        "end_at": "2026-06-26T17:00:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 1,
+          "notes": "Simulated timestamps; not verified Jira events."
+        }
+      },
+      "feature_count": {
+        "value": 3,
+        "unit": "count",
+        "display_value": "3",
+        "status": "calculated",
+        "definition": "Number of features linked to EPIC-100 in the matching CSV.",
+        "numerator": 3,
+        "denominator": null,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "jira_epic_feature_user_story_traceability.csv",
+          "record_count": 3,
+          "notes": "Synthetic hierarchy."
+        }
+      },
+      "story_completion": {
+        "value": 77.7778,
+        "unit": "percent",
+        "display_value": "77.8%",
+        "status": "calculated",
+        "definition": "Done stories divided by 18 linked stories.",
+        "numerator": 14,
+        "denominator": 18,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "jira_epic_feature_user_story_traceability.csv",
+          "record_count": 18,
+          "notes": "Synthetic story statuses."
+        }
+      },
+      "production_deployment_count": {
+        "value": 2,
+        "unit": "count",
+        "display_value": "2 records; runtime not established",
+        "status": "partial",
+        "definition": "Successful GitHub deployment records with environment PROD; these are not asserted to be runtime deployments.",
+        "numerator": 2,
+        "denominator": 4,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "PROD records exist, but supplied evidence does not establish application runtime deployment."
+        }
+      },
+      "pr_cycle_time": {
+        "value": 41.6,
+        "unit": "hours",
+        "display_value": "41.6 hours",
+        "status": "calculated",
+        "definition": "Mean created-to-merged elapsed time across simulated merged PRs.",
+        "numerator": 665.6,
+        "denominator": 16,
+        "start_at": "2026-01-12T10:00:00Z",
+        "end_at": "2026-06-25T15:40:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 16,
+          "notes": "Demo-only PR lifecycle; no matching PRs were observed in live GitHub data."
+        }
+      },
+      "ci_reliability": {
+        "value": 82.6087,
+        "unit": "percent",
+        "display_value": "82.6%",
+        "status": "calculated",
+        "definition": "Successful live GitHub Actions runs divided by all 23 runs.",
+        "numerator": 19,
+        "denominator": 23,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions runs API",
+          "record_count": 23,
+          "notes": "Includes validation, environment initialization and deployment workflow executions."
+        }
+      }
+    },
+    "feature_progress": {
+      "total": 3,
+      "done": 1,
+      "in_progress": 2,
+      "blocked": 0,
+      "not_started": 0,
+      "completion_percent": 33.3333
+    },
+    "top_risks": [
+      "Live GitHub pull-request count is zero, so review lifecycle and merge-based flow cannot be measured.",
+      "The CSV story hierarchy and linked engineering records are synthetic and must not be combined with live GitHub counts.",
+      "GitHub Actions and deployment records do not by themselves prove runtime application deployment."
+    ]
+  },
+  "features": [
+    {
+      "id": "F1",
+      "key": "F1",
+      "name": "Authentication & Security",
+      "description": "Feature roll-up for US101-US105.",
+      "status": "done",
+      "priority": "Critical",
+      "owner": null,
+      "planned_start_date": "2026-01-05",
+      "planned_end_date": "2026-02-05",
+      "actual_start_at": "2026-01-06T12:00:00Z",
+      "actual_end_at": "2026-02-19T06:52:00Z",
+      "lead_time": {
+        "value": 1050.8667,
+        "unit": "hours",
+        "display_value": "43d 18h",
+        "status": "calculated",
+        "definition": "Last synthetic feature commit minus first synthetic feature commit.",
+        "numerator": 1050.8667,
+        "denominator": 1,
+        "start_at": "2026-01-06T12:00:00Z",
+        "end_at": "2026-02-19T06:52:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "jira_epic_feature_user_story_traceability.csv",
+          "record_count": 1,
+          "notes": "Synthetic feature roll-up."
+        }
+      },
+      "hover_summary": {
+        "status_label": "Done",
+        "lead_time_label": "43d 18h",
+        "story_progress_label": "5/5 done",
+        "deployment_status_label": "No runtime deployment established",
+        "commit_count": 119,
+        "pr_count": 17,
+        "ci_failure_count": 17,
+        "risk_level": "low"
+      },
+      "metrics": {
+        "synthetic_commit_count": {
+          "value": 119,
+          "unit": "count",
+          "display_value": "119",
+          "status": "calculated",
+          "definition": "Synthetic commits linked to F1.",
+          "numerator": 119,
+          "denominator": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "traceability CSV",
+            "record_count": 1,
+            "notes": "Synthetic only."
+          }
+        },
+        "synthetic_pr_count": {
+          "value": 17,
+          "unit": "count",
+          "display_value": "17",
+          "status": "calculated",
+          "definition": "Synthetic PRs linked to F1.",
+          "numerator": 17,
+          "denominator": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "traceability CSV",
+            "record_count": 1,
+            "notes": "Synthetic only."
+          }
+        }
+      },
+      "deployment_cycles": [],
+      "sprint_breakdown": [
+        {
+          "sprint_id": "S01",
+          "story_count": 3,
+          "completed_story_count": 3,
+          "commit_count": 77,
+          "pr_count": 11
+        },
+        {
+          "sprint_id": "S02",
+          "story_count": 2,
+          "completed_story_count": 2,
+          "commit_count": 42,
+          "pr_count": 6
+        }
+      ],
+      "stories": [
+        {
+          "key": "US101",
+          "summary": "I can register using my mobile number and email",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S01",
+          "story_points": 5,
+          "created_at": "2026-01-05T00:00:00Z",
+          "started_at": "2026-01-06T12:00:00Z",
+          "completed_at": "2026-02-07T17:21:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 28,
+          "pr_count": 4,
+          "ci_run_count": 8,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US101",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-002",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US102",
+          "summary": "I can sign in using secure credentials",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Priya Nair",
+          "sprint_id": "S01",
+          "story_points": 8,
+          "created_at": "2026-01-11T00:00:00Z",
+          "started_at": "2026-01-12T16:28:00Z",
+          "completed_at": "2026-02-02T12:42:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 28,
+          "pr_count": 4,
+          "ci_run_count": 7,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US102",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-003",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US103",
+          "summary": "I can reset my password using OTP verification",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S01",
+          "story_points": 5,
+          "created_at": "2026-01-17T00:00:00Z",
+          "started_at": "2026-01-18T12:56:00Z",
+          "completed_at": "2026-02-12T22:10:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 21,
+          "pr_count": 3,
+          "ci_run_count": 6,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US103",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-004",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US104",
+          "summary": "I can enable multi-factor authentication",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S02",
+          "story_points": 8,
+          "created_at": "2026-01-23T00:00:00Z",
+          "started_at": "2026-01-24T13:17:00Z",
+          "completed_at": "2026-02-17T17:31:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 21,
+          "pr_count": 3,
+          "ci_run_count": 6,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US104",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-005",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US105",
+          "summary": "I am automatically logged out after session expiry",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S02",
+          "story_points": 3,
+          "created_at": "2026-01-29T00:00:00Z",
+          "started_at": "2026-01-30T14:38:00Z",
+          "completed_at": "2026-02-12T18:45:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 21,
+          "pr_count": 3,
+          "ci_run_count": 5,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US105",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-006",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        }
+      ],
+      "risks": [],
+      "provenance": {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "jira_epic_feature_user_story_traceability.csv",
+        "record_count": 1,
+        "notes": "Feature F1 and five linked stories are synthetic."
+      }
+    },
+    {
+      "id": "F2",
+      "key": "F2",
+      "name": "Account & Beneficiary Management",
+      "description": "Feature roll-up for US106-US110.",
+      "status": "in_progress",
+      "priority": "Critical",
+      "owner": null,
+      "planned_start_date": "2026-02-05",
+      "planned_end_date": "2026-03-17",
+      "actual_start_at": "2026-02-06T15:59:00Z",
+      "actual_end_at": "2026-04-07T09:51:00Z",
+      "lead_time": {
+        "value": 1433.8667,
+        "unit": "hours",
+        "display_value": "59d 17h",
+        "status": "calculated",
+        "definition": "Last synthetic feature commit minus first synthetic feature commit.",
+        "numerator": 1433.8667,
+        "denominator": 1,
+        "start_at": "2026-02-06T15:59:00Z",
+        "end_at": "2026-04-07T09:51:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 1,
+          "notes": "Synthetic feature roll-up."
+        }
+      },
+      "hover_summary": {
+        "status_label": "In Progress",
+        "lead_time_label": "59d 17h",
+        "story_progress_label": "4/5 done",
+        "deployment_status_label": "No runtime deployment established",
+        "commit_count": 103,
+        "pr_count": 17,
+        "ci_failure_count": 16,
+        "risk_level": "medium"
+      },
+      "metrics": {},
+      "deployment_cycles": [],
+      "sprint_breakdown": [
+        {
+          "sprint_id": "S03",
+          "story_count": 2,
+          "completed_story_count": 2,
+          "commit_count": 43,
+          "pr_count": 7
+        },
+        {
+          "sprint_id": "S04",
+          "story_count": 1,
+          "completed_story_count": 1,
+          "commit_count": 18,
+          "pr_count": 3
+        },
+        {
+          "sprint_id": "S05",
+          "story_count": 1,
+          "completed_story_count": 1,
+          "commit_count": 24,
+          "pr_count": 4
+        },
+        {
+          "sprint_id": "S06",
+          "story_count": 1,
+          "completed_story_count": 0,
+          "commit_count": 18,
+          "pr_count": 3
+        }
+      ],
+      "stories": [
+        {
+          "key": "US106",
+          "summary": "I can view account balances and masked account details",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S03",
+          "story_points": 5,
+          "created_at": "2026-02-05T00:00:00Z",
+          "started_at": "2026-02-06T15:59:00Z",
+          "completed_at": "2026-03-11T14:20:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 25,
+          "pr_count": 4,
+          "ci_run_count": 8,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US106",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-007",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US107",
+          "summary": "I can view recent account transactions",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Priya Nair",
+          "sprint_id": "S03",
+          "story_points": 8,
+          "created_at": "2026-02-15T00:00:00Z",
+          "started_at": "2026-02-16T19:27:00Z",
+          "completed_at": "2026-03-10T16:41:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 6,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US107",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-008",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US108",
+          "summary": "I can update my contact information",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S04",
+          "story_points": 5,
+          "created_at": "2026-02-25T00:00:00Z",
+          "started_at": "2026-02-26T12:48:00Z",
+          "completed_at": "2026-03-23T18:02:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 6,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US108",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-009",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US109",
+          "summary": "I can add and verify a beneficiary",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S05",
+          "story_points": 8,
+          "created_at": "2026-03-07T00:00:00Z",
+          "started_at": "2026-03-08T13:09:00Z",
+          "completed_at": "2026-04-12T13:30:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 24,
+          "pr_count": 4,
+          "ci_run_count": 7,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US109",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-010",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US110",
+          "summary": "I can manage saved beneficiaries",
+          "issue_type": "story",
+          "status": "In Review",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S06",
+          "story_points": 5,
+          "created_at": "2026-03-17T00:00:00Z",
+          "started_at": "2026-03-18T17:37:00Z",
+          "completed_at": null,
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "incomplete",
+            "definition": "Synthetic story lifecycle duration requires a completion event.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Story remains In Review."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 5,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US110",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-011",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        }
+      ],
+      "risks": [
+        "US110 remains In Review."
+      ],
+      "provenance": {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "jira_epic_feature_user_story_traceability.csv",
+        "record_count": 1,
+        "notes": "Feature F2 and five linked stories are synthetic."
+      }
+    },
+    {
+      "id": "F3",
+      "key": "F3",
+      "name": "Payments, Transfers & Notifications",
+      "description": "Feature roll-up for US111-US118.",
+      "status": "in_progress",
+      "priority": "Critical",
+      "owner": null,
+      "planned_start_date": "2026-03-23",
+      "planned_end_date": "2026-05-18",
+      "actual_start_at": "2026-03-24T18:58:00Z",
+      "actual_end_at": "2026-06-18T07:53:00Z",
+      "lead_time": {
+        "value": 2044.9167,
+        "unit": "hours",
+        "display_value": "85d 2h",
+        "status": "calculated",
+        "definition": "Last synthetic feature commit minus first synthetic feature commit.",
+        "numerator": 2044.9167,
+        "denominator": 1,
+        "start_at": "2026-03-24T18:58:00Z",
+        "end_at": "2026-06-18T07:53:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 1,
+          "notes": "Synthetic feature roll-up."
+        }
+      },
+      "hover_summary": {
+        "status_label": "In Progress",
+        "lead_time_label": "85d 2h",
+        "story_progress_label": "5/8 done",
+        "deployment_status_label": "No runtime deployment established",
+        "commit_count": 156,
+        "pr_count": 26,
+        "ci_failure_count": 1,
+        "risk_level": "medium"
+      },
+      "metrics": {},
+      "deployment_cycles": [],
+      "sprint_breakdown": [
+        {
+          "sprint_id": "S06",
+          "story_count": 1,
+          "completed_story_count": 1,
+          "commit_count": 24,
+          "pr_count": 4
+        },
+        {
+          "sprint_id": "S07",
+          "story_count": 2,
+          "completed_story_count": 1,
+          "commit_count": 36,
+          "pr_count": 6
+        },
+        {
+          "sprint_id": "S08",
+          "story_count": 2,
+          "completed_story_count": 2,
+          "commit_count": 36,
+          "pr_count": 6
+        },
+        {
+          "sprint_id": "S09",
+          "story_count": 2,
+          "completed_story_count": 1,
+          "commit_count": 36,
+          "pr_count": 6
+        },
+        {
+          "sprint_id": "S10",
+          "story_count": 1,
+          "completed_story_count": 1,
+          "commit_count": 24,
+          "pr_count": 4
+        }
+      ],
+      "stories": [
+        {
+          "key": "US111",
+          "summary": "I can transfer funds using UPI",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S06",
+          "story_points": 13,
+          "created_at": "2026-03-23T00:00:00Z",
+          "started_at": "2026-03-24T18:58:00Z",
+          "completed_at": "2026-04-27T18:19:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 24,
+          "pr_count": 4,
+          "ci_run_count": 4,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US111",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-012",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US112",
+          "summary": "I can transfer funds using IMPS",
+          "issue_type": "story",
+          "status": "In Review",
+          "assignee": "Priya Nair",
+          "sprint_id": "S07",
+          "story_points": 8,
+          "created_at": "2026-03-31T00:00:00Z",
+          "started_at": "2026-04-01T14:26:00Z",
+          "completed_at": null,
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "incomplete",
+            "definition": "Synthetic story lifecycle duration requires a completion event.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Story remains In Review."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US112",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-013",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US113",
+          "summary": "I can initiate NEFT transfers",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Priya Nair",
+          "sprint_id": "S07",
+          "story_points": 8,
+          "created_at": "2026-04-08T00:00:00Z",
+          "started_at": "2026-04-09T15:47:00Z",
+          "completed_at": "2026-05-01T14:01:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US113",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-014",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US114",
+          "summary": "I can initiate RTGS transfers",
+          "issue_type": "story",
+          "status": "In Review",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S08",
+          "story_points": 8,
+          "created_at": "2026-04-16T00:00:00Z",
+          "started_at": "2026-04-17T16:08:00Z",
+          "completed_at": null,
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "incomplete",
+            "definition": "Synthetic story lifecycle duration requires a completion event.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Story remains In Review."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US114",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-015",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US115",
+          "summary": "I can view transfer status and transaction history",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Aarav Mehta",
+          "sprint_id": "S08",
+          "story_points": 8,
+          "created_at": "2026-04-24T00:00:00Z",
+          "started_at": "2026-04-25T17:29:00Z",
+          "completed_at": "2026-05-19T18:43:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US115",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-016",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US116",
+          "summary": "I receive alerts for successful and failed transactions",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S09",
+          "story_points": 5,
+          "created_at": "2026-05-02T00:00:00Z",
+          "started_at": "2026-05-03T18:50:00Z",
+          "completed_at": "2026-05-26T20:04:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US116",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-017",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US117",
+          "summary": "I can download a transaction receipt",
+          "issue_type": "story",
+          "status": "In Review",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S09",
+          "story_points": 3,
+          "created_at": "2026-05-10T00:00:00Z",
+          "started_at": "2026-05-11T19:11:00Z",
+          "completed_at": null,
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "incomplete",
+            "definition": "Synthetic story lifecycle duration requires a completion event.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Story remains In Review."
+            }
+          },
+          "commit_count": 18,
+          "pr_count": 3,
+          "ci_run_count": 3,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US117",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-018",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        },
+        {
+          "key": "US118",
+          "summary": "I can see a clear message when a transfer fails",
+          "issue_type": "story",
+          "status": "Done",
+          "assignee": "Ananya Rao",
+          "sprint_id": "S10",
+          "story_points": 5,
+          "created_at": "2026-05-18T00:00:00Z",
+          "started_at": "2026-05-19T12:32:00Z",
+          "completed_at": "2026-06-20T17:53:00Z",
+          "lead_time": {
+            "value": null,
+            "unit": "hours",
+            "display_value": "N/A",
+            "status": "not_available",
+            "definition": "Synthetic story lifecycle duration; no verified created event timestamp.",
+            "numerator": null,
+            "denominator": null,
+            "start_at": null,
+            "end_at": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "traceability CSV",
+              "record_count": 1,
+              "notes": "Scheduled date is not treated as a verified creation event."
+            }
+          },
+          "commit_count": 24,
+          "pr_count": 4,
+          "ci_run_count": 4,
+          "deployment_count": 0,
+          "evidence_refs": [
+            {
+              "record_type": "jira_issue",
+              "record_id": "US118",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            },
+            {
+              "record_type": "pull_request",
+              "record_id": "DEMO-PR-019",
+              "url": null,
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture"
+            }
+          ],
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Illustrative work-item details; not actual Jira records."
+          }
+        }
+      ],
+      "risks": [
+        "US112, US114 and US117 remain In Review."
+      ],
+      "provenance": {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "jira_epic_feature_user_story_traceability.csv",
+        "record_count": 1,
+        "notes": "Feature F3 and eight linked stories are synthetic."
+      }
+    }
+  ],
+  "deployment_pipeline": {
+    "expected_order": [
+      "DEV",
+      "TEST",
+      "PROD"
+    ],
+    "stages": [
+      {
+        "environment": "DEV",
+        "status": "succeeded",
+        "started_at": "2026-11-03T19:39:00Z",
+        "completed_at": "2026-11-03T19:39:24Z",
+        "duration_seconds": 24,
+        "runtime_deployed": false,
+        "execution_mode": "metadata_only",
+        "workflow_run": {
+          "run_id": "41705227527",
+          "name": "Deployment triggered to DEV",
+          "branch": "promotion/dev",
+          "commit_sha": "d3a9882112805b0e644052ee27b8d199f3b83164",
+          "conclusion": "success",
+          "url": "https://github.com/Manojkumar038/banking-platform/actions/runs/41705227527"
+        },
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions and deployments API",
+          "record_count": 1,
+          "notes": "Successful metadata-only workflow/deployment record; runtime deployment not established."
+        },
+        "notes": "GitHub DEV deployment metadata observed; not asserted as runtime deployment."
+      },
+      {
+        "environment": "TEST",
+        "status": "succeeded",
+        "started_at": "2026-11-03T19:39:20Z",
+        "completed_at": "2026-11-03T19:39:32Z",
+        "duration_seconds": 12,
+        "runtime_deployed": false,
+        "execution_mode": "metadata_only",
+        "workflow_run": {
+          "run_id": "41705278324",
+          "name": "Deployment triggered to TEST",
+          "branch": "promotion/test",
+          "commit_sha": "dd3431f62fadffdcba682ad319c55522b8b69595",
+          "conclusion": "success",
+          "url": "https://github.com/Manojkumar038/banking-platform/actions/runs/41705278324"
+        },
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions and deployments API",
+          "record_count": 1,
+          "notes": "Successful metadata-only workflow/deployment record; runtime deployment not established."
+        },
+        "notes": "GitHub TEST deployment metadata observed; not asserted as runtime deployment."
+      },
+      {
+        "environment": "PROD",
+        "status": "succeeded",
+        "started_at": "2026-11-03T19:39:33Z",
+        "completed_at": "2026-11-03T19:39:52Z",
+        "duration_seconds": 19,
+        "runtime_deployed": false,
+        "execution_mode": "metadata_only",
+        "workflow_run": {
+          "run_id": "41705309694",
+          "name": "Deployment triggered to PROD",
+          "branch": "promotion/prod",
+          "commit_sha": "4007cff7dcfad2cc6a340a91bc47fc0e8b4d7c1b",
+          "conclusion": "success",
+          "url": "https://github.com/Manojkumar038/banking-platform/actions/runs/41705309694"
+        },
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions and deployments API",
+          "record_count": 1,
+          "notes": "Successful metadata-only workflow/deployment record; runtime deployment not established."
+        },
+        "notes": "GitHub PROD deployment metadata observed; no runtime deployment claim."
+      }
+    ],
+    "cycles": [
+      {
+        "cycle_id": "DEMO-REL-01",
+        "feature_key": "F1",
+        "started_at": "2026-03-05T10:00:00Z",
+        "completed_at": "2026-03-13T10:04:00Z",
+        "duration_seconds": 40115,
+        "status": "succeeded",
+        "stages": [
+          {
+            "environment": "DEV",
+            "status": "succeeded",
+            "started_at": "2026-03-05T10:00:00Z",
+            "completed_at": "2026-03-05T10:01:35Z",
+            "duration_seconds": 95,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "TEST",
+            "status": "succeeded",
+            "started_at": "2026-03-08T10:00:00Z",
+            "completed_at": "2026-03-08T10:03:00Z",
+            "duration_seconds": 180,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "PROD",
+            "status": "succeeded",
+            "started_at": "2026-03-13T10:00:00Z",
+            "completed_at": "2026-03-13T10:04:00Z",
+            "duration_seconds": 240,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          }
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 3,
+          "notes": "Illustrative DEV to TEST to PROD promotion; not actual runtime evidence."
+        }
+      },
+      {
+        "cycle_id": "DEMO-REL-02",
+        "feature_key": "F2",
+        "started_at": "2026-03-12T10:00:00Z",
+        "completed_at": "2026-03-20T10:04:00Z",
+        "duration_seconds": 40115,
+        "status": "partial",
+        "stages": [
+          {
+            "environment": "DEV",
+            "status": "succeeded",
+            "started_at": "2026-03-12T10:00:00Z",
+            "completed_at": "2026-03-12T10:01:35Z",
+            "duration_seconds": 95,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "TEST",
+            "status": "succeeded",
+            "started_at": "2026-03-15T10:00:00Z",
+            "completed_at": "2026-03-15T10:03:00Z",
+            "duration_seconds": 180,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "PROD",
+            "status": "succeeded",
+            "started_at": "2026-03-20T10:00:00Z",
+            "completed_at": "2026-03-20T10:04:00Z",
+            "duration_seconds": 240,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          }
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 3,
+          "notes": "Illustrative DEV to TEST to PROD promotion; not actual runtime evidence."
+        }
+      },
+      {
+        "cycle_id": "DEMO-REL-03",
+        "feature_key": "F3",
+        "started_at": "2026-03-19T10:00:00Z",
+        "completed_at": "2026-03-27T10:04:00Z",
+        "duration_seconds": 40115,
+        "status": "partial",
+        "stages": [
+          {
+            "environment": "DEV",
+            "status": "succeeded",
+            "started_at": "2026-03-19T10:00:00Z",
+            "completed_at": "2026-03-19T10:01:35Z",
+            "duration_seconds": 95,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "TEST",
+            "status": "succeeded",
+            "started_at": "2026-03-22T10:00:00Z",
+            "completed_at": "2026-03-22T10:03:00Z",
+            "duration_seconds": 180,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          },
+          {
+            "environment": "PROD",
+            "status": "succeeded",
+            "started_at": "2026-03-27T10:00:00Z",
+            "completed_at": "2026-03-27T10:04:00Z",
+            "duration_seconds": 240,
+            "runtime_deployed": true,
+            "execution_mode": "simulated",
+            "workflow_run": null,
+            "provenance": {
+              "source_type": "synthetic_fixture",
+              "event_reality": "synthetic_fixture",
+              "source_name": "Illustrative generated demo scenario",
+              "record_count": 1,
+              "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+            },
+            "notes": "Simulated runtime stage for this dashboard demonstration; not an actual deployment."
+          }
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 3,
+          "notes": "Illustrative DEV to TEST to PROD promotion; not actual runtime evidence."
+        }
+      }
+    ],
+    "metrics": {
+      "promotion_duration_dev_to_test": {
+        "value": null,
+        "unit": "seconds",
+        "display_value": "N/A",
+        "status": "not_available",
+        "definition": "Duration between matched DEV and TEST runtime promotions.",
+        "numerator": null,
+        "denominator": 0,
+        "provenance": {
+          "source_type": "derived",
+          "event_reality": "derived_calculation",
+          "source_name": "GitHub deployment records",
+          "record_count": 0,
+          "notes": "No verified runtime promotion pair."
+        }
+      },
+      "promotion_duration_test_to_prod": {
+        "value": null,
+        "unit": "seconds",
+        "display_value": "N/A",
+        "status": "not_available",
+        "definition": "Duration between matched TEST and PROD runtime promotions.",
+        "numerator": null,
+        "denominator": 0,
+        "provenance": {
+          "source_type": "derived",
+          "event_reality": "derived_calculation",
+          "source_name": "GitHub deployment records",
+          "record_count": 0,
+          "notes": "No verified runtime promotion pair."
+        }
+      },
+      "total_promotion_duration": {
+        "value": null,
+        "unit": "seconds",
+        "display_value": "N/A",
+        "status": "not_available",
+        "definition": "Runtime DEV-to-PROD promotion duration.",
+        "numerator": null,
+        "denominator": 0,
+        "provenance": {
+          "source_type": "derived",
+          "event_reality": "derived_calculation",
+          "source_name": "GitHub deployment records",
+          "record_count": 0,
+          "notes": "Runtime deployment was not established."
+        }
+      },
+      "successful_production_deployments": {
+        "value": 2,
+        "unit": "count",
+        "display_value": "2 metadata records",
+        "status": "partial",
+        "definition": "Successful PROD deployment records returned by GitHub.",
+        "numerator": 2,
+        "denominator": 4,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "Records are metadata evidence, not confirmed runtime deployments."
+        }
+      },
+      "failed_production_attempts": {
+        "value": 0,
+        "unit": "count",
+        "display_value": "0 observed",
+        "status": "calculated",
+        "definition": "PROD deployment records with failed status.",
+        "numerator": 0,
+        "denominator": 4,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "No failed PROD status in supplied records."
+        }
+      },
+      "rollback_count": {
+        "value": 0,
+        "unit": "count",
+        "display_value": "0 observed",
+        "status": "calculated",
+        "definition": "Observed rollback deployment records.",
+        "numerator": 0,
+        "denominator": 12,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "No rollback record supplied."
+        }
+      }
+    },
+    "runtime_deployment_note": "Live GitHub deployments remain metadata-only. DEMO-REL cycles are simulated runtime examples, not evidence that these deployments occurred."
+  },
+  "sprint_analytics": {
+    "sprints": [
+      {
+        "sprint_id": "S01",
+        "name": "Sprint 1",
+        "start_date": "2026-01-05",
+        "end_date": "2026-01-21",
+        "goal": "Secure sign-up and authentication",
+        "status": "completed",
+        "planned_story_count": 3,
+        "completed_story_count": 3,
+        "carryover_story_count": 0,
+        "story_points_planned": 18,
+        "story_points_completed": 18,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 3,
+          "denominator": 3,
+          "start_at": "2026-01-05T09:00:00Z",
+          "end_at": "2026-01-21T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 3,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 77,
+        "pr_count": 11,
+        "ci_run_count": 21,
+        "deployment_count": 3,
+        "feature_keys": [
+          "F1"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 3,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S02",
+        "name": "Sprint 2",
+        "start_date": "2026-01-22",
+        "end_date": "2026-02-07",
+        "goal": "Complete MFA and account access",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 2,
+        "carryover_story_count": 0,
+        "story_points_planned": 11,
+        "story_points_completed": 11,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 2,
+          "denominator": 2,
+          "start_at": "2026-01-22T09:00:00Z",
+          "end_at": "2026-02-07T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 42,
+        "pr_count": 6,
+        "ci_run_count": 11,
+        "deployment_count": 2,
+        "feature_keys": [
+          "F1"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S03",
+        "name": "Sprint 3",
+        "start_date": "2026-02-08",
+        "end_date": "2026-02-24",
+        "goal": "Deliver account and transaction views",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 2,
+        "carryover_story_count": 0,
+        "story_points_planned": 13,
+        "story_points_completed": 13,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 2,
+          "denominator": 2,
+          "start_at": "2026-02-08T09:00:00Z",
+          "end_at": "2026-02-24T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 43,
+        "pr_count": 7,
+        "ci_run_count": 14,
+        "deployment_count": 2,
+        "feature_keys": [
+          "F2"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S04",
+        "name": "Sprint 4",
+        "start_date": "2026-02-25",
+        "end_date": "2026-03-13",
+        "goal": "Complete profile and beneficiary management",
+        "status": "completed",
+        "planned_story_count": 1,
+        "completed_story_count": 1,
+        "carryover_story_count": 0,
+        "story_points_planned": 5,
+        "story_points_completed": 5,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 1,
+          "start_at": "2026-02-25T09:00:00Z",
+          "end_at": "2026-03-13T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 18,
+        "pr_count": 3,
+        "ci_run_count": 6,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F2"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 1,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S05",
+        "name": "Sprint 5",
+        "start_date": "2026-03-14",
+        "end_date": "2026-03-30",
+        "goal": "Prepare payment initiation",
+        "status": "completed",
+        "planned_story_count": 1,
+        "completed_story_count": 1,
+        "carryover_story_count": 0,
+        "story_points_planned": 8,
+        "story_points_completed": 8,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 1,
+          "start_at": "2026-03-14T09:00:00Z",
+          "end_at": "2026-03-30T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 24,
+        "pr_count": 4,
+        "ci_run_count": 7,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F2"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 1,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S06",
+        "name": "Sprint 6",
+        "start_date": "2026-03-31",
+        "end_date": "2026-04-16",
+        "goal": "Deliver UPI and NEFT payment flows",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 1,
+        "carryover_story_count": 1,
+        "story_points_planned": 18,
+        "story_points_completed": 13,
+        "completion_rate": {
+          "value": 50.0,
+          "unit": "percent",
+          "display_value": "50.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 2,
+          "start_at": "2026-03-31T09:00:00Z",
+          "end_at": "2026-04-16T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 42,
+        "pr_count": 7,
+        "ci_run_count": 9,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F2",
+          "F3"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S07",
+        "name": "Sprint 7",
+        "start_date": "2026-04-17",
+        "end_date": "2026-05-03",
+        "goal": "Complete transfer handling",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 1,
+        "carryover_story_count": 1,
+        "story_points_planned": 16,
+        "story_points_completed": 8,
+        "completion_rate": {
+          "value": 50.0,
+          "unit": "percent",
+          "display_value": "50.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 2,
+          "start_at": "2026-04-17T09:00:00Z",
+          "end_at": "2026-05-03T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 36,
+        "pr_count": 6,
+        "ci_run_count": 6,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F3"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S08",
+        "name": "Sprint 8",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-20",
+        "goal": "Add notifications and transaction history",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 1,
+        "carryover_story_count": 1,
+        "story_points_planned": 16,
+        "story_points_completed": 8,
+        "completion_rate": {
+          "value": 50.0,
+          "unit": "percent",
+          "display_value": "50.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 2,
+          "start_at": "2026-05-04T09:00:00Z",
+          "end_at": "2026-05-20T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 36,
+        "pr_count": 6,
+        "ci_run_count": 6,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F3"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S09",
+        "name": "Sprint 9",
+        "start_date": "2026-05-21",
+        "end_date": "2026-06-06",
+        "goal": "Harden payment reliability",
+        "status": "completed",
+        "planned_story_count": 2,
+        "completed_story_count": 1,
+        "carryover_story_count": 1,
+        "story_points_planned": 8,
+        "story_points_completed": 5,
+        "completion_rate": {
+          "value": 50.0,
+          "unit": "percent",
+          "display_value": "50.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 2,
+          "start_at": "2026-05-21T09:00:00Z",
+          "end_at": "2026-06-06T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 2,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 36,
+        "pr_count": 6,
+        "ci_run_count": 6,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F3"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 2,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      },
+      {
+        "sprint_id": "S10",
+        "name": "Sprint 10",
+        "start_date": "2026-06-07",
+        "end_date": "2026-06-23",
+        "goal": "Complete release readiness",
+        "status": "completed",
+        "planned_story_count": 1,
+        "completed_story_count": 1,
+        "carryover_story_count": 0,
+        "story_points_planned": 5,
+        "story_points_completed": 5,
+        "completion_rate": {
+          "value": 100.0,
+          "unit": "percent",
+          "display_value": "100.0%",
+          "status": "calculated",
+          "definition": "Illustrative completed stories divided by planned stories.",
+          "numerator": 1,
+          "denominator": 1,
+          "start_at": "2026-06-07T09:00:00Z",
+          "end_at": "2026-06-23T09:00:00Z",
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 1,
+            "notes": "Generated sprint outcomes; not Jira records."
+          }
+        },
+        "lead_time": {
+          "value": null,
+          "unit": "hours",
+          "display_value": "N/A",
+          "status": "not_available",
+          "definition": "No verified sprint lifecycle event stream.",
+          "numerator": null,
+          "denominator": null,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 0,
+            "notes": "Illustrative generated demo data."
+          }
+        },
+        "commit_count": 24,
+        "pr_count": 4,
+        "ci_run_count": 4,
+        "deployment_count": 1,
+        "feature_keys": [
+          "F3"
+        ],
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 1,
+          "notes": "Sprint dates, scope and outcomes generated for the dashboard demo."
+        }
+      }
+    ],
+    "trend_metrics": {
+      "completion_rate": {
+        "value": 77.7778,
+        "unit": "percent",
+        "display_value": "77.8%",
+        "status": "calculated",
+        "definition": "Done synthetic stories divided by all synthetic stories.",
+        "numerator": 14,
+        "denominator": 18,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 18,
+          "notes": "Synthetic story statuses."
+        }
+      }
+    },
+    "sprint_comparison": [
+      {
+        "sprint_id": "S01",
+        "planned_stories": 3,
+        "completed_stories": 3,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      },
+      {
+        "sprint_id": "S02",
+        "planned_stories": 2,
+        "completed_stories": 2,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      },
+      {
+        "sprint_id": "S03",
+        "planned_stories": 2,
+        "completed_stories": 2,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      },
+      {
+        "sprint_id": "S04",
+        "planned_stories": 1,
+        "completed_stories": 1,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      },
+      {
+        "sprint_id": "S05",
+        "planned_stories": 1,
+        "completed_stories": 1,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      },
+      {
+        "sprint_id": "S06",
+        "planned_stories": 2,
+        "completed_stories": 1,
+        "carryover_stories": 1,
+        "completion_percent": 50.0
+      },
+      {
+        "sprint_id": "S07",
+        "planned_stories": 2,
+        "completed_stories": 1,
+        "carryover_stories": 1,
+        "completion_percent": 50.0
+      },
+      {
+        "sprint_id": "S08",
+        "planned_stories": 2,
+        "completed_stories": 1,
+        "carryover_stories": 1,
+        "completion_percent": 50.0
+      },
+      {
+        "sprint_id": "S09",
+        "planned_stories": 2,
+        "completed_stories": 1,
+        "carryover_stories": 1,
+        "completion_percent": 50.0
+      },
+      {
+        "sprint_id": "S10",
+        "planned_stories": 1,
+        "completed_stories": 1,
+        "carryover_stories": 0,
+        "completion_percent": 100.0
+      }
+    ],
+    "scope_changes": []
+  },
+  "engineering_analytics": {
+    "commits": {
+      "total": 381,
+      "successful": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "merged": 0,
+      "closed_unmerged": 0,
+      "cycle_time": {
+        "value": 7237.14,
+        "unit": "hours",
+        "display_value": "301d 13h",
+        "status": "calculated",
+        "definition": "Last meaningful human commit minus first meaningful human commit on the default branch within the selected date range.",
+        "numerator": 7237.14,
+        "denominator": 1,
+        "start_at": "2026-01-06T06:30:00Z",
+        "end_at": "2026-11-03T19:38:15Z",
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "actual_platform_event",
+          "source_name": "GitHub commits API",
+          "record_count": 381,
+          "notes": "Paginated GitHub API; all 381 default-branch commit objects are human commits in the selected date range."
+        }
+      },
+      "success_rate": {
+        "value": null,
+        "unit": "percent",
+        "display_value": "N/A",
+        "status": "not_applicable",
+        "definition": "Commit success rate is not defined by GitHub commit objects.",
+        "numerator": null,
+        "denominator": null,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "actual_platform_event",
+          "source_name": "GitHub commits API",
+          "record_count": 381,
+          "notes": "No commit outcome field; 381 commit objects were examined."
+        }
+      },
+      "records": [],
+      "by_source": [
+        {
+          "source_type": "github_api",
+          "event_reality": "actual_platform_event",
+          "total": 381,
+          "successful": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "merged": 0,
+          "closed_unmerged": 0
+        },
+        {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "total": 378,
+          "successful": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "merged": 0,
+          "closed_unmerged": 0
+        }
+      ],
+      "metrics": {}
+    },
+    "pull_requests": {
+      "total": 20,
+      "successful": 16,
+      "failed": 0,
+      "cancelled": 0,
+      "merged": 16,
+      "closed_unmerged": 2,
+      "cycle_time": {
+        "value": 41.6,
+        "unit": "hours",
+        "display_value": "41.6 hours",
+        "status": "calculated",
+        "definition": "Mean created-to-merged elapsed time across simulated merged PRs.",
+        "numerator": 665.6,
+        "denominator": 16,
+        "start_at": "2026-01-12T10:00:00Z",
+        "end_at": "2026-06-25T15:40:00Z",
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 16,
+          "notes": "Demo-only PR lifecycle; no matching PRs were observed in live GitHub data."
+        }
+      },
+      "success_rate": {
+        "value": 80.0,
+        "unit": "percent",
+        "display_value": "80.0%",
+        "status": "calculated",
+        "definition": "Simulated merged PRs divided by simulated PRs.",
+        "numerator": 16,
+        "denominator": 20,
+        "start_at": null,
+        "end_at": null,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "Illustrative generated demo scenario",
+          "record_count": 20,
+          "notes": "Illustrative generated demo data."
+        }
+      },
+      "records": [
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-001",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-002",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-003",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-004",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-005",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-006",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-007",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-008",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-009",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-010",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-011",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-012",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-013",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-014",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-015",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-016",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-017",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-018",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-019",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        },
+        {
+          "record_type": "pull_request",
+          "record_id": "DEMO-PR-020",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        }
+      ],
+      "by_source": [
+        {
+          "source_type": "github_api",
+          "event_reality": "actual_platform_event",
+          "total": 0,
+          "successful": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "merged": 0,
+          "closed_unmerged": 0
+        },
+        {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "total": 20,
+          "successful": 16,
+          "failed": 0,
+          "cancelled": 0,
+          "merged": 16,
+          "closed_unmerged": 2
+        }
+      ],
+      "metrics": {
+        "review_turnaround": {
+          "value": 18.4,
+          "unit": "hours",
+          "display_value": "18.4 hours",
+          "status": "calculated",
+          "definition": "Mean simulated time to first review.",
+          "numerator": 368.0,
+          "denominator": 20,
+          "start_at": null,
+          "end_at": null,
+          "provenance": {
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture",
+            "source_name": "Illustrative generated demo scenario",
+            "record_count": 20,
+            "notes": "Illustrative generated demo data."
+          }
+        }
+      }
+    },
+    "ci": {
+      "total": 23,
+      "successful": 19,
+      "failed": 1,
+      "cancelled": 3,
+      "merged": 0,
+      "closed_unmerged": 0,
+      "cycle_time": {
+        "value": null,
+        "unit": "seconds",
+        "display_value": "N/A",
+        "status": "not_available",
+        "definition": "Median live Actions run duration.",
+        "numerator": null,
+        "denominator": 23,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions runs API",
+          "record_count": 23,
+          "notes": "Run timestamps are available but no duration aggregate was calculated."
+        }
+      },
+      "success_rate": {
+        "value": 82.6087,
+        "unit": "percent",
+        "display_value": "82.6%",
+        "status": "calculated",
+        "definition": "Successful live Actions runs divided by all live Actions runs.",
+        "numerator": 19,
+        "denominator": 23,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub Actions runs API",
+          "record_count": 23,
+          "notes": "Includes workflow simulations and validation runs."
+        }
+      },
+      "records": [],
+      "by_source": [
+        {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "total": 23,
+          "successful": 19,
+          "failed": 1,
+          "cancelled": 3,
+          "merged": 0,
+          "closed_unmerged": 0
+        },
+        {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "total": 90,
+          "successful": 55,
+          "failed": 34,
+          "cancelled": 1,
+          "merged": 0,
+          "closed_unmerged": 0
+        }
+      ],
+      "metrics": {}
+    },
+    "deployments": {
+      "total": 12,
+      "successful": 9,
+      "failed": 3,
+      "cancelled": 0,
+      "merged": 0,
+      "closed_unmerged": 0,
+      "cycle_time": {
+        "value": null,
+        "unit": "seconds",
+        "display_value": "N/A",
+        "status": "not_available",
+        "definition": "Runtime deployment cycle time.",
+        "numerator": null,
+        "denominator": 0,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "Runtime deployment was not established."
+        }
+      },
+      "success_rate": {
+        "value": 75,
+        "unit": "percent",
+        "display_value": "75.0% metadata success",
+        "status": "partial",
+        "definition": "Successful GitHub deployment records divided by all GitHub deployment records.",
+        "numerator": 9,
+        "denominator": 12,
+        "provenance": {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "source_name": "GitHub deployments API",
+          "record_count": 12,
+          "notes": "Metadata status rate; not runtime change success rate."
+        }
+      },
+      "records": [],
+      "by_source": [
+        {
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution",
+          "total": 12,
+          "successful": 9,
+          "failed": 3,
+          "cancelled": 0,
+          "merged": 0,
+          "closed_unmerged": 0
+        },
+        {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "total": 0,
+          "successful": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "merged": 0,
+          "closed_unmerged": 0
+        }
+      ],
+      "metrics": {}
+    },
+    "story_traceability": [
+      {
+        "story_key": "US101",
+        "commit_count": 28,
+        "pull_request_count": 4,
+        "ci_run_count": 8,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US101",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-002",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US102",
+        "commit_count": 28,
+        "pull_request_count": 4,
+        "ci_run_count": 7,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US102",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-003",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US103",
+        "commit_count": 21,
+        "pull_request_count": 3,
+        "ci_run_count": 6,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US103",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-004",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US104",
+        "commit_count": 21,
+        "pull_request_count": 3,
+        "ci_run_count": 6,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US104",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-005",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US105",
+        "commit_count": 21,
+        "pull_request_count": 3,
+        "ci_run_count": 5,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US105",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-006",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US106",
+        "commit_count": 25,
+        "pull_request_count": 4,
+        "ci_run_count": 8,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US106",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-007",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US107",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 6,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US107",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-008",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US108",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 6,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US108",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-009",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US109",
+        "commit_count": 24,
+        "pull_request_count": 4,
+        "ci_run_count": 7,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US109",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-010",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US110",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 5,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US110",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-011",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US111",
+        "commit_count": 24,
+        "pull_request_count": 4,
+        "ci_run_count": 4,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US111",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-012",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US112",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US112",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-013",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US113",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US113",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-014",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US114",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US114",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-015",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US115",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US115",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-016",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US116",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US116",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-017",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US117",
+        "commit_count": 18,
+        "pull_request_count": 3,
+        "ci_run_count": 3,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US117",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-018",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      },
+      {
+        "story_key": "US118",
+        "commit_count": 24,
+        "pull_request_count": 4,
+        "ci_run_count": 4,
+        "deployment_count": 0,
+        "evidence_refs": [
+          {
+            "record_type": "jira_issue",
+            "record_id": "US118",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          },
+          {
+            "record_type": "pull_request",
+            "record_id": "DEMO-PR-019",
+            "url": null,
+            "source_type": "synthetic_fixture",
+            "event_reality": "synthetic_fixture"
+          }
+        ]
+      }
+    ]
+  },
+  "contributor_analytics": {
+    "contributors": [
+      {
+        "contributor_id": "Aarav Mehta",
+        "display_name": "Aarav Mehta",
+        "role": null,
+        "commit_count": 173,
+        "story_count": 8,
+        "pr_count": 27,
+        "review_count": 0,
+        "ci_failure_associations": 0,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 8,
+          "notes": "Synthetic counts calculated by grouping the 18 story rows by Assignee; separate from live GitHub data."
+        }
+      },
+      {
+        "contributor_id": "Priya Nair",
+        "display_name": "Priya Nair",
+        "role": null,
+        "commit_count": 82,
+        "story_count": 4,
+        "pr_count": 13,
+        "review_count": 0,
+        "ci_failure_associations": 0,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 4,
+          "notes": "Synthetic counts calculated by grouping the 18 story rows by Assignee; separate from live GitHub data."
+        }
+      },
+      {
+        "contributor_id": "Ananya Rao",
+        "display_name": "Ananya Rao",
+        "role": null,
+        "commit_count": 123,
+        "story_count": 6,
+        "pr_count": 20,
+        "review_count": 0,
+        "ci_failure_associations": 0,
+        "provenance": {
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture",
+          "source_name": "traceability CSV",
+          "record_count": 6,
+          "notes": "Synthetic counts calculated by grouping the 18 story rows by Assignee; separate from live GitHub data."
+        }
+      }
+    ],
+    "workload_distribution": [
+      {
+        "contributor_id": "Aarav Mehta",
+        "commit_count": 173,
+        "story_count": 8,
+        "pr_count": 27
+      },
+      {
+        "contributor_id": "Priya Nair",
+        "commit_count": 82,
+        "story_count": 4,
+        "pr_count": 13
+      },
+      {
+        "contributor_id": "Ananya Rao",
+        "commit_count": 123,
+        "story_count": 6,
+        "pr_count": 20
+      }
+    ],
+    "collaboration_observations": [
+      "Synthetic contributor counts are grouped by CSV Assignee and are not live GitHub author or pull-request counts.",
+      "Live GitHub evidence reports seven repository developers and zero live pull requests; no contributor-level live PR or review metrics are available."
+    ]
+  },
+  "insights": [
+    {
+      "id": "I1",
+      "severity": "high",
+      "category": "pr_review",
+      "title": "No live pull-request lifecycle is measurable",
+      "observation": "Fresh GitHub evidence reports zero pull requests.",
+      "impact": "Review turnaround, merge cycle time and live review participation cannot be calculated.",
+      "recommendation": "Adopt or connect pull-request workflow data before using PR lifecycle metrics for delivery decisions.",
+      "evidence_refs": [
+        {
+          "record_type": "pull_request",
+          "record_id": "repository-pr-count",
+          "url": "https://github.com/Manojkumar038/banking-platform/pulls",
+          "source_type": "github_api",
+          "event_reality": "actual_platform_event"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "I2",
+      "severity": "medium",
+      "category": "ci",
+      "title": "Live CI has unsuccessful executions",
+      "observation": "The 23 live Actions runs include 19 successes, 1 failure and 3 cancellations.",
+      "impact": "Observed workflow reliability is 82.6%, although runs include validation and metadata-only deployment workflows.",
+      "recommendation": "Separate validation, environment initialization and deployment workflow classes and investigate the failed and cancelled runs.",
+      "evidence_refs": [
+        {
+          "record_type": "ci_run",
+          "record_id": "41645288960",
+          "url": "https://github.com/Manojkumar038/banking-platform/actions/runs/41645288960",
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "I3",
+      "severity": "medium",
+      "category": "deployment",
+      "title": "Runtime deployment cannot be confirmed",
+      "observation": "GitHub deployment objects and deployment-named Actions runs exist, but the matching traceability evidence reports zero actual runtime deployments and the supplied records do not prove application runtime deployment.",
+      "impact": "Production change-failure and runtime promotion metrics would be misleading if calculated from workflow metadata alone.",
+      "recommendation": "Emit deployment evidence from the runtime platform or deployment system and retain environment, release and health-check identifiers.",
+      "evidence_refs": [
+        {
+          "record_type": "deployment",
+          "record_id": "7528764704",
+          "url": "https://api.github.com/repos/Manojkumar038/banking-platform/deployments/7528764704",
+          "source_type": "github_api",
+          "event_reality": "metadata_only_execution"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "I4",
+      "severity": "medium",
+      "category": "delivery",
+      "title": "Synthetic story completion is incomplete",
+      "observation": "The matching CSV contains 14 Done stories out of 18; four remain In Review.",
+      "impact": "The synthetic hierarchy indicates 77.8% story completion and unfinished work in F2 and F3.",
+      "recommendation": "Track the remaining review states to completion and reconcile them with actual work-item records if available.",
+      "evidence_refs": [
+        {
+          "record_type": "jira_issue",
+          "record_id": "EPIC-100",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "DEMO-1",
+      "severity": "info",
+      "category": "data_quality",
+      "title": "Illustrative scenario data is shown for demonstration",
+      "observation": "Lifecycle, sprint, PR and runtime promotion examples were generated to demonstrate a fully populated dashboard; live GitHub facts remain separately identified.",
+      "impact": "Simulated values demonstrate the populated UI but cannot be used to report actual delivery performance.",
+      "recommendation": "Replace demo records with verified Jira, GitHub PR and runtime deployment events before operational use.",
+      "evidence_refs": [
+        {
+          "record_type": "sprint",
+          "record_id": "DEMO-SCENARIO-001",
+          "url": null,
+          "source_type": "synthetic_fixture",
+          "event_reality": "synthetic_fixture"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "data_quality": {
+    "overall_status": "partial",
+    "sources": [
+      {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "jira_epic_feature_user_story_traceability.csv",
+        "record_count": 22,
+        "notes": "Matching repository hierarchy: one epic, three features and 18 stories. Synthetic commits, PRs and CI counts are synthetic and kept separate from live GitHub evidence."
+      },
+      {
+        "source_type": "github_api",
+        "event_reality": "actual_platform_event",
+        "source_name": "GitHub repository metadata and commits",
+        "record_count": 381,
+        "notes": "Paginated default-branch commit API; 381 human commit objects were in the selected date range."
+      },
+      {
+        "source_type": "github_api",
+        "event_reality": "metadata_only_execution",
+        "source_name": "GitHub Actions runs and deployments",
+        "record_count": 35,
+        "notes": "23 Actions runs and 12 deployment records; workflow/deployment metadata is not treated as runtime deployment."
+      },
+      {
+        "source_type": "derived",
+        "event_reality": "derived_calculation",
+        "source_name": "engineering_intelligence_dashboard",
+        "record_count": 1,
+        "notes": "Calculated metrics preserve separate synthetic and actual-platform populations."
+      },
+      {
+        "source_type": "synthetic_fixture",
+        "event_reality": "synthetic_fixture",
+        "source_name": "Illustrative generated demo scenario",
+        "record_count": 33,
+        "notes": "Generated epic timeline, sprint outcomes, PR/review lifecycle and runtime promotion examples. These are illustrative, not actual Jira/GitHub/production records."
+      }
+    ],
+    "limitations": [
+      "DEMO ONLY: generated Jira lifecycle timestamps, sprint outcomes, PR/review records and runtime deployments are illustrative, not historical facts.",
+      "Live GitHub data remains separate; zero pull requests were found in the repository evidence used for this report.",
+      "Live GitHub deployment objects and Actions workflows are metadata-only; simulated deployment cycles are not runtime evidence.",
+      "The work-item hierarchy and story names originate from the matching synthetic CSV fixture."
+    ],
+    "missing_data": [
+      "Actual Jira epic, feature, story lifecycle timestamps and sprint records.",
+      "Actual pull requests, review events, merge outcomes and verified issue-to-PR links.",
+      "Runtime deployment confirmations, release identifiers and production health/rollback outcomes.",
+      "Verified commit-to-story links from the project tracker or pull requests."
+    ],
+    "calculation_rules": [
+      "Synthetic contributor story, commit and PR counts are sums of the 18 matching story rows grouped by Assignee.",
+      "Synthetic feature counts are taken from stories matched by Feature_ID.",
+      "Live commit lead time is last meaningful human commit timestamp minus first meaningful human commit timestamp.",
+      "Live CI reliability is successful Actions runs divided by all Actions runs.",
+      "GitHub deployment records are classified as metadata-only unless runtime deployment evidence is supplied.",
+      "Metric statuses use only calculated, partial, not_available, not_applicable or incomplete.",
+      "DEMO-prefixed records and lifecycle values are generated examples and are not combined with live GitHub counts."
+    ],
+    "unmatched_records": 0
+  }
+}
