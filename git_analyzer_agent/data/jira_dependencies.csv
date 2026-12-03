@@ -1,0 +1,19 @@
+story_id,depends_on_story_id,dependency_type,created_at
+STORY-306,STORY-301,configuration prerequisite,2026-06-01T10:00:00+05:30
+STORY-307,STORY-301,premium service prerequisite,2026-06-03T10:00:00+05:30
+STORY-308,STORY-302,validation rules prerequisite,2026-06-05T10:00:00+05:30
+STORY-309,STORY-307,quote output prerequisite,2026-06-07T10:00:00+05:30
+STORY-310,STORY-306,regional factor configuration,2026-06-09T10:00:00+05:30
+STORY-311,STORY-303,discount eligibility prerequisite,2026-06-11T10:00:00+05:30
+STORY-312,STORY-302,base validation prerequisite,2026-06-13T10:00:00+05:30
+STORY-313,STORY-301,base premium prerequisite,2026-06-15T10:00:00+05:30
+STORY-314,STORY-313,endorsement calculation prerequisite,2026-06-17T10:00:00+05:30
+STORY-315,STORY-306,effective-dated configuration,2026-06-19T10:00:00+05:30
+STORY-316,STORY-309,report data model,2026-06-21T10:00:00+05:30
+STORY-317,STORY-311,discount cap behavior,2026-06-23T10:00:00+05:30
+STORY-318,STORY-317,multi-policy discount precedence,2026-06-25T10:00:00+05:30
+STORY-319,STORY-310,regional rate rules,2026-06-27T10:00:00+05:30
+STORY-320,STORY-309,reporting output,2026-06-29T10:00:00+05:30
+STORY-321,STORY-315,configuration metadata,2026-07-01T10:00:00+05:30
+STORY-322,STORY-307,API error contract,2026-07-03T10:00:00+05:30
+STORY-323,STORY-322,release readiness,2026-07-05T10:00:00+05:30

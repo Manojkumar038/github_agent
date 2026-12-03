@@ -118,6 +118,15 @@ def get_github_commit_details(
             for parent in commit.get("parents", [])
         ],
         "changed_file_count": len(changed_files),
+        "additions": (commit.get("stats") or {}).get("additions"),
+        "deletions": (commit.get("stats") or {}).get("deletions"),
+        "changed_lines": (
+            (commit.get("stats") or {}).get("additions", 0)
+            + (commit.get("stats") or {}).get("deletions", 0)
+            if (commit.get("stats") or {}).get("additions") is not None
+            and (commit.get("stats") or {}).get("deletions") is not None
+            else None
+        ),
         "changed_files": changed_files,
         "url": commit.get("html_url"),
     }

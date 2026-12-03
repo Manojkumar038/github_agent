@@ -1,0 +1,199 @@
+file_name,column_name,data_type,description,example_value,primary_key,foreign_key,nullable_or_required,source_system
+calculation_rules.csv,metric_name,string,Metric name,Story completion,yes,,required,Analytics specification
+calculation_rules.csv,description,string,Description,Completed Jira stories divided by all epic stories.,no,,required,Analytics specification
+calculation_rules.csv,required_data_sources,string,Required data sources,jira_stories.csv,no,,required,Analytics specification
+calculation_rules.csv,input_fields,string,Input fields,"status,story_id",no,,required,Analytics specification
+calculation_rules.csv,formula,string,Formula,count(status='Done') / count(stories) * 100,no,,required,Analytics specification
+calculation_rules.csv,units,string,Units,percent,no,,required,Analytics specification
+calculation_rules.csv,rounding_rule,string,Rounding rule,2 decimal places,no,,required,Analytics specification
+calculation_rules.csv,null_handling,string,Null handling,null when story set is empty,no,,required,Analytics specification
+calculation_rules.csv,calculation_example,string,Calculation example,14 / 23 * 100 = 60.87%,no,,required,Analytics specification
+github_commits.csv,commit_sha,string,Full Git-generated commit object SHA,9e9d929c4914ec0c637a75b0d08fadd2aa3d6928,yes,Git commit SHA / github_commits.csv.commit_sha,required,Git repository
+github_commits.csv,parent_sha,string,Parent sha,9e9d929c4914ec0c637a75b0d08fadd2aa3d6928,no,github_commits.csv.commit_sha,nullable,Git repository
+github_commits.csv,commit_index,integer,Commit index,1,no,,required,Git repository
+github_commits.csv,story_id,string,Stable Jira story identifier,STORY-301,no,jira_stories.csv.story_id,required,Git repository
+github_commits.csv,sprint_id,string,Stable sprint identifier,SPRINT-1,no,jira_sprints.csv.sprint_id,required,Git repository
+github_commits.csv,commit_type,string,Commit type,feature,no,,required,Git repository
+github_commits.csv,author_name,string,Author name,Ethan Brooks,no,,required,Git repository
+github_commits.csv,author_email,string,Author email,ethan.brooks@example.test,no,,required,Git repository
+github_commits.csv,committer_name,string,Committer name,Ethan Brooks,no,,required,Git repository
+github_commits.csv,committer_email,string,Committer email,ethan.brooks@example.test,no,,required,Git repository
+github_commits.csv,author_date,timestamp,Author date,2026-06-01T11:09:00+05:30,no,,required,Git repository
+github_commits.csv,committer_date,timestamp,Committer date,2026-06-01T11:09:00+05:30,no,,required,Git repository
+github_commits.csv,committed_at,timestamp,Git author/commit timestamp with timezone,2026-06-01T11:09:00+05:30,no,,required,Git repository
+github_commits.csv,message,string,Message,STORY-301: Implement policy rating capability 001,no,,required,Git repository
+github_commits.csv,changed_files,string,Changed files,.env.example;.github/workflows/ci.yml;.gitignore;README.md;package.json;src/app.js;src/config/index.js;src/controllers/ratingController.js;src/middleware/errorHandler.js;src/middleware/validate.js;src/routes/ratingRoutes.js;src/server.js;src/services/adjustmentRules.js;src/services/discountService.js;src/services/premiumService.js;src/services/ratingConfigService.js;src/services/reportService.js;src/services/validationService.js;src/utils/errors.js;src/utils/money.js;tests/integration/httpServer.test.js;tests/integration/ratingApi.test.js;tests/unit/discountService.test.js;tests/unit/generatedStoryCases.test.js;tests/unit/premiumService.test.js;tests/unit/validationService.test.js,no,,required,Git repository
+github_commits.csv,lines_added,integer,Lines added,352,no,,required,Git repository
+github_commits.csv,lines_deleted,integer,Lines deleted,0,no,,required,Git repository
+github_deployment_approvals.csv,approval_id,string,Approval id,APR-REL-2026-01-PROD,yes,,required,Local GitHub source records
+github_deployment_approvals.csv,release_id,string,Release identifier,REL-2026-01,no,github_releases.csv.release_id,required,Local GitHub source records
+github_deployment_approvals.csv,environment,string,"Deployment environment: DEV, TEST or PROD",PROD,no,,required,Local GitHub source records
+github_deployment_approvals.csv,requested_at,timestamp,Requested at,2026-06-21T06:41:00+05:30,no,,required,Local GitHub source records
+github_deployment_approvals.csv,decided_at,timestamp,Decided at,2026-06-21T14:41:00+05:30,no,,nullable,Local GitHub source records
+github_deployment_approvals.csv,approver,string,Approver,Ethan Brooks,no,,required,Local GitHub source records
+github_deployment_approvals.csv,decision,string,Decision,APPROVED,no,,required,Local GitHub source records
+github_deployment_approvals.csv,comment,string,Comment,Production change window approved after release evidence review.,no,,required,Local GitHub source records
+github_deployment_approvals.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_deployments.csv,deployment_id,string,Deployment identifier,DEP-30001,yes,github_deployments.csv.deployment_id,nullable,Local GitHub source records
+github_deployments.csv,release_id,string,Release identifier,REL-2026-01,no,github_releases.csv.release_id,required,Local GitHub source records
+github_deployments.csv,environment,string,"Deployment environment: DEV, TEST or PROD",DEV,no,,required,Local GitHub source records
+github_deployments.csv,commit_sha,string,Full Git-generated commit object SHA,673342ed8a04575a6c78737aa10e4753102a17ba,no,Git commit SHA / github_commits.csv.commit_sha,required,Local GitHub source records
+github_deployments.csv,started_at,timestamp,Started at,2026-06-17T23:18:00+05:30,no,,required,Local GitHub source records
+github_deployments.csv,completed_at,timestamp,Completion timestamp with timezone; blank when unfinished,2026-06-17T23:32:00+05:30,no,,required,Local GitHub source records
+github_deployments.csv,status,string,Source status for this record,FAILED,no,,required,Local GitHub source records
+github_deployments.csv,attempt_number,integer,Attempt number,1,no,,required,Local GitHub source records
+github_deployments.csv,deployment_kind,string,Deployment kind,PROMOTION,no,,required,Local GitHub source records
+github_deployments.csv,rollback_of_deployment_id,string,Rollback of deployment id,DEP-30012,no,github_deployments.csv.deployment_id,nullable,Local GitHub source records
+github_deployments.csv,workflow_run_id,string,Foreign key to github_workflow_runs.csv.run_id,RUN-10004,no,github_workflow_runs.csv.run_id,required,Local GitHub source records
+github_deployments.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_failure_logs.csv,failure_id,string,Failure id,FAIL-001,yes,,required,Local GitHub source records
+github_failure_logs.csv,run_id,string,Workflow run identifier,RUN-10004,no,github_workflow_runs.csv.run_id,required,Local GitHub source records
+github_failure_logs.csv,workflow_name,string,Workflow name,Deploy to DEV,no,,required,Local GitHub source records
+github_failure_logs.csv,job_name,string,Job name,dev-deployment,no,,required,Local GitHub source records
+github_failure_logs.csv,deployment_id,string,Deployment identifier,DEP-30001,no,github_deployments.csv.deployment_id,nullable,Local GitHub source records
+github_failure_logs.csv,timestamp,string,Timestamp,2026-06-17T23:32:00+05:30,no,,required,Local GitHub source records
+github_failure_logs.csv,log_level,string,Log level,ERROR,no,,required,Local GitHub source records
+github_failure_logs.csv,error_message,string,Error message,Deployment timed out while waiting for the rollout to become available.,no,,required,Local GitHub source records
+github_failure_logs.csv,failure_reason,string,Failure reason,Deployment timed out while waiting for the rollout to become available.,no,,nullable,Local GitHub source records
+github_failure_logs.csv,related_commit_sha,string,Related commit sha,a6d3acc9b72aa52ce301e54ff2e84e3fada0edea,no,github_commits.csv.commit_sha,required,Local GitHub source records
+github_failure_logs.csv,related_story_id,string,Related story id,STORY-308,no,jira_stories.csv.story_id,nullable,Local GitHub source records
+github_failure_logs.csv,cause_confidence,string,Cause confidence,SUSPECTED,no,,required,Local GitHub source records
+github_failure_logs.csv,suggested_fix,string,Suggested fix,"Inspect rollout events, readiness probes and deployment timeout configuration before retrying.",no,,required,Local GitHub source records
+github_failure_logs.csv,supporting_evidence,string,Supporting evidence,Deployment DEP-30001 recorded status FAILED; workflow RUN-10004 conclusion=failure; event log contains the matching error.,no,,required,Local GitHub source records
+github_failure_logs.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_pr_commits.csv,pr_number,integer,Pull request number,201,yes,github_pull_requests.csv.pr_number,required,Local GitHub source records
+github_pr_commits.csv,commit_sha,string,Full Git-generated commit object SHA,9e9d929c4914ec0c637a75b0d08fadd2aa3d6928,yes,Git commit SHA / github_commits.csv.commit_sha,required,Local GitHub source records
+github_pr_commits.csv,associated_at,timestamp,Associated at,2026-06-01T11:09:00+05:30,no,,required,Local GitHub source records
+github_pr_commits.csv,story_id,string,Stable Jira story identifier,STORY-301,no,jira_stories.csv.story_id,required,Local GitHub source records
+github_pr_reviews.csv,review_id,string,Review id,REV-201-1,yes,github_pr_reviews.csv.review_id,required,Local GitHub source records
+github_pr_reviews.csv,pr_number,integer,Pull request number,201,no,github_pull_requests.csv.pr_number,required,Local GitHub source records
+github_pr_reviews.csv,reviewer,string,Reviewer,Maya Chen,no,,required,Local GitHub source records
+github_pr_reviews.csv,submitted_at,timestamp,Submitted at,2026-06-01T14:23:00+05:30,no,,required,Local GitHub source records
+github_pr_reviews.csv,state,string,State,APPROVED,no,,required,Local GitHub source records
+github_pr_reviews.csv,body,string,Body,Reviewed the service behavior and test coverage; no blocking issues found.,no,,required,Local GitHub source records
+github_pr_reviews.csv,round_number,integer,Round number,1,no,,required,Local GitHub source records
+github_pr_reviews.csv,comments_count,integer,Comments count,1,no,,required,Local GitHub source records
+github_pr_reviews.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_pull_requests.csv,pr_number,integer,Pull request number,201,yes,github_pull_requests.csv.pr_number,required,Local GitHub source records
+github_pull_requests.csv,title,string,Title,"STORY-301: Establish policy base-rate calculation, Validate coverage amount and policy term",no,,required,Local GitHub source records
+github_pull_requests.csv,description,string,Description,"Implements Establish policy base-rate calculation, Validate coverage amount and policy term, Implement discount eligibility evaluation, Apply risk-tier premium multipliers. Includes service changes, regression coverage and validation updates.",no,,required,Local GitHub source records
+github_pull_requests.csv,author,string,Author,Ethan Brooks,no,,required,Local GitHub source records
+github_pull_requests.csv,source_branch,string,Source branch,feature/story-301-delivery,no,,required,Local GitHub source records
+github_pull_requests.csv,target_branch,string,Target branch,main,no,,required,Local GitHub source records
+github_pull_requests.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-01T11:24:00+05:30,no,,required,Local GitHub source records
+github_pull_requests.csv,first_review_at,timestamp,First review at,2026-06-01T14:23:00+05:30,no,,nullable,Local GitHub source records
+github_pull_requests.csv,merged_at,timestamp,Merged at,2026-06-03T17:18:00+05:30,no,,nullable,Local GitHub source records
+github_pull_requests.csv,status,string,Source status for this record,MERGED,no,,required,Local GitHub source records
+github_pull_requests.csv,related_story_ids,string,Semicolon-delimited Jira story IDs linked by source evidence,STORY-301;STORY-302;STORY-303;STORY-304,no,jira_stories.csv.story_id (semicolon-delimited),required,Local GitHub source records
+github_pull_requests.csv,commit_shas,string,Semicolon-delimited actual Git commit SHAs associated with a PR,9e9d929c4914ec0c637a75b0d08fadd2aa3d6928;231260964c5c0113ebeb7e37fc2bd59d2619a48a;dd4e06127355b5a9a4cca3b8cd0bdd6787bbdbb5;ad9fa66bcc94c5de0696a536a0fdc1b95f77bfa0;df495993194850592940db1f0c5e557472b5cc28,no,github_commits.csv.commit_sha (semicolon-delimited),required,Local GitHub source records
+github_pull_requests.csv,review_rounds,string,Review rounds,1,no,,required,Local GitHub source records
+github_pull_requests.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_releases.csv,release_id,string,Release identifier,REL-2026-01,yes,github_releases.csv.release_id,required,Local GitHub source records
+github_releases.csv,tag,string,Tag,v1.1.0,no,,required,Local GitHub source records
+github_releases.csv,build_version,string,Build version,1.1.0,no,,required,Local GitHub source records
+github_releases.csv,release_commit_sha,string,Release commit sha,673342ed8a04575a6c78737aa10e4753102a17ba,no,github_commits.csv.commit_sha,required,Local GitHub source records
+github_releases.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-17T19:06:00+05:30,no,,required,Local GitHub source records
+github_releases.csv,included_pr_numbers,string,Semicolon-delimited PR numbers in a release,201;202;203;204,no,github_pull_requests.csv.pr_number (semicolon-delimited),required,Local GitHub source records
+github_releases.csv,included_commit_shas,string,Semicolon-delimited actual Git commit SHAs in a release,9e9d929c4914ec0c637a75b0d08fadd2aa3d6928;231260964c5c0113ebeb7e37fc2bd59d2619a48a;dd4e06127355b5a9a4cca3b8cd0bdd6787bbdbb5;ad9fa66bcc94c5de0696a536a0fdc1b95f77bfa0;df495993194850592940db1f0c5e557472b5cc28;3d6ca63d7f1739c27e7aba39af4e30f7bdfe544a;c5ae5b80a750aafacc492d2e9db5ce87f99a27c7;26295747c0ad4b7b1b3a894d0f629eb9d8110d31;c4ff17846da7e86993926a6501b6b3019e23f94f;7fb67980aadc43a213aecaf86c8ed19ce615dbb2;c30fd021c029f3d247081fa4b14e029098a56ce9;07258450f4f390c54c5856b93d0ae655e5bfda03;2a04181699538657349df2649b8fdc359e120f05;7305a1345f63a51945915bff677826164994d9c3;53d017ae5c87adf55e4626b703b7c79db2622ac9;a6d3acc9b72aa52ce301e54ff2e84e3fada0edea;d0e6b9d44cbee43ca7c1a0f5c620bf999d99cb23;9ea5afe5274cae7b7f6d59e8e4d4ff0eb17b745e;e97d501a7614c56bc93f422eec9fb04998121087;673342ed8a04575a6c78737aa10e4753102a17ba,no,github_commits.csv.commit_sha (semicolon-delimited),required,Local GitHub source records
+github_releases.csv,status,string,Release status,RELEASED,no,,required,Local GitHub source records
+github_releases.csv,release_notes,string,Release notes,"Release includes STORY-301: Establish policy base-rate calculation, Validate coverage amount and policy term, STORY-301: Establish policy base-rate calculation, Validate coverage amount and policy term, STORY-301: Establish policy base-rate calculation, Validate coverage amount and policy term, STORY-305: Add loyalty discount qualification, Version rating configuration and rate tables",no,,required,Local GitHub source records
+github_releases.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_workflow_jobs.csv,job_id,string,Job id,JOB-20001,yes,,required,Local GitHub source records
+github_workflow_jobs.csv,run_id,string,Workflow run identifier,RUN-10001,no,github_workflow_runs.csv.run_id,required,Local GitHub source records
+github_workflow_jobs.csv,job_name,string,Job name,build,no,,required,Local GitHub source records
+github_workflow_jobs.csv,started_at,timestamp,Started at,2026-06-17T19:06:00+05:30,no,,required,Local GitHub source records
+github_workflow_jobs.csv,completed_at,timestamp,Completion timestamp with timezone; blank when unfinished,2026-06-17T19:13:00+05:30,no,,required,Local GitHub source records
+github_workflow_jobs.csv,status,string,Source status for this record,completed,no,,required,Local GitHub source records
+github_workflow_jobs.csv,conclusion,string,Conclusion,success,no,,required,Local GitHub source records
+github_workflow_jobs.csv,failure_reason,string,Failure reason,Deployment timed out while waiting for the rollout to become available.,no,,nullable,Local GitHub source records
+github_workflow_jobs.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+github_workflow_runs.csv,workflow_id,string,Workflow id,WF-BUILD,no,,required,Local GitHub source records
+github_workflow_runs.csv,workflow_name,string,Workflow name,Build,no,,required,Local GitHub source records
+github_workflow_runs.csv,run_id,string,Workflow run identifier,RUN-10001,yes,github_workflow_runs.csv.run_id,required,Local GitHub source records
+github_workflow_runs.csv,release_id,string,Release identifier,REL-2026-01,no,github_releases.csv.release_id,required,Local GitHub source records
+github_workflow_runs.csv,commit_sha,string,Full Git-generated commit object SHA,673342ed8a04575a6c78737aa10e4753102a17ba,no,Git commit SHA / github_commits.csv.commit_sha,required,Local GitHub source records
+github_workflow_runs.csv,start_at,timestamp,Start at,2026-06-17T19:06:00+05:30,no,,required,Local GitHub source records
+github_workflow_runs.csv,completed_at,timestamp,Completion timestamp with timezone; blank when unfinished,2026-06-17T19:13:00+05:30,no,,required,Local GitHub source records
+github_workflow_runs.csv,status,string,Source status for this record,completed,no,,required,Local GitHub source records
+github_workflow_runs.csv,conclusion,string,Conclusion,success,no,,required,Local GitHub source records
+github_workflow_runs.csv,deployment_id,string,Deployment identifier,DEP-30001,no,github_deployments.csv.deployment_id,nullable,Local GitHub source records
+github_workflow_runs.csv,source_status,string,Source status for owner-confirmed platform records,actual,no,,required,Local GitHub source records
+jira_blockers.csv,blocker_id,string,Blocker id,BLK-001,yes,,required,Local Jira source records
+jira_blockers.csv,story_id,string,Stable Jira story identifier,STORY-315,no,jira_stories.csv.story_id,required,Local Jira source records
+jira_blockers.csv,description,string,Description,Approved effective-dated regional rate table has not been supplied by actuarial operations.,no,,required,Local Jira source records
+jira_blockers.csv,opened_at,timestamp,Opened at,2026-08-03T10:00:00+05:30,no,,required,Local Jira source records
+jira_blockers.csv,resolved_at,timestamp,Resolved at,2026-08-20T15:00:00+05:30,no,,nullable,Local Jira source records
+jira_blockers.csv,status,string,Source status for this record,OPEN,no,,required,Local Jira source records
+jira_blockers.csv,severity,string,Severity,HIGH,no,,required,Local Jira source records
+jira_blockers.csv,evidence,string,Evidence,Jira comment JCOM-0031; missing approved rate table artifact.,no,,required,Local Jira source records
+jira_comments.csv,comment_id,string,Comment id,JCOM-0001,yes,,required,Local Jira source records
+jira_comments.csv,story_id,string,Stable Jira story identifier,STORY-301,no,jira_stories.csv.story_id,required,Local Jira source records
+jira_comments.csv,author,string,Author,Ravi Narayan,no,,required,Local Jira source records
+jira_comments.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-03T09:00:00+05:30,no,,required,Local Jira source records
+jira_comments.csv,comment_type,string,Comment type,Requirement clarification,no,,required,Local Jira source records
+jira_comments.csv,body,string,Body,The acceptance criteria should specify whether the loyalty benefit is applied before or after the policy-class cap. Please confirm the precedence.,no,,required,Local Jira source records
+jira_comments.csv,sentiment_label,string,Sentiment label,neutral,no,,required,Local Jira source records
+jira_dependencies.csv,story_id,string,Stable Jira story identifier,STORY-306,yes,jira_stories.csv.story_id,required,Local Jira source records
+jira_dependencies.csv,depends_on_story_id,string,Depends on story id,STORY-301,yes,jira_stories.csv.story_id,required,Local Jira source records
+jira_dependencies.csv,dependency_type,string,Dependency type,configuration prerequisite,no,,required,Local Jira source records
+jira_dependencies.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-01T10:00:00+05:30,no,,required,Local Jira source records
+jira_epics.csv,epic_id,string,Stable Jira epic identifier,EPIC-1042,yes,jira_epics.csv.epic_id,required,Local Jira source records
+jira_epics.csv,name,string,Name,Policy Rating Engine Upgrade,no,,required,Local Jira source records
+jira_epics.csv,description,string,Description,"Upgrade the Node.js policy rating service with auditable premium calculation, discount controls, policy validation, versioned rating configuration, REST APIs and policy reporting.",no,,required,Local Jira source records
+jira_epics.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-01T09:00:00+05:30,no,,required,Local Jira source records
+jira_epics.csv,planned_completion_at,timestamp,Planned completion at,2026-08-23T23:59:00+05:30,no,,required,Local Jira source records
+jira_epics.csv,status,string,Source status for this record,In Progress,no,,required,Local Jira source records
+jira_epics.csv,priority,string,Priority,Highest,no,,required,Local Jira source records
+jira_epics.csv,story_ids,string,Story ids,STORY-301;STORY-302;STORY-303;STORY-304;STORY-305;STORY-306;STORY-307;STORY-308;STORY-309;STORY-310;STORY-311;STORY-312;STORY-313;STORY-314;STORY-315;STORY-316;STORY-317;STORY-318;STORY-319;STORY-320;STORY-321;STORY-322;STORY-323,no,jira_stories.csv.story_id (semicolon-delimited),required,Local Jira source records
+jira_scope_changes.csv,change_id,string,Change id,SCOPE-001,yes,,required,Local Jira source records
+jira_scope_changes.csv,epic_id,string,Stable Jira epic identifier,EPIC-1042,no,jira_epics.csv.epic_id,required,Local Jira source records
+jira_scope_changes.csv,story_id,string,Stable Jira story identifier,STORY-311,no,jira_stories.csv.story_id,required,Local Jira source records
+jira_scope_changes.csv,requested_at,timestamp,Requested at,2026-07-01T10:00:00+05:30,no,,required,Local Jira source records
+jira_scope_changes.csv,requested_by,string,Requested by,Underwriting Product Owner,no,,required,Local Jira source records
+jira_scope_changes.csv,change_description,string,Change description,Clarified that the commercial discount cap is 10% and cannot be combined with loyalty discounts to exceed the cap.,no,,required,Local Jira source records
+jira_scope_changes.csv,impact,string,Impact,Rework discount precedence and add combined-discount regression coverage.,no,,required,Local Jira source records
+jira_scope_changes.csv,decision,string,Decision,Approved,no,,required,Local Jira source records
+jira_scope_changes.csv,decision_at,timestamp,Decision at,2026-07-02T15:00:00+05:30,no,,required,Local Jira source records
+jira_sprints.csv,sprint_id,string,Stable sprint identifier,SPRINT-1,yes,jira_sprints.csv.sprint_id,required,Local Jira source records
+jira_sprints.csv,epic_id,string,Stable Jira epic identifier,EPIC-1042,no,jira_epics.csv.epic_id,required,Local Jira source records
+jira_sprints.csv,name,string,Name,Sprint 1,no,,required,Local Jira source records
+jira_sprints.csv,start_at,timestamp,Start at,2026-06-01T00:00:00+05:30,no,,required,Local Jira source records
+jira_sprints.csv,end_at,timestamp,End at,2026-06-14T23:59:00+05:30,no,,required,Local Jira source records
+jira_sprints.csv,goal,string,Goal,Initial development,no,,required,Local Jira source records
+jira_sprints.csv,planned_commit_count,integer,Planned commit count,15,no,,required,Local Jira source records
+jira_sprints.csv,state,string,State,CLOSED,no,,required,Local Jira source records
+jira_stories.csv,story_id,string,Stable Jira story identifier,STORY-301,yes,jira_stories.csv.story_id,required,Local Jira source records
+jira_stories.csv,epic_id,string,Stable Jira epic identifier,EPIC-1042,no,jira_epics.csv.epic_id,required,Local Jira source records
+jira_stories.csv,sprint_id,string,Stable sprint identifier,SPRINT-1,no,jira_sprints.csv.sprint_id,required,Local Jira source records
+jira_stories.csv,title,string,Title,Establish policy base-rate calculation,no,,required,Local Jira source records
+jira_stories.csv,description,string,Description,"As an underwriting service, calculate the technical premium from coverage exposure, policy class and the active base-rate table. The calculation must use decimal-safe currency rounding and return a traceable breakdown.",no,,required,Local Jira source records
+jira_stories.csv,acceptance_criteria,string,Acceptance criteria,"Given a valid policy, the service returns a base premium and a reproducible calculation breakdown.",no,,required,Local Jira source records
+jira_stories.csv,story_points,integer,Story points,5,no,,required,Local Jira source records
+jira_stories.csv,status,string,Source status for this record,Done,no,,required,Local Jira source records
+jira_stories.csv,priority,string,Priority,Highest,no,,required,Local Jira source records
+jira_stories.csv,assignee,string,Assignee,Maya Chen,no,,required,Local Jira source records
+jira_stories.csv,created_at,timestamp,Record creation timestamp with timezone,2026-06-01T09:00:00+05:30,no,,required,Local Jira source records
+jira_stories.csv,development_start_at,timestamp,Development start at,2026-06-02T11:00:00+05:30,no,,required,Local Jira source records
+jira_stories.csv,completion_at,timestamp,Completion at,2026-06-05T16:00:00+05:30,no,,nullable,Local Jira source records
+jira_stories.csv,planned_completion_at,timestamp,Planned completion at,2026-06-13T23:59:00+05:30,no,,required,Local Jira source records
+jira_stories.csv,labels,string,Labels,premium;rating-core,no,,required,Local Jira source records
+jira_stories.csv,components,string,Components,Premium Calculation,no,,required,Local Jira source records
+jira_story_history.csv,history_id,string,History id,JH-0001,yes,,required,Local Jira source records
+jira_story_history.csv,story_id,string,Stable Jira story identifier,STORY-301,no,jira_stories.csv.story_id,required,Local Jira source records
+jira_story_history.csv,field,string,Field,status,no,,required,Local Jira source records
+jira_story_history.csv,from_value,string,From value,To Do,no,,required,Local Jira source records
+jira_story_history.csv,to_value,string,To value,In Progress,no,,required,Local Jira source records
+jira_story_history.csv,changed_at,timestamp,Changed at,2026-06-02T11:00:00+05:30,no,,required,Local Jira source records
+jira_story_history.csv,changed_by,string,Changed by,Maya Chen,no,,required,Local Jira source records
+validation/feature_ground_truth.csv,validation_feature_name,string,Validation feature name,Premium Calculation,yes,,required,Validation-only ground truth
+validation/feature_ground_truth.csv,story_id,string,Stable Jira story identifier,STORY-301,yes,jira_stories.csv.story_id,required,Validation-only ground truth
+validation/feature_ground_truth.csv,purpose,string,Purpose,Offline evaluation only; never include as agent input.,no,,required,Validation-only ground truth
+DATA_DICTIONARY.csv,file_name,string,Data dictionary metadata field,file_name,yes,,required,Analytics specification
+DATA_DICTIONARY.csv,column_name,string,Data dictionary metadata field,column_name,yes,,required,Analytics specification
+DATA_DICTIONARY.csv,data_type,string,Data dictionary metadata field,data_type,no,,required,Analytics specification
+DATA_DICTIONARY.csv,description,string,Data dictionary metadata field,description,no,,required,Analytics specification
+DATA_DICTIONARY.csv,example_value,string,Data dictionary metadata field,example_value,no,,required,Analytics specification
+DATA_DICTIONARY.csv,primary_key,string,Data dictionary metadata field,primary_key,no,,required,Analytics specification
+DATA_DICTIONARY.csv,foreign_key,string,Data dictionary metadata field,foreign_key,no,,required,Analytics specification
+DATA_DICTIONARY.csv,nullable_or_required,string,Data dictionary metadata field,nullable_or_required,no,,required,Analytics specification
+DATA_DICTIONARY.csv,source_system,string,Data dictionary metadata field,source_system,no,,required,Analytics specification

@@ -5,7 +5,8 @@ viewing its schema-conforming report.
 
 ## Use
 
-Install dependencies from the repository root if needed:
+Install dependencies from the repository root if needed. The MCP extra installs
+the GitHub MCP client support used by the ADK agent:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -17,37 +18,57 @@ Start the local agent-backed web app:
 python engineering_intelligence_dashboard/server.py
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765), enter a GitHub repository
-URL, and click **Analyze repository**. Progress updates are driven by actual
-agent/tool events. The final report is validated against
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The repository field is
+pre-filled with `Manojkumar038/banking-platform`; click **Analyze repository**
+to run the agent against that repository and the local data tables. The dashboard
+uses the compact dark engineering-intelligence layout shown in the UI preview. Progress
+updates are driven by actual agent/tool events. The final report is validated against
 [`../git_analyzer_agent/engineering_intelligence_dashboard.schema.json`](../git_analyzer_agent/engineering_intelligence_dashboard.schema.json)
-before it is shown. The overview fits one desktop viewport; select a card to
-open its details. Smaller screens can scroll for readability.
+before it is shown. Sprint filtering uses the local Jira sprint boundaries and
+story completion. Metrics without supporting source evidence remain unavailable
+instead of being invented. The owner-provided Jira and GitHub tables are treated
+as actual source records and are identified as local datasets; they are not
+presented as live API queries. The feature portfolio lists story counts, exact
+runtime commit matches, feature status, and development lead time. Selecting a
+feature opens its linked stories, contributors, PR reviews, blockers, deployment
+timeline, and feature-scoped AI analysis. Feature lead time is measured from the
+first exact-SHA-linked runtime commit to the last merge of a feature-linked PR,
+and is shown only when the feature stories and PRs are complete. The dashboard calculates
+forecast, risk, PR review lag, and deployment delays from the local tables.
+Commit velocity uses the full runtime repository history; rework and churn are
+explicitly labeled estimates based on commit-subject keywords and GitHub commit
+change statistics. Metrics that combine local records and runtime commits retain
+source/provenance labels. Smaller screens can scroll for readability.
 
 The report's `generated_at` timestamp is set by the local server after the
 agent returns and the schema validation succeeds.
 
 The server loads credentials from `git_analyzer_agent/.env`. Configure the
-provider key required by the ADK agent and `GITHUB_TOKEN` if access to private
-repositories or higher GitHub API limits is needed. Credentials stay on the
-local backend. The repository URL and evidence included in the agent prompt are
-sent to the configured AI provider. The server binds to localhost only.
+provider key required by the ADK agent and `GITHUB_TOKEN` for the official
+GitHub-hosted MCP server at `https://api.githubcopilot.com/mcp/`. The agent uses the MCP server's read-only
+commit tools. Deterministic commit counts and per-commit change statistics are
+also retrieved by the local backend through the GitHub REST API. Set
+`GITHUB_MCP_SERVER_URL` to override the endpoint. The token stays on the local
+backend. The repository URL and evidence included in the agent prompt are sent
+to the configured AI provider. The server binds to localhost only.
 
-The agent uses `jira_epic_feature_user_story_traceability.csv` only for rows
-matching the requested repository. Matching rows supply the Jira-style epic,
-feature, story, status, estimate, planned-date, and sprint information. The
-banking-platform CSV explicitly labels this hierarchy and its linked fixture
-metrics as synthetic; the dashboard must preserve that provenance rather than
-present it as verified Jira data. Live commits, pull requests, Actions,
-deployments, and contributors come from the GitHub tools, not CSV rollups.
-Sprint membership and story completion are summarized from the CSV's Story
-rows. That CSV does not contain sprint boundaries, so sprint start/end dates and
-sprint-specific GitHub activity remain unavailable instead of being inferred.
-For repositories without matching CSV rows, Jira and sprint linkage is reported
-as unavailable.
+The files in `git_analyzer_agent/data/` supply Jira stories, epics, sprints,
+comments, blockers, dependencies, scope changes, story history, and local
+GitHub PR/review, deployment, release, and workflow evidence. The agent follows
+`DATA_DICTIONARY.csv` and `calculation_rules.csv`; local records are labeled as
+local datasets, distinct from runtime GitHub API evidence. The
+`github_commits.csv` and
+`sample_dashboard_output.json` files are not authoritative commit inputs. Commit
+records are retrieved read-only from the repository URL supplied at runtime.
+The Jira story table has no repository or commit fields. Feature-level commits
+are attributed only when the local PR/story/commit tables provide exact story
+IDs and commit SHAs; matching names or dates are not used to infer links.
+Unmatched runtime commits remain repository-wide context.
 
 To open an existing report instead, click **Open saved report** and choose a
-schema-conforming JSON file.
+schema-conforming JSON report. Reports downloaded from the dashboard also
+include deterministic Jira analytics and the delivery metrics with their
+provenance.
 
 ## Creating a real GitHub commit
 

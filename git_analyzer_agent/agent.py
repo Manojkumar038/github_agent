@@ -1,4 +1,6 @@
 from google.adk.agents.llm_agent import Agent
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 
 # ADK loads this project as the ``git_analyzer_agent`` package.
 # Keep the existing project root importable.
@@ -6,34 +8,40 @@ import csv
 import json
 import os
 import sys
-import tempfile
 
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from github_report_generator import generate_github_report
-from analysis.repository_data_extractor import (
-    build_lead_time_payload,
-    build_pull_request_analysis_payload,
-)
-
-
-
 def load_engineering_dataset(file_name: str) -> dict:
-    """Load a named JSON dataset or CSV traceability file from this project."""
+    """Load a JSON or CSV dataset from this project or its data directory."""
     if not isinstance(file_name, str) or not file_name.strip():
         return {"error": "A dataset JSON or CSV filename is required."}
 
-    file_name = file_name.strip()
+    file_name = file_name.strip().replace("\\", "/")
+    path_parts = file_name.split("/")
     extension = os.path.splitext(file_name)[1].lower()
-    if os.path.basename(file_name) != file_name or extension not in {".json", ".csv"}:
+    if (
+        len(path_parts) not in {1, 2}
+        or any(part in {"", ".", ".."} for part in path_parts)
+        or (len(path_parts) == 2 and path_parts[0] != "data")
+        or extension not in {".json", ".csv"}
+    ):
         return {
-            "error": "The dataset must be a JSON or CSV filename in the project directory."
+            "error": "The dataset must be a JSON or CSV file in the project or data directory."
         }
 
-    dataset_path = os.path.join(PROJECT_ROOT, file_name)
+    dataset_path = os.path.realpath(os.path.join(PROJECT_ROOT, *path_parts))
+    allowed_roots = (
+        os.path.realpath(PROJECT_ROOT),
+        os.path.realpath(os.path.join(PROJECT_ROOT, "data")),
+    )
+    if not any(
+        os.path.commonpath((root, dataset_path)) == root and dataset_path != root
+        for root in allowed_roots
+    ):
+        return {"error": "The dataset path must stay inside the project or data directory."}
 
     try:
         with open(dataset_path, "r", encoding="utf-8-sig") as file:
@@ -52,113 +60,38 @@ def load_engineering_dataset(file_name: str) -> dict:
         return {"error": f"Could not read dataset '{file_name}': {exc}"}
 
 
-def extract_repository_payload(repository_url: str, branch_name: str | None = None) -> dict:
-    """
-    Return the normalized repository dataset used for feature and deployment
-    lead-time analysis. This includes repository metadata, commits, PRs,
-    deployments, actions, releases, and tags.
+GITHUB_MCP_SERVER_URL = os.getenv(
+    "GITHUB_MCP_SERVER_URL",
+    "https://api.githubcopilot.com/mcp/",
+)
 
-    If branch_name is provided, the payload is narrowed to that one feature branch
-    to reduce token usage and keep the analysis focused.
-    """
-    if not repository_url or not isinstance(repository_url, str):
-        return {"error": "A GitHub repository URL is required."}
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
+GITHUB_MCP_TOOLS = [
+    "get_commit",
+    "list_commits",
+]
 
-    try:
-        return build_lead_time_payload(repository_url, branch_name=branch_name)
-    except Exception as exc:
-        return {
-            "error": str(exc),
-            "repository_url": repository_url,
-            "branch_name": branch_name,
-        }
-
-
-def generate_repository_report(repository_url: str) -> dict:
-    """
-    Generate a fresh, deterministic GitHub development lead-time report.
-
-    The report uses repository metadata, branches, and human commit
-    timestamps only. It does not collect PRs, reviews, deployments,
-    GitHub Actions, releases, or tags.
-    """
-    if not repository_url or not isinstance(repository_url, str):
-        return {
-            "error": "A GitHub repository URL is required."
-        }
-
-    try:
-        # Generate the report in memory. A temporary JSON file is used only
-        # because the generator supports an optional output path; the file
-        # is deleted immediately after generation.
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            suffix=".json",
-            delete=False,
-            encoding="utf-8",
-        ) as temp_file:
-            temp_path = temp_file.name
-
-        try:
-            report = generate_github_report(
-                repository_url=repository_url,
-                output_path=temp_path,
-            )
-
-            # Return only the structured report to ADK.
-            # Do not return the raw temporary file contents separately.
-            return report
-
-        finally:
-            try:
-                os.remove(temp_path)
-            except OSError:
-                pass
-
-    except Exception as exc:
-        return {
-            "error": str(exc),
-            "repository_url": repository_url,
-        }
-
-
-def analyze_pull_request(
-    repository_url: str,
-    pull_number: int,
-    max_patch_chars: int = 24000,
-) -> dict:
-    """Return review lifecycle metrics and commit-level evidence for one PR."""
-    if not repository_url or not isinstance(repository_url, str):
-        return {"error": "A GitHub repository URL is required."}
-    if not isinstance(pull_number, int) or pull_number <= 0:
-        return {"error": "A positive pull request number is required."}
-
-    try:
-        return build_pull_request_analysis_payload(
-            repository_url,
-            pull_number,
-            max_patch_chars=max_patch_chars,
-        )
-    except Exception as exc:
-        return {
-            "error": str(exc),
-            "repository_url": repository_url,
-            "pull_number": pull_number,
-        }
+github_mcp_toolset = McpToolset(
+    connection_params=StreamableHTTPConnectionParams(
+        url=GITHUB_MCP_SERVER_URL,
+        headers={"Authorization": f"Bearer {GITHUB_TOKEN}"} if GITHUB_TOKEN else None,
+    ),
+    tool_filter=GITHUB_MCP_TOOLS,
+)
 
 
 root_agent = Agent(
     model="openai/gpt-5.6-luna",
     name="root_agent",
     description=(
-        "A repository engineering intelligence agent. It collects GitHub and available "
-        "project evidence and produces a dashboard payload matching the supplied schema."
+        "A Jira-led engineering intelligence agent that uses the read-only GitHub MCP "
+        "server for runtime repository commits and returns the dashboard schema."
     ),
     instruction="""
     # Role
 
-    Act as a Senior Software Engineer, GitHub Repository Analyst, Code Quality Reviewer,
-    and Development Process Improvement Expert.
+    Act as a Senior Software Engineer, Jira delivery analyst, GitHub repository
+    engineering-practices reviewer, and development process improvement expert.
 
     # Objective
     Produce a complete Engineering Intelligence Dashboard JSON report that conforms
@@ -168,55 +101,71 @@ root_agent = Agent(
     substitute the older lead-time-only report format.
 
     # Evidence collection
-    - For a live GitHub repository, call `extract_repository_payload` and
-      `generate_repository_report`. Use repository metadata, commits, PRs, Actions,
-      deployments, releases, and tags returned by these tools as the evidence source.
-      Use `analyze_pull_request` for PR review/commit details when needed to support
-      a material lifecycle metric or insight.
     - You MUST call `load_engineering_dataset` for
-      `jira_epic_feature_user_story_traceability.csv` on every repository analysis.
-      Use rows only when `GitHub_Repository` matches the requested repository
-      (case-insensitive GitHub owner/repository comparison). When matched, use the
-      CSV as the source for the Jira-style epic, feature, story, status, priority,
-      assignee, story points, planned dates, sprint membership, and other work-item
-      linked fields. The CSV's `Data_Source` and `Provenance_Notes` are authoritative
-      for whether those fields are synthetic; label them accordingly and do not call
-      synthetic hierarchy actual Jira data.
-    - GitHub tools are the only source for live repository facts, commits, branches,
-      pull requests, reviews, Actions, deployments, and contributors. CSV columns
-      beginning with `Synthetic_` may be reported only as separate synthetic fixture
-      evidence; never use them as live GitHub metrics or combine them with actual
-      counts. If the CSV does not match, do not use its rows or infer work items.
-    - For a matching CSV, create sprint analytics from distinct `Sprint_ID` values
-      on Story rows. Count assigned stories and completed stories from those rows;
-      calculate story-point totals only from CSV story points. If sprint start/end
-      dates are absent, set them to null (do not substitute story scheduled dates),
-      set sprint status to `unknown`, and leave carryover and sprint-linked GitHub
-      metrics null unless records directly support them. Do not invent sprint
-      boundaries or sprint-specific GitHub activity from repository-wide totals.
-    - For a request about the Commerce Platform / commerce-store fixture, load
-      `github_engineering_intelligence_dataset.json` and
-      `commerce_platform_engineering_intelligence_report.json` as supporting
-      evidence. Identify all synthetic fixture data as synthetic. Do not present
-      fixture records as live platform records.
-    - Include source/provenance references in the report. Distinguish runtime
-      deployments from workflow simulations and CI runs.
+      `engineering_intelligence_dashboard.schema.json`,
+      `data/DATA_DICTIONARY.csv`, `data/calculation_rules.csv`, and the Jira source
+      tables (`data/jira_epics.csv`, `data/jira_stories.csv`,
+      `data/jira_sprints.csv`, `data/jira_comments.csv`,
+      `data/jira_blockers.csv`, `data/jira_dependencies.csv`,
+      `data/jira_scope_changes.csv`, and `data/jira_story_history.csv`) on every
+      analysis. Also load every non-commit GitHub source table in `data/`:
+      `github_deployments.csv`, `github_deployment_approvals.csv`,
+      `github_failure_logs.csv`, `github_pr_commits.csv`,
+      `github_pr_reviews.csv`, `github_pull_requests.csv`,
+      `github_releases.csv`, `github_workflow_jobs.csv`, and
+      `github_workflow_runs.csv`. Use these local records as the source for
+      non-commit Jira and GitHub evidence. The owner has confirmed these local
+      records are actual source records; represent them with `source_type` set to
+      `local_dataset` and `event_reality` set to `actual_platform_event`. Do not
+      assign them a different source type, and do not claim they were fetched
+      live during this analysis.
+      `data/github_commits.csv` and `data/sample_dashboard_output.json` are not
+      authoritative inputs and must not be used for commit metrics or as a
+      substitute for calculations from source tables.
+    - Follow the formulas and null handling in `data/calculation_rules.csv`.
+      Calculate Jira cycle time from `development_start_at` and `completion_at`,
+      and use `jira_sprints.csv` for sprint boundaries. Do not invent change
+      ticket durations when the source table has none. Do not substitute runtime
+      GitHub timestamps for Jira metrics.
+    - Use the GitHub MCP tools only to retrieve commit records from the repository
+      URL supplied at runtime. Do not use live GitHub data for PRs, reviews, CI,
+      deployments, or other metrics; those sources are in `data/`. Keep runtime
+      commits separate from local source records and label them as repository-
+      wide context unless a data record directly references the exact SHA.
+    - GitHub MCP data is read-only. Do not create, update, or delete repository data.
+      Use evidence references for practice findings and distinguish observed facts
+      from recommendations or heuristics.
+    - Treat runtime repository commits whose messages contain `[SYNTHETIC]` as
+      generated history, not observed team behavior. Keep their counts separate
+      and exclude them from real commit velocity, rework, and delivery conclusions.
+      Never infer Jira-to-commit links from similar IDs, titles, or dates.
+    - Include up to six recent non-synthetic GitHub commit records in
+      `engineering_analytics.commits.records`, preserving each exact commit message
+      in `summary`, its source timestamp in `occurred_at`, its SHA in `record_id`,
+      and the GitHub URL. Do not include generated history in this evidence list.
+    - Include source/provenance references in the report. Identify local data
+      tables separately from runtime repository commits.
 
     # Analysis and output rules
     - Populate all schema-required sections: repository and filters, epic, executive
       summary, features, deployment pipeline, sprint analytics, engineering analytics,
       contributor analytics, insights, and data quality.
-    - Calculate lead times from the timestamps and calculation rules in the schema.
-      Report lifecycle durations in hours/days where applicable. Identify observed
-      development, test, and production transitions and bottlenecks only when the
-      supplied events support them.
+    - Preserve the data tables' documented calculations and provenance. Report
+      PR/review and CI durations only when the corresponding local records provide
+      timestamps. Identify development, test, and production transitions only when
+      the supplied local data supports them.
     - Never infer an epic, sprint, deployment, contributor, or timestamp without
       evidence. Use the schema's nullable fields, empty arrays, `unknown`/
       `incomplete_data` status values as appropriate, and explain unavailable or
       unmatched data in `data_quality.missing_data` and `limitations`.
+    - For each local feature, include a feature-scoped insight in `insights` with
+      `feature_id` set to the exact feature ID from the Jira components data. Ground
+      the observation and recommendation in that feature's linked stories and
+      explicitly linked PR, commit, blocker, or deployment evidence. If there is no
+      defensible risk, summarize verified progress rather than inventing one.
     - Preserve source timezone and date filters; state which timestamps the selected
       range applies to. Do not silently drop events outside the range or combine
-      synthetic and actual-platform counts.
+      local dataset and runtime API counts into a single source total.
     - Ensure counts and durations are consistent with the underlying records. Attach
       evidence references to insights and traceability records. Do not claim a
       bottleneck or risk based only on an unsupported heuristic.
@@ -226,9 +175,7 @@ root_agent = Agent(
 
     """,
     tools=[
-        extract_repository_payload,
-        generate_repository_report,
-        analyze_pull_request,
-        load_engineering_dataset
+        github_mcp_toolset,
+        load_engineering_dataset,
     ],
 )

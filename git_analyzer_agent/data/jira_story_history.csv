@@ -1,0 +1,71 @@
+history_id,story_id,field,from_value,to_value,changed_at,changed_by
+JH-0001,STORY-301,status,To Do,In Progress,2026-06-02T11:00:00+05:30,Maya Chen
+JH-0002,STORY-301,status,In Progress,In Review,2026-06-04T16:00:00+05:30,Sofia Alvarez
+JH-0003,STORY-301,status,In Review,Done,2026-06-05T16:00:00+05:30,Product Owner
+JH-0004,STORY-302,status,To Do,In Progress,2026-06-03T11:00:00+05:30,Ravi Narayan
+JH-0005,STORY-302,status,In Progress,In Review,2026-06-05T17:00:00+05:30,Maya Chen
+JH-0006,STORY-302,status,In Review,Done,2026-06-06T17:00:00+05:30,Product Owner
+JH-0007,STORY-303,status,To Do,In Progress,2026-06-05T11:00:00+05:30,Sofia Alvarez
+JH-0008,STORY-303,status,In Progress,In Review,2026-06-06T18:00:00+05:30,Ethan Brooks
+JH-0009,STORY-303,status,In Review,Done,2026-06-07T18:00:00+05:30,Product Owner
+JH-0010,STORY-304,status,To Do,In Progress,2026-06-05T11:00:00+05:30,Ethan Brooks
+JH-0011,STORY-304,status,In Progress,In Review,2026-06-07T19:00:00+05:30,Ravi Narayan
+JH-0012,STORY-304,status,In Review,Done,2026-06-08T19:00:00+05:30,Product Owner
+JH-0013,STORY-305,status,To Do,In Progress,2026-06-16T11:00:00+05:30,Priya Shah
+JH-0014,STORY-305,status,In Progress,In Review,2026-06-22T20:00:00+05:30,Priya Shah
+JH-0015,STORY-305,status,In Review,Done,2026-06-23T20:00:00+05:30,Product Owner
+JH-0016,STORY-306,status,To Do,In Progress,2026-06-18T11:00:00+05:30,Maya Chen
+JH-0017,STORY-306,status,In Progress,In Review,2026-06-23T16:00:00+05:30,Sofia Alvarez
+JH-0018,STORY-306,status,In Review,Done,2026-06-24T16:00:00+05:30,Product Owner
+JH-0019,STORY-307,status,To Do,In Progress,2026-06-18T11:00:00+05:30,Ravi Narayan
+JH-0020,STORY-307,status,In Progress,In Review,2026-06-24T17:00:00+05:30,Maya Chen
+JH-0021,STORY-307,status,In Review,Done,2026-06-25T17:00:00+05:30,Product Owner
+JH-0022,STORY-308,status,To Do,In Progress,2026-06-19T11:00:00+05:30,Sofia Alvarez
+JH-0023,STORY-308,status,In Progress,In Review,2026-06-25T18:00:00+05:30,Ethan Brooks
+JH-0024,STORY-308,status,In Review,Done,2026-06-26T18:00:00+05:30,Product Owner
+JH-0025,STORY-309,status,To Do,In Progress,2026-07-01T11:00:00+05:30,Ethan Brooks
+JH-0026,STORY-309,status,In Progress,In Review,2026-07-02T19:00:00+05:30,Ravi Narayan
+JH-0027,STORY-309,status,In Review,Done,2026-07-03T19:00:00+05:30,Product Owner
+JH-0028,STORY-310,status,To Do,In Progress,2026-07-01T11:00:00+05:30,Priya Shah
+JH-0029,STORY-310,status,In Progress,In Review,2026-07-03T20:00:00+05:30,Priya Shah
+JH-0030,STORY-310,status,In Review,Done,2026-07-04T20:00:00+05:30,Product Owner
+JH-0031,STORY-311,status,To Do,In Progress,2026-07-02T11:00:00+05:30,Maya Chen
+JH-0032,STORY-311,acceptance_criteria,Initial discount requirement,SCOPE-001: commercial discount cap clarified,2026-07-02T15:00:00+05:30,Underwriting Product Owner
+JH-0033,STORY-311,story_points,3,5,2026-07-03T10:00:00+05:30,Scrum Master
+JH-0034,STORY-311,status,In Progress,In Review,2026-07-04T16:00:00+05:30,Priya Shah
+JH-0035,STORY-311,status,In Review,Done,2026-07-05T16:00:00+05:30,Product Owner
+JH-0036,STORY-312,status,To Do,In Progress,2026-07-04T11:00:00+05:30,Ravi Narayan
+JH-0037,STORY-312,acceptance_criteria,Initial discount requirement,SCOPE-002: commercial declaration requirement clarified,2026-07-02T15:00:00+05:30,Underwriting Product Owner
+JH-0038,STORY-312,story_points,3,5,2026-07-03T10:00:00+05:30,Scrum Master
+JH-0039,STORY-312,status,In Progress,In Review,2026-07-05T17:00:00+05:30,Priya Shah
+JH-0040,STORY-312,status,In Review,Done,2026-07-06T17:00:00+05:30,Product Owner
+JH-0041,STORY-313,status,To Do,In Progress,2026-07-14T11:00:00+05:30,Sofia Alvarez
+JH-0042,STORY-313,status,In Progress,In Review,2026-07-20T18:00:00+05:30,Sofia Alvarez
+JH-0043,STORY-313,status,In Review,Done,2026-07-21T18:00:00+05:30,Product Owner
+JH-0044,STORY-314,status,To Do,In Progress,2026-07-15T11:00:00+05:30,Ethan Brooks
+JH-0045,STORY-314,status,In Progress,In Review,2026-07-21T19:00:00+05:30,Maya Chen
+JH-0046,STORY-314,status,In Review,Done,2026-07-22T19:00:00+05:30,Product Owner
+JH-0047,STORY-315,status,To Do,In Progress,2026-07-17T11:00:00+05:30,Priya Shah
+JH-0048,STORY-315,sprint_id,SPRINT-4,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0049,STORY-316,status,To Do,In Progress,2026-07-17T11:00:00+05:30,Maya Chen
+JH-0050,STORY-316,sprint_id,SPRINT-4,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0051,STORY-317,status,To Do,In Progress,2026-07-28T11:00:00+05:30,Ravi Narayan
+JH-0052,STORY-317,status,In Progress,In Review,2026-08-25T18:00:00+05:30,Ravi Narayan
+JH-0053,STORY-317,sprint_id,SPRINT-5,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0054,STORY-318,status,To Do,In Progress,2026-07-30T11:00:00+05:30,Sofia Alvarez
+JH-0055,STORY-318,acceptance_criteria,Initial discount requirement,SCOPE-003: discount applied after approved premium adjustment,2026-07-30T14:00:00+05:30,Underwriting Product Owner
+JH-0056,STORY-318,story_points,3,5,2026-07-31T10:00:00+05:30,Scrum Master
+JH-0057,STORY-318,status,In Review,Done,2026-08-22T18:00:00+05:30,Product Owner
+JH-0058,STORY-318,status,Done,Reopened,2026-08-24T18:00:00+05:30,QA Engineer
+JH-0059,STORY-318,sprint_id,SPRINT-5,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0060,STORY-319,status,To Do,In Progress,2026-07-30T11:00:00+05:30,Ethan Brooks
+JH-0061,STORY-319,status,In Progress,Blocked,2026-08-23T18:00:00+05:30,Scrum Master
+JH-0062,STORY-319,sprint_id,SPRINT-5,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0063,STORY-320,status,To Do,In Progress,2026-07-31T11:00:00+05:30,Priya Shah
+JH-0064,STORY-320,status,In Progress,To Do,2026-08-30T18:00:00+05:30,Priya Shah
+JH-0065,STORY-320,sprint_id,SPRINT-5,SPRINT-6,2026-08-10T09:00:00+05:30,Scrum Master
+JH-0066,STORY-321,status,To Do,In Progress,2026-08-12T11:00:00+05:30,Maya Chen
+JH-0067,STORY-322,status,To Do,In Progress,2026-08-12T11:00:00+05:30,Ravi Narayan
+JH-0068,STORY-322,status,In Progress,In Review,2026-08-28T18:00:00+05:30,Ravi Narayan
+JH-0069,STORY-323,status,To Do,In Progress,2026-08-13T11:00:00+05:30,Sofia Alvarez
+JH-0070,STORY-323,status,In Progress,To Do,2026-08-27T18:00:00+05:30,Sofia Alvarez

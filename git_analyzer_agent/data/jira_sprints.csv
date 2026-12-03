@@ -1,0 +1,7 @@
+sprint_id,epic_id,name,start_at,end_at,goal,planned_commit_count,state
+SPRINT-1,EPIC-1042,Sprint 1,2026-06-01T00:00:00+05:30,2026-06-14T23:59:00+05:30,Initial development,15,CLOSED
+SPRINT-2,EPIC-1042,Sprint 2,2026-06-15T00:00:00+05:30,2026-06-28T23:59:00+05:30,Feature implementation,22,CLOSED
+SPRINT-3,EPIC-1042,Sprint 3,2026-06-29T00:00:00+05:30,2026-07-12T23:59:00+05:30,Requirement changes and rework,28,CLOSED
+SPRINT-4,EPIC-1042,Sprint 4,2026-07-13T00:00:00+05:30,2026-07-26T23:59:00+05:30,Blockers and PR delays,18,CLOSED
+SPRINT-5,EPIC-1042,Sprint 5,2026-07-27T00:00:00+05:30,2026-08-09T23:59:00+05:30,Bug fixes and improvements,25,CLOSED
+SPRINT-6,EPIC-1042,Sprint 6,2026-08-10T00:00:00+05:30,2026-08-23T23:59:00+05:30,Stabilization and release,17,CLOSED

@@ -1,0 +1,6 @@
+blocker_id,story_id,description,opened_at,resolved_at,status,severity,evidence
+BLK-001,STORY-315,Approved effective-dated regional rate table has not been supplied by actuarial operations.,2026-08-03T10:00:00+05:30,,OPEN,HIGH,Jira comment JCOM-0031; missing approved rate table artifact.
+BLK-002,STORY-316,Report export access policy required security review; the review was completed.,2026-08-05T14:00:00+05:30,2026-08-20T15:00:00+05:30,RESOLVED,MEDIUM,Jira comment JCOM-0033; security approval pending.
+BLK-003,STORY-319,Regional exception matrix depends on STORY-315 effective-dated configuration.,2026-08-12T09:00:00+05:30,,OPEN,HIGH,Dependency STORY-319 -> STORY-310 and open configuration blocker.
+BLK-004,STORY-318,Discount precedence regression reopened after integration test mismatch.,2026-07-22T13:00:00+05:30,,OPEN,HIGH,"TEST integration assertion: expected discount 15%, received 20%."
+BLK-005,STORY-312,Commercial declaration rule required an underwriting decision; decision later recorded.,2026-07-01T10:00:00+05:30,2026-07-07T16:00:00+05:30,RESOLVED,MEDIUM,Scope change SCOPE-002 approved on 2026-07-07.

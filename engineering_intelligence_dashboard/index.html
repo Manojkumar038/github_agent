@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111827">
     <title>Engineering Intelligence Dashboard</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=feature-details-v1">
   </head>
   <body>
     <header class="topbar">
@@ -26,19 +26,19 @@
         <div class="analyzer-copy">
           <p class="eyebrow">DELIVERY HEALTH · ENGINEERING ANALYTICS</p>
           <h1>Understand how your<br><span>engineering team delivers.</span></h1>
-          <p class="intro-copy">Enter a GitHub repository. The agent will collect available evidence, analyze it, and build your dashboard.</p>
+          <p class="intro-copy">Enter a GitHub repository. Local data files provide Jira and delivery evidence; GitHub MCP supplies commit history from this repository.</p>
           <form id="analysis-form" class="analysis-form">
             <label for="repository-url">GitHub repository</label>
             <div class="repository-input-wrap">
               <span aria-hidden="true">github.com/</span>
               <input id="repository-url" name="repository_url" type="text" required
                 placeholder="owner/repository or https://github.com/owner/repository"
-                autocomplete="url" spellcheck="false">
+                autocomplete="url" spellcheck="false" value="Manojkumar038/banking-platform">
               <button id="analyze-button" class="button button-primary" type="submit">
                 <span>Analyze repository</span><span aria-hidden="true">→</span>
               </button>
             </div>
-            <p class="privacy-note">The app runs locally. Your repository URL and analysis context are sent to the configured AI provider; the GitHub token stays on this machine and is used only for GitHub API requests. A project CSV is used only when its repository matches.</p>
+            <p class="privacy-note">The app runs locally. Your repository URL and analysis context are sent to the configured AI provider; the GitHub token stays on this machine and authenticates read-only commit requests. All other source records are loaded from the local data folder.</p>
           </form>
           <p id="load-error" class="load-error" role="alert" hidden></p>
         </div>
@@ -61,10 +61,11 @@
           <p id="progress-message">Preparing the analysis…</p>
           <ol id="analysis-steps" class="analysis-steps">
             <li data-step="agent"><span></span>Start the analysis agent</li>
-            <li data-step="sources"><span></span>Check schema and matching project data</li>
-            <li data-step="github"><span></span>Collect live GitHub evidence</li>
+            <li data-step="sources"><span></span>Check schema and Jira sample data</li>
+            <li data-step="github"><span></span>Collect GitHub MCP repository evidence</li>
             <li data-step="pull_requests"><span></span>Inspect pull-request lifecycle</li>
             <li data-step="repair"><span></span>Validate report format and retry if needed</li>
+            <li data-step="metrics"><span></span>Calculate delivery metrics from local data and repository commits</li>
             <li data-step="complete"><span></span>Validate and build the dashboard</li>
           </ol>
           <button id="cancel-analysis" class="button button-secondary" type="button">Cancel analysis</button>
@@ -73,27 +74,22 @@
 
       <section id="dashboard" hidden>
         <div id="summary"></div>
-        <div class="toolbar">
-          <label class="search-control">
-            <span>Filter features</span>
-            <input id="feature-search" type="search" placeholder="Search by name or key">
-          </label>
-          <label class="search-control">
-            <span>Insight severity</span>
-            <select id="severity-filter">
-              <option value="all">All severities</option>
-              <option value="critical">Critical</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-              <option value="info">Info</option>
-            </select>
-          </label>
-          <span id="repository-label" class="repository-label"></span>
-        </div>
         <div id="dashboard-sections"></div>
       </section>
     </main>
-    <script src="app.js"></script>
+    <dialog id="feature-dialog" class="feature-dialog" aria-labelledby="feature-dialog-title">
+      <div class="feature-dialog-shell">
+        <header class="feature-dialog-header">
+          <div>
+            <p class="feature-dialog-eyebrow">FEATURE DELIVERY DETAILS</p>
+            <h2 id="feature-dialog-title"></h2>
+            <p id="feature-dialog-subtitle"></p>
+          </div>
+          <button id="close-feature-dialog" class="feature-dialog-close" type="button" aria-label="Close feature details">×</button>
+        </header>
+        <div id="feature-dialog-content" class="feature-dialog-content"></div>
+      </div>
+    </dialog>
+    <script src="app.js?v=feature-details-v1"></script>
   </body>
 </html>

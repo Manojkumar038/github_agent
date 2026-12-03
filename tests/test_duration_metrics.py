@@ -175,3 +175,22 @@ def test_get_github_commits_fetches_all_pages(monkeypatch):
         "/repos/example/repo/commits?per_page=100&page=1&sha=main",
         "/repos/example/repo/commits?per_page=100&page=2&sha=main",
     ]
+
+
+def test_get_github_commit_details_exposes_authoritative_change_totals(monkeypatch):
+    monkeypatch.setattr(
+        github_commits,
+        "github_get",
+        lambda endpoint: {
+            "sha": "abc",
+            "commit": {"message": "fix issue", "author": {"name": "dev", "date": "2026-01-01T00:00:00Z"}},
+            "stats": {"additions": 9, "deletions": 3},
+            "files": [{"filename": "file.py", "additions": 8, "deletions": 2}],
+        },
+    )
+
+    details = github_commits.get_github_commit_details("owner", "repo", "abc")
+
+    assert details["additions"] == 9
+    assert details["deletions"] == 3
+    assert details["changed_lines"] == 12

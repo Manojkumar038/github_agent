@@ -1,0 +1,1607 @@
+{
+  "epic": {
+    "epicId": "EPIC-1042",
+    "name": "Policy Rating Engine Upgrade",
+    "status": "In Progress",
+    "plannedCompletion": "2026-08-23T23:59:00+05:30",
+    "asOf": "2026-08-31T18:00:00+05:30",
+    "description": "Upgrade the policy rating service across premium, discount, validation, configuration, API and reporting capabilities."
+  },
+  "epicMetrics": {
+    "plannedCompletion": "2026-08-23",
+    "forecastCompletion": "2026-11-02",
+    "epicDelayDays": 7.8,
+    "delayRiskScore": 32.6,
+    "delayRiskUnavailableReason": null,
+    "commitVelocity": 20.83,
+    "commitVelocityChangePercent": -32.0,
+    "averagePRReviewLagHours": 14.12,
+    "reworkCommitPercentage": 12.0,
+    "codeChurnPercentage": 8.52,
+    "storiesCompleted": 14,
+    "totalStories": 23,
+    "blockedStories": 1,
+    "sprintProgressPercent": 60.87,
+    "deploymentMetrics": {
+      "successfulPromotionAttempts": 16,
+      "failedPromotionAttempts": 5,
+      "deploymentSuccessRatePercent": 76.19,
+      "deploymentFailureRatePercent": 23.81,
+      "successfulProdDeploymentsPerWeek": 0.31,
+      "rollbackCount": 1,
+      "averageDeploymentDurationMinutes": 17.05,
+      "successfulPromotionsByEnvironment": {
+        "DEV": 6,
+        "TEST": 6,
+        "PROD": 4
+      }
+    },
+    "forecastComponents": {
+      "remainingDevelopmentDays": 54.28,
+      "additionalBlockerDelayDays": 6,
+      "additionalReviewDelayDays": 0.59,
+      "additionalDeploymentDelayDays": 2,
+      "missingInputs": [],
+      "expectedDelayDaysAgainstPlan": 71.0,
+      "method": "Deterministic fixed-rule forecast; calendar days; no AI-generated numeric score."
+    }
+  },
+  "sprintMetrics": [
+    {
+      "sprintId": "SPRINT-1",
+      "name": "Sprint 1",
+      "plannedCommitCount": 15,
+      "actualCommitCount": 15,
+      "plannedStoryPoints": 21,
+      "completedStoryPoints": 21,
+      "completedStories": 4,
+      "totalStories": 4
+    },
+    {
+      "sprintId": "SPRINT-2",
+      "name": "Sprint 2",
+      "plannedCommitCount": 22,
+      "actualCommitCount": 22,
+      "plannedStoryPoints": 16,
+      "completedStoryPoints": 16,
+      "completedStories": 4,
+      "totalStories": 4
+    },
+    {
+      "sprintId": "SPRINT-3",
+      "name": "Sprint 3",
+      "plannedCommitCount": 28,
+      "actualCommitCount": 28,
+      "plannedStoryPoints": 20,
+      "completedStoryPoints": 20,
+      "completedStories": 4,
+      "totalStories": 4
+    },
+    {
+      "sprintId": "SPRINT-4",
+      "name": "Sprint 4",
+      "plannedCommitCount": 18,
+      "actualCommitCount": 18,
+      "plannedStoryPoints": 8,
+      "completedStoryPoints": 8,
+      "completedStories": 2,
+      "totalStories": 2
+    },
+    {
+      "sprintId": "SPRINT-5",
+      "name": "Sprint 5",
+      "plannedCommitCount": 25,
+      "actualCommitCount": 25,
+      "plannedStoryPoints": 0,
+      "completedStoryPoints": 0,
+      "completedStories": 0,
+      "totalStories": 0
+    },
+    {
+      "sprintId": "SPRINT-6",
+      "name": "Sprint 6",
+      "plannedCommitCount": 17,
+      "actualCommitCount": 17,
+      "plannedStoryPoints": 42,
+      "completedStoryPoints": 0,
+      "completedStories": 0,
+      "totalStories": 9
+    }
+  ],
+  "commitActivity": [
+    {
+      "weekStarting": "2026-06-01",
+      "commitCount": 7
+    },
+    {
+      "weekStarting": "2026-06-08",
+      "commitCount": 8
+    },
+    {
+      "weekStarting": "2026-06-15",
+      "commitCount": 9
+    },
+    {
+      "weekStarting": "2026-06-22",
+      "commitCount": 13
+    },
+    {
+      "weekStarting": "2026-06-29",
+      "commitCount": 15
+    },
+    {
+      "weekStarting": "2026-07-06",
+      "commitCount": 13
+    },
+    {
+      "weekStarting": "2026-07-13",
+      "commitCount": 8
+    },
+    {
+      "weekStarting": "2026-07-20",
+      "commitCount": 10
+    },
+    {
+      "weekStarting": "2026-07-27",
+      "commitCount": 13
+    },
+    {
+      "weekStarting": "2026-08-03",
+      "commitCount": 12
+    },
+    {
+      "weekStarting": "2026-08-10",
+      "commitCount": 8
+    },
+    {
+      "weekStarting": "2026-08-17",
+      "commitCount": 9
+    }
+  ],
+  "commitHeatmap": [
+    {
+      "module": "app.js",
+      "commitCount": 1
+    },
+    {
+      "module": "config",
+      "commitCount": 1
+    },
+    {
+      "module": "controllers",
+      "commitCount": 1
+    },
+    {
+      "module": "middleware",
+      "commitCount": 2
+    },
+    {
+      "module": "routes",
+      "commitCount": 1
+    },
+    {
+      "module": "server.js",
+      "commitCount": 1
+    },
+    {
+      "module": "services",
+      "commitCount": 38
+    },
+    {
+      "module": "tests",
+      "commitCount": 130
+    },
+    {
+      "module": "utils",
+      "commitCount": 2
+    },
+    {
+      "module": "workflow",
+      "commitCount": 5
+    }
+  ],
+  "rootCauseAnalysis": [
+    {
+      "cause": "Deployment failures",
+      "evidenceCount": 5,
+      "contributionPercent": 45.45
+    },
+    {
+      "cause": "External blockers",
+      "evidenceCount": 3,
+      "contributionPercent": 27.27
+    },
+    {
+      "cause": "Requirement changes",
+      "evidenceCount": 3,
+      "contributionPercent": 27.27
+    }
+  ],
+  "commentSentiment": {
+    "method": "Fixed keyword lexicon; explainable baseline, not a trained sentiment model.",
+    "counts": {
+      "positive": 17,
+      "negative": 13,
+      "neutral": 16
+    },
+    "totalComments": 46
+  },
+  "storyDelayBreakdown": [
+    {
+      "storyId": "STORY-301",
+      "title": "Establish policy base-rate calculation",
+      "status": "Done",
+      "plannedCompletion": "2026-06-13T23:59:00+05:30",
+      "completionDate": "2026-06-05T16:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-302",
+      "title": "Validate coverage amount and policy term",
+      "status": "Done",
+      "plannedCompletion": "2026-06-13T23:59:00+05:30",
+      "completionDate": "2026-06-06T17:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-303",
+      "title": "Implement discount eligibility evaluation",
+      "status": "Done",
+      "plannedCompletion": "2026-06-13T23:59:00+05:30",
+      "completionDate": "2026-06-07T18:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 8
+    },
+    {
+      "storyId": "STORY-304",
+      "title": "Apply risk-tier premium multipliers",
+      "status": "Done",
+      "plannedCompletion": "2026-06-13T23:59:00+05:30",
+      "completionDate": "2026-06-08T19:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-305",
+      "title": "Add loyalty discount qualification",
+      "status": "Done",
+      "plannedCompletion": "2026-06-27T23:59:00+05:30",
+      "completionDate": "2026-06-23T20:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-306",
+      "title": "Version rating configuration and rate tables",
+      "status": "Done",
+      "plannedCompletion": "2026-06-27T23:59:00+05:30",
+      "completionDate": "2026-06-24T16:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-307",
+      "title": "Expose premium quote REST endpoint",
+      "status": "Done",
+      "plannedCompletion": "2026-06-27T23:59:00+05:30",
+      "completionDate": "2026-06-25T17:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-308",
+      "title": "Expose policy validation REST endpoint",
+      "status": "Done",
+      "plannedCompletion": "2026-06-27T23:59:00+05:30",
+      "completionDate": "2026-06-26T18:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-309",
+      "title": "Generate policy portfolio reporting",
+      "status": "Done",
+      "plannedCompletion": "2026-07-11T23:59:00+05:30",
+      "completionDate": "2026-07-03T19:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-310",
+      "title": "Add regional rating factors",
+      "status": "Done",
+      "plannedCompletion": "2026-07-11T23:59:00+05:30",
+      "completionDate": "2026-07-04T20:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-311",
+      "title": "Enforce discount caps by policy class",
+      "status": "Done",
+      "plannedCompletion": "2026-07-11T23:59:00+05:30",
+      "completionDate": "2026-07-05T16:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-312",
+      "title": "Support commercial policy eligibility",
+      "status": "Done",
+      "plannedCompletion": "2026-07-11T23:59:00+05:30",
+      "completionDate": "2026-07-06T17:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-313",
+      "title": "Calculate mid-term policy adjustments",
+      "status": "Done",
+      "plannedCompletion": "2026-07-25T23:59:00+05:30",
+      "completionDate": "2026-07-21T18:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-314",
+      "title": "Add optional coverage endorsements",
+      "status": "Done",
+      "plannedCompletion": "2026-07-25T23:59:00+05:30",
+      "completionDate": "2026-07-22T19:00:00+05:30",
+      "delayDays": 0,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-315",
+      "title": "Support effective-dated rate configuration",
+      "status": "In Progress",
+      "plannedCompletion": "2026-07-25T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 36.8,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-316",
+      "title": "Add auditable report export filters",
+      "status": "In Progress",
+      "plannedCompletion": "2026-07-25T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 36.8,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-317",
+      "title": "Implement multi-policy discount combinations",
+      "status": "In Review",
+      "plannedCompletion": "2026-08-08T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 22.8,
+      "storyPoints": 8
+    },
+    {
+      "storyId": "STORY-318",
+      "title": "Correct discount precedence regression",
+      "status": "Reopened",
+      "plannedCompletion": "2026-08-08T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 22.8,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-319",
+      "title": "Validate regional policy exceptions",
+      "status": "Blocked",
+      "plannedCompletion": "2026-08-08T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 22.8,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-320",
+      "title": "Persist policy rating decision history",
+      "status": "To Do",
+      "plannedCompletion": "2026-08-08T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 22.8,
+      "storyPoints": 5
+    },
+    {
+      "storyId": "STORY-321",
+      "title": "Expose rating configuration metadata",
+      "status": "In Progress",
+      "plannedCompletion": "2026-08-22T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 8.8,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-322",
+      "title": "Improve API error handling and diagnostics",
+      "status": "In Review",
+      "plannedCompletion": "2026-08-22T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 8.8,
+      "storyPoints": 3
+    },
+    {
+      "storyId": "STORY-323",
+      "title": "Stabilize release and operational readiness",
+      "status": "To Do",
+      "plannedCompletion": "2026-08-22T23:59:00+05:30",
+      "completionDate": null,
+      "delayDays": 8.8,
+      "storyPoints": 5
+    }
+  ],
+  "features": [
+    {
+      "featureName": "Discount Rules Engine",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Implement discount eligibility evaluation; Add loyalty discount qualification; Add regional rating factors",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-303",
+        "STORY-305",
+        "STORY-310",
+        "STORY-311",
+        "STORY-317",
+        "STORY-318"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-02T13:31:00+05:30",
+      "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+      "totalCommits": 36,
+      "totalPRs": 19,
+      "reworkPercentage": 16.67,
+      "codeChurnPercentage": 16.25,
+      "averageReviewLagHours": 12.21,
+      "blockers": [
+        "BLK-004"
+      ],
+      "currentStatus": "under-review",
+      "developmentLeadTimeDays": null,
+      "elapsedDevelopmentDays": 90.19,
+      "jiraCycleTimeDays": null,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 5.43,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-10T21:33:00+05:30",
+        "TEST": "2026-08-11T22:02:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-01",
+        "REL-2026-02",
+        "REL-2026-03",
+        "REL-2026-04",
+        "REL-2026-05",
+        "REL-2026-06"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 5,
+      "rolledBack": true
+    },
+    {
+      "featureName": "Operational Readiness",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Improve API error handling and diagnostics; Stabilize release and operational readiness",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-322",
+        "STORY-323"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-08-10T14:07:00+05:30",
+      "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+      "totalCommits": 11,
+      "totalPRs": 4,
+      "reworkPercentage": 0.0,
+      "codeChurnPercentage": 0.0,
+      "averageReviewLagHours": 14.43,
+      "blockers": [],
+      "currentStatus": "under-review",
+      "developmentLeadTimeDays": null,
+      "elapsedDevelopmentDays": 21.16,
+      "jiraCycleTimeDays": null,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 5.43,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-10T21:33:00+05:30",
+        "TEST": "2026-08-11T22:02:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-06"
+      ],
+      "deploymentFailed": false,
+      "deploymentRetries": 0,
+      "rolledBack": false
+    },
+    {
+      "featureName": "Policy Reporting",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Generate policy portfolio reporting; Add auditable report export filters; Persist policy rating decision history",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-309",
+        "STORY-316",
+        "STORY-320"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-30T11:45:00+05:30",
+      "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+      "totalCommits": 18,
+      "totalPRs": 14,
+      "reworkPercentage": 0.0,
+      "codeChurnPercentage": 0.0,
+      "averageReviewLagHours": 14.05,
+      "blockers": [],
+      "currentStatus": "incomplete",
+      "developmentLeadTimeDays": null,
+      "elapsedDevelopmentDays": 62.26,
+      "jiraCycleTimeDays": null,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 5.43,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-10T21:33:00+05:30",
+        "TEST": "2026-08-11T22:02:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-03",
+        "REL-2026-04",
+        "REL-2026-05",
+        "REL-2026-06"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 3,
+      "rolledBack": true
+    },
+    {
+      "featureName": "Policy Validation",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Validate coverage amount and policy term; Support commercial policy eligibility; Validate regional policy exceptions",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-302",
+        "STORY-312",
+        "STORY-319"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-01T14:03:00+05:30",
+      "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+      "totalCommits": 17,
+      "totalPRs": 14,
+      "reworkPercentage": 17.65,
+      "codeChurnPercentage": 15.33,
+      "averageReviewLagHours": 12.92,
+      "blockers": [
+        "BLK-003"
+      ],
+      "currentStatus": "blocked",
+      "developmentLeadTimeDays": null,
+      "elapsedDevelopmentDays": 91.16,
+      "jiraCycleTimeDays": null,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 5.43,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-10T21:33:00+05:30",
+        "TEST": "2026-08-11T22:02:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-01",
+        "REL-2026-02",
+        "REL-2026-03",
+        "REL-2026-04",
+        "REL-2026-05",
+        "REL-2026-06"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 5,
+      "rolledBack": true
+    },
+    {
+      "featureName": "Premium Calculation",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Establish policy base-rate calculation; Apply risk-tier premium multipliers; Calculate mid-term policy adjustments",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-301",
+        "STORY-304",
+        "STORY-313",
+        "STORY-314"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-01T11:09:00+05:30",
+      "lastMergedPRDate": "2026-07-27T19:13:00+05:30",
+      "totalCommits": 16,
+      "totalPRs": 7,
+      "reworkPercentage": 18.75,
+      "codeChurnPercentage": 4.94,
+      "averageReviewLagHours": 17.2,
+      "blockers": [],
+      "currentStatus": "awaiting-deployment",
+      "developmentLeadTimeDays": 56.34,
+      "elapsedDevelopmentDays": null,
+      "jiraCycleTimeDays": 50.33,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 149.52,
+      "testPromotionTimeHours": 31.2,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-03T00:44:00+05:30",
+        "TEST": "2026-08-04T07:56:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-01",
+        "REL-2026-04",
+        "REL-2026-05"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 3,
+      "rolledBack": false
+    },
+    {
+      "featureName": "Rating API",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Expose premium quote REST endpoint; Expose policy validation REST endpoint",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-307",
+        "STORY-308"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-15T17:13:00+05:30",
+      "lastMergedPRDate": "2026-06-29T19:18:00+05:30",
+      "totalCommits": 11,
+      "totalPRs": 5,
+      "reworkPercentage": 0.0,
+      "codeChurnPercentage": 0.0,
+      "averageReviewLagHours": 10.29,
+      "blockers": [],
+      "currentStatus": "completed",
+      "developmentLeadTimeDays": 14.09,
+      "elapsedDevelopmentDays": null,
+      "jiraCycleTimeDays": 8.29,
+      "deliveryLeadTimeDays": 17.97,
+      "devPromotionTimeHours": 12.1,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": 56.53,
+      "environmentPromotions": {
+        "DEV": "2026-06-30T07:24:00+05:30",
+        "TEST": "2026-07-01T07:53:00+05:30",
+        "PROD": "2026-07-03T16:25:00+05:30"
+      },
+      "releaseIds": [
+        "REL-2026-01",
+        "REL-2026-02"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 2,
+      "rolledBack": false
+    },
+    {
+      "featureName": "Rating Configuration",
+      "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Version rating configuration and rate tables; Support effective-dated rate configuration; Expose rating configuration metadata",
+      "parentEpic": "EPIC-1042",
+      "relatedStories": [
+        "STORY-306",
+        "STORY-315",
+        "STORY-321"
+      ],
+      "developers": [
+        "Ethan Brooks",
+        "Maya Chen",
+        "Priya Shah",
+        "Ravi Narayan",
+        "Sofia Alvarez"
+      ],
+      "firstCommitDate": "2026-06-16T11:13:00+05:30",
+      "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+      "totalCommits": 16,
+      "totalPRs": 12,
+      "reworkPercentage": 18.75,
+      "codeChurnPercentage": 17.69,
+      "averageReviewLagHours": 14.53,
+      "blockers": [
+        "BLK-001"
+      ],
+      "currentStatus": "under-review",
+      "developmentLeadTimeDays": null,
+      "elapsedDevelopmentDays": 76.28,
+      "jiraCycleTimeDays": null,
+      "deliveryLeadTimeDays": null,
+      "devPromotionTimeHours": 5.43,
+      "testPromotionTimeHours": 24.48,
+      "prodPromotionTimeHours": null,
+      "environmentPromotions": {
+        "DEV": "2026-08-10T21:33:00+05:30",
+        "TEST": "2026-08-11T22:02:00+05:30",
+        "PROD": null
+      },
+      "releaseIds": [
+        "REL-2026-01",
+        "REL-2026-02",
+        "REL-2026-04",
+        "REL-2026-05",
+        "REL-2026-06"
+      ],
+      "deploymentFailed": true,
+      "deploymentRetries": 4,
+      "rolledBack": false
+    }
+  ],
+  "selectedFeatureDetails": {
+    "featureName": "Discount Rules Engine",
+    "description": "Discovered from Jira requirement language, acceptance criteria, commit messages, changed modules and PR descriptions: Implement discount eligibility evaluation; Add loyalty discount qualification; Add regional rating factors",
+    "parentEpic": "EPIC-1042",
+    "relatedStories": [
+      "STORY-303",
+      "STORY-305",
+      "STORY-310",
+      "STORY-311",
+      "STORY-317",
+      "STORY-318"
+    ],
+    "developers": [
+      "Ethan Brooks",
+      "Maya Chen",
+      "Priya Shah",
+      "Ravi Narayan",
+      "Sofia Alvarez"
+    ],
+    "firstCommitDate": "2026-06-02T13:31:00+05:30",
+    "lastMergedPRDate": "2026-08-10T16:07:00+05:30",
+    "totalCommits": 36,
+    "totalPRs": 19,
+    "reworkPercentage": 16.67,
+    "codeChurnPercentage": 16.25,
+    "averageReviewLagHours": 12.21,
+    "blockers": [
+      "BLK-004"
+    ],
+    "currentStatus": "under-review",
+    "developmentLeadTimeDays": null,
+    "elapsedDevelopmentDays": 90.19,
+    "jiraCycleTimeDays": null,
+    "deliveryLeadTimeDays": null,
+    "devPromotionTimeHours": 5.43,
+    "testPromotionTimeHours": 24.48,
+    "prodPromotionTimeHours": null,
+    "environmentPromotions": {
+      "DEV": "2026-08-10T21:33:00+05:30",
+      "TEST": "2026-08-11T22:02:00+05:30",
+      "PROD": null
+    },
+    "releaseIds": [
+      "REL-2026-01",
+      "REL-2026-02",
+      "REL-2026-03",
+      "REL-2026-04",
+      "REL-2026-05",
+      "REL-2026-06"
+    ],
+    "deploymentFailed": true,
+    "deploymentRetries": 5,
+    "rolledBack": true
+  },
+  "releases": [
+    {
+      "releaseId": "REL-2026-01",
+      "buildVersion": "1.1.0",
+      "releaseCommitSha": "673342ed8a04575a6c78737aa10e4753102a17ba",
+      "includedPRs": [
+        "201",
+        "202",
+        "203",
+        "204"
+      ],
+      "includedCommitShas": [
+        "9e9d929c4914ec0c637a75b0d08fadd2aa3d6928",
+        "231260964c5c0113ebeb7e37fc2bd59d2619a48a",
+        "dd4e06127355b5a9a4cca3b8cd0bdd6787bbdbb5",
+        "ad9fa66bcc94c5de0696a536a0fdc1b95f77bfa0",
+        "df495993194850592940db1f0c5e557472b5cc28",
+        "3d6ca63d7f1739c27e7aba39af4e30f7bdfe544a",
+        "c5ae5b80a750aafacc492d2e9db5ce87f99a27c7",
+        "26295747c0ad4b7b1b3a894d0f629eb9d8110d31",
+        "c4ff17846da7e86993926a6501b6b3019e23f94f",
+        "7fb67980aadc43a213aecaf86c8ed19ce615dbb2",
+        "c30fd021c029f3d247081fa4b14e029098a56ce9",
+        "07258450f4f390c54c5856b93d0ae655e5bfda03",
+        "2a04181699538657349df2649b8fdc359e120f05",
+        "7305a1345f63a51945915bff677826164994d9c3",
+        "53d017ae5c87adf55e4626b703b7c79db2622ac9",
+        "a6d3acc9b72aa52ce301e54ff2e84e3fada0edea",
+        "d0e6b9d44cbee43ca7c1a0f5c620bf999d99cb23",
+        "9ea5afe5274cae7b7f6d59e8e4d4ff0eb17b745e",
+        "e97d501a7614c56bc93f422eec9fb04998121087",
+        "673342ed8a04575a6c78737aa10e4753102a17ba"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "FAILED",
+          "SUCCESS"
+        ],
+        "TEST": [
+          "SUCCESS"
+        ],
+        "PROD": [
+          "SUCCESS"
+        ]
+      },
+      "failedAttempts": 1,
+      "retries": 1,
+      "rollbacks": 0,
+      "status": "RELEASED",
+      "simulatedRecord": "true"
+    },
+    {
+      "releaseId": "REL-2026-02",
+      "buildVersion": "1.2.0",
+      "releaseCommitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "includedPRs": [
+        "205",
+        "206",
+        "207",
+        "208"
+      ],
+      "includedCommitShas": [
+        "177830dc6cf085c3270c75b00e9ebfc6855d60d3",
+        "4ac83bfc64db1518097de3fa7782a98dec0b9fea",
+        "93e306d31fb22fbfe3c32f8120d58e7d3880f265",
+        "74517c378acbc05980686249811563d193d39208",
+        "7df9c2c59e0d7dbbc3e6c6c63a405e9d8cf2584d",
+        "6965c36e4fb33fd5e16c42b43bf7f2cf2b7e6532",
+        "76cff0ebe7b25f535c9f217b217f3329ea37b3d8",
+        "2fa7471df6b7f03712029559b31ce9709498fdad",
+        "2e724e51894539e3e8b4b31ff5eb95622347eb08",
+        "47ffce3a5588c7b3b2620eccf8cf697495bdb1de",
+        "c7e1ece65832f0e3803b24d25a2365eac72bd0d0",
+        "cfe60a2c818131191f77671da2b0238eb90a7857",
+        "d6b28f66005421415ba41c540f2cd89b06c0ca44",
+        "558dc1c9483fcf30ee17744bae49c427636b920d",
+        "dc864ff0525dcc5071d58e9bcaa8a7d138482c52",
+        "01f0d11042c08cd2d0467b0ba60c15a44c60fadc",
+        "bbd944df8f63c0ceaa819631a22f4dbf255154a8",
+        "3115241fefce05e84998e75a560a6d4111a74974",
+        "ee5374cf9b7b66345672af9899ed6f909531f525",
+        "085b6bc46bedb197ac802f816ac51c01594983dd"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "FAILED",
+          "SUCCESS"
+        ],
+        "TEST": [
+          "SUCCESS"
+        ],
+        "PROD": [
+          "SUCCESS"
+        ]
+      },
+      "failedAttempts": 1,
+      "retries": 1,
+      "rollbacks": 0,
+      "status": "RELEASED",
+      "simulatedRecord": "true"
+    },
+    {
+      "releaseId": "REL-2026-03",
+      "buildVersion": "1.3.0",
+      "releaseCommitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "includedPRs": [
+        "209",
+        "210",
+        "211",
+        "212"
+      ],
+      "includedCommitShas": [
+        "549afc7a4f7417e0bdc84f35c3e75cbea224c787",
+        "f43998fbc8b8074a04fa209ab7debf8c28bbb3be",
+        "2ec46ad3096eda211e8c886dbc0a9187796f7574",
+        "0ddf600e65a64985416621beeaf9174a613789bb",
+        "7086e98dd2d2b9d1ad3cdaef01f76ff10d361fed",
+        "8b0c67c48b1c0246b498aa56ed418ef7b55b1824",
+        "3fa2e1ef75e3a18db0f6a49f6a7268a040714538",
+        "6d083a8a340b891fa00b57303cea60bb67c6a248",
+        "69804404fe8bd1ff82b2de3356c3b4dcdd8eb324",
+        "a811a48938d975219f80cc758eda1dea5f217e84",
+        "af9e14b32af6b1e1869922c1bc8bda9df712c373",
+        "0f46f323302ba654fd23054c8ed5648846a4f3a5",
+        "b9a02399d3c92ddce95459104341553e88ec2892",
+        "fc38e776cf2561502e0aac4c15c752efe6f08e58",
+        "4fc7ec363d8c141b5c653593890c746f12ac587c",
+        "4f43140bf78e5b46231ff54d6c9f8b9a99697608",
+        "7db4930d01f03b38cbc065fcd70b2fb48c972908",
+        "8e71d8429b1cf30f6f8f0f6d59b5063f197fbba3",
+        "b1c3d46454292d9c20e1df2ab3f421679be616e4",
+        "b1006a829d5a37fea5786dfb2862f44cf3592797"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "SUCCESS"
+        ],
+        "TEST": [
+          "SUCCESS"
+        ],
+        "PROD": [
+          "FAILED",
+          "SUCCESS",
+          "ROLLED_BACK"
+        ]
+      },
+      "failedAttempts": 1,
+      "retries": 1,
+      "rollbacks": 1,
+      "status": "RELEASED",
+      "simulatedRecord": "true"
+    },
+    {
+      "releaseId": "REL-2026-04",
+      "buildVersion": "1.4.0",
+      "releaseCommitSha": "1be128fff4a9d8b8f20ddd06de02729f2be5a315",
+      "includedPRs": [
+        "213",
+        "214",
+        "215",
+        "216"
+      ],
+      "includedCommitShas": [
+        "2254e6f04bf71387e919144e6974e0220454b96c",
+        "31e48e2ce77de266de68e2967b890fb20558c7d1",
+        "da73a039c1d708da5abedbddf769127bfed74675",
+        "90fc60a9f62dad43461c9b9c342b50016815401b",
+        "89f3ef93e1fb0a87c4bc7cf3a2990af9588998ff",
+        "d55159ccd2f35f9e4c4e9147a538692049022e9a",
+        "2511dd7483e7c60086b65331a8cd61ad1948b57e",
+        "67f0855626610c82fc6cfc2db8925f1ac657f615",
+        "a63c8486ca0cc42743f8db77ae4b11d232f525f5",
+        "9c1a5918abadcba480238dca425510fcb2d14c17",
+        "12ace6f55e7356abda95b53e9f158f6466973e76",
+        "1a6233228fef413d7cf039f33722d078d17e69ae",
+        "d2cfd0dbe707d34245d68578441663d4a9cf2a42",
+        "5c75f0708f41a38d1d4e0d33f940e6e6b172c449",
+        "3201c50063e3ab75b509d1786b545d6659d2a730",
+        "ed17f34e9dac7e713099b8ec392fa798167a4aee",
+        "ccfac0c946bcc5dd0dd77a8e88d661fa8bbab587",
+        "7dfd2ce9e9dad626f3143f9a45c4ab94b40ba9c6",
+        "ef8566ac39e665e1d67af965957691afdf9faabf",
+        "1be128fff4a9d8b8f20ddd06de02729f2be5a315"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "SUCCESS"
+        ],
+        "TEST": [
+          "FAILED",
+          "SUCCESS"
+        ],
+        "PROD": [
+          "SUCCESS"
+        ]
+      },
+      "failedAttempts": 1,
+      "retries": 1,
+      "rollbacks": 0,
+      "status": "RELEASED",
+      "simulatedRecord": "true"
+    },
+    {
+      "releaseId": "REL-2026-05",
+      "buildVersion": "1.5.0",
+      "releaseCommitSha": "0b3ca0738a255d31e88d9446ca48ba7551585a98",
+      "includedPRs": [
+        "217",
+        "218",
+        "219"
+      ],
+      "includedCommitShas": [
+        "53bf54d1cdfc145893758833ae792987c1ff2ee1",
+        "74894df1d0058d1fd6bf87097bb19cba9f905ffa",
+        "38d9a79419c1232f089fb87be28321ff01186f9e",
+        "5943fce5e5bed3fb89ef3d15fddf7770034a7871",
+        "460dc47f32f3fe6a65a7a73194161ba397b75314",
+        "2f8216ec4eb37c927f1767aefda9ccee3a14da7d",
+        "e4774fae06626c8dd5da029e95eef6abd7d628fe",
+        "e52a49891111e5521f067b856f242a669eaa9bf3",
+        "d9a36c366dbb32b6a457c5c4d761fd61cc5d09cb",
+        "535f730a9def156a4740b5e7386ce7950f123459",
+        "1ec59749906efb86759c093a7db9d462c02f5724",
+        "c85b567c159a8fa182a068008ca3df63c62a75e6",
+        "5826b19ff1a2d2ab38541c3e29ee3fc541d63fbe",
+        "61b49b7c761e74e5fa990015b059a244103ff6fa",
+        "0b3ca0738a255d31e88d9446ca48ba7551585a98"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "SUCCESS"
+        ],
+        "TEST": [
+          "FAILED",
+          "SUCCESS"
+        ],
+        "PROD": []
+      },
+      "failedAttempts": 1,
+      "retries": 1,
+      "rollbacks": 0,
+      "status": "RELEASED",
+      "simulatedRecord": "true"
+    },
+    {
+      "releaseId": "REL-2026-06",
+      "buildVersion": "1.6.0",
+      "releaseCommitSha": "1ae75042b0bdb907782f50a40a68588f801a1847",
+      "includedPRs": [
+        "220",
+        "221",
+        "222"
+      ],
+      "includedCommitShas": [
+        "32883e8aae7023a45c8763fa42807dd5340bc67a",
+        "72a1cf852c6ccc046c57607ae71c2db108e0e088",
+        "4cc585e9285d558de6b51283737774394ffd28e9",
+        "ad51509254546d17c2aa51ba6661bf3f2c8ee9bc",
+        "52a1420491ae0cc8a52333b8ad3e97ce2ab9f33e",
+        "c52b65746a2f0bf98b954719615b986a6e97eb8e",
+        "31cea17aa2fa1eb92b2b4b5398600096c0962cfe",
+        "cee09e6056074ec9884fe2e2f28b2216eb152857",
+        "3a5d5cd2a1baffbf4adf5cab07fb80e598e9d0ec",
+        "9da8c9a3c0831bdc3413ae83ad701c46d7ce0a09",
+        "20a142b4ab5ead173a7f859932b3eaa089631364",
+        "e09fa4c6e67f05b066e7e165dc3f3421258415d5",
+        "02e2e908d8e361a93c7901cb3605bcd6e825debc",
+        "a1aec601879bf1d7b39b8c5ea8045832f8ffd387",
+        "1ae75042b0bdb907782f50a40a68588f801a1847"
+      ],
+      "deploymentStatuses": {
+        "DEV": [
+          "SUCCESS"
+        ],
+        "TEST": [
+          "SUCCESS"
+        ],
+        "PROD": []
+      },
+      "failedAttempts": 0,
+      "retries": 0,
+      "rollbacks": 0,
+      "status": "PARTIALLY_PROMOTED",
+      "simulatedRecord": "true"
+    }
+  ],
+  "deploymentLifecycle": [
+    {
+      "deploymentId": "DEP-30001",
+      "releaseId": "REL-2026-01",
+      "environment": "DEV",
+      "commitSha": "673342ed8a04575a6c78737aa10e4753102a17ba",
+      "startedAt": "2026-06-17T23:18:00+05:30",
+      "completedAt": "2026-06-17T23:32:00+05:30",
+      "status": "FAILED",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30002",
+      "releaseId": "REL-2026-01",
+      "environment": "DEV",
+      "commitSha": "673342ed8a04575a6c78737aa10e4753102a17ba",
+      "startedAt": "2026-06-18T05:56:00+05:30",
+      "completedAt": "2026-06-18T06:12:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 2,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30003",
+      "releaseId": "REL-2026-01",
+      "environment": "TEST",
+      "commitSha": "673342ed8a04575a6c78737aa10e4753102a17ba",
+      "startedAt": "2026-06-19T06:24:00+05:30",
+      "completedAt": "2026-06-19T06:41:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30004",
+      "releaseId": "REL-2026-01",
+      "environment": "PROD",
+      "commitSha": "673342ed8a04575a6c78737aa10e4753102a17ba",
+      "startedAt": "2026-06-21T14:53:00+05:30",
+      "completedAt": "2026-06-21T15:13:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30005",
+      "releaseId": "REL-2026-02",
+      "environment": "DEV",
+      "commitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "startedAt": "2026-06-30T00:30:00+05:30",
+      "completedAt": "2026-06-30T00:44:00+05:30",
+      "status": "FAILED",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30006",
+      "releaseId": "REL-2026-02",
+      "environment": "DEV",
+      "commitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "startedAt": "2026-06-30T07:08:00+05:30",
+      "completedAt": "2026-06-30T07:24:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 2,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30007",
+      "releaseId": "REL-2026-02",
+      "environment": "TEST",
+      "commitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "startedAt": "2026-07-01T07:36:00+05:30",
+      "completedAt": "2026-07-01T07:53:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30008",
+      "releaseId": "REL-2026-02",
+      "environment": "PROD",
+      "commitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "startedAt": "2026-07-03T16:05:00+05:30",
+      "completedAt": "2026-07-03T16:25:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30009",
+      "releaseId": "REL-2026-03",
+      "environment": "DEV",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "startedAt": "2026-07-10T15:23:00+05:30",
+      "completedAt": "2026-07-10T15:37:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30010",
+      "releaseId": "REL-2026-03",
+      "environment": "TEST",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "startedAt": "2026-07-11T15:49:00+05:30",
+      "completedAt": "2026-07-11T16:06:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30011",
+      "releaseId": "REL-2026-03",
+      "environment": "PROD",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "startedAt": "2026-07-14T00:18:00+05:30",
+      "completedAt": "2026-07-14T00:38:00+05:30",
+      "status": "FAILED",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30012",
+      "releaseId": "REL-2026-03",
+      "environment": "PROD",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "startedAt": "2026-07-14T07:02:00+05:30",
+      "completedAt": "2026-07-14T07:24:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 2,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30013",
+      "releaseId": "REL-2026-03",
+      "environment": "PROD",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "startedAt": "2026-07-14T10:24:00+05:30",
+      "completedAt": "2026-07-14T10:35:00+05:30",
+      "status": "ROLLED_BACK",
+      "attempt": 1,
+      "kind": "ROLLBACK"
+    },
+    {
+      "deploymentId": "DEP-30014",
+      "releaseId": "REL-2026-04",
+      "environment": "DEV",
+      "commitSha": "1be128fff4a9d8b8f20ddd06de02729f2be5a315",
+      "startedAt": "2026-07-25T21:28:00+05:30",
+      "completedAt": "2026-07-25T21:42:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30015",
+      "releaseId": "REL-2026-04",
+      "environment": "TEST",
+      "commitSha": "1be128fff4a9d8b8f20ddd06de02729f2be5a315",
+      "startedAt": "2026-07-26T21:54:00+05:30",
+      "completedAt": "2026-07-26T22:11:00+05:30",
+      "status": "FAILED",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30016",
+      "releaseId": "REL-2026-04",
+      "environment": "TEST",
+      "commitSha": "1be128fff4a9d8b8f20ddd06de02729f2be5a315",
+      "startedAt": "2026-07-27T04:35:00+05:30",
+      "completedAt": "2026-07-27T04:54:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 2,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30017",
+      "releaseId": "REL-2026-04",
+      "environment": "PROD",
+      "commitSha": "1be128fff4a9d8b8f20ddd06de02729f2be5a315",
+      "startedAt": "2026-07-29T13:06:00+05:30",
+      "completedAt": "2026-07-29T13:26:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30018",
+      "releaseId": "REL-2026-05",
+      "environment": "DEV",
+      "commitSha": "0b3ca0738a255d31e88d9446ca48ba7551585a98",
+      "startedAt": "2026-08-03T00:30:00+05:30",
+      "completedAt": "2026-08-03T00:44:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30019",
+      "releaseId": "REL-2026-05",
+      "environment": "TEST",
+      "commitSha": "0b3ca0738a255d31e88d9446ca48ba7551585a98",
+      "startedAt": "2026-08-04T00:56:00+05:30",
+      "completedAt": "2026-08-04T01:13:00+05:30",
+      "status": "FAILED",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30020",
+      "releaseId": "REL-2026-05",
+      "environment": "TEST",
+      "commitSha": "0b3ca0738a255d31e88d9446ca48ba7551585a98",
+      "startedAt": "2026-08-04T07:37:00+05:30",
+      "completedAt": "2026-08-04T07:56:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 2,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30021",
+      "releaseId": "REL-2026-06",
+      "environment": "DEV",
+      "commitSha": "1ae75042b0bdb907782f50a40a68588f801a1847",
+      "startedAt": "2026-08-10T21:19:00+05:30",
+      "completedAt": "2026-08-10T21:33:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    },
+    {
+      "deploymentId": "DEP-30022",
+      "releaseId": "REL-2026-06",
+      "environment": "TEST",
+      "commitSha": "1ae75042b0bdb907782f50a40a68588f801a1847",
+      "startedAt": "2026-08-11T21:45:00+05:30",
+      "completedAt": "2026-08-11T22:02:00+05:30",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "kind": "PROMOTION"
+    }
+  ],
+  "deploymentFailures": [
+    {
+      "failureId": "FAIL-001",
+      "workflowId": "RUN-10004",
+      "workflow": "Deploy to DEV",
+      "job": "dev-deployment",
+      "timestamp": "2026-06-17T23:32:00+05:30",
+      "deploymentId": "DEP-30001",
+      "releaseId": "REL-2026-01",
+      "reason": "Deployment timed out while waiting for the rollout to become available.",
+      "commitSha": "a6d3acc9b72aa52ce301e54ff2e84e3fada0edea",
+      "storyId": "STORY-308",
+      "featureName": "Rating API",
+      "confidence": "SUSPECTED",
+      "suggestedFix": "Inspect rollout events, readiness probes and deployment timeout configuration before retrying.",
+      "evidence": "Deployment DEP-30001 recorded status FAILED; workflow RUN-10004 conclusion=failure; simulated event log contains the matching error.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-002",
+      "workflowId": "RUN-10009",
+      "workflow": "Unit Tests",
+      "job": "unit-tests",
+      "timestamp": "2026-06-29T21:04:00+05:30",
+      "deploymentId": null,
+      "releaseId": "REL-2026-02",
+      "reason": "npm dependency resolution found an incompatible peer range in the lockfile.",
+      "commitSha": "4ac83bfc64db1518097de3fa7782a98dec0b9fea",
+      "storyId": "STORY-306",
+      "featureName": "Rating Configuration",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Align the declared dependency range, regenerate package-lock.json and rerun the clean install.",
+      "evidence": "Job Unit Tests ended with conclusion=failure; captured assertion/resolver output in this simulated log.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-003",
+      "workflowId": "RUN-10011",
+      "workflow": "Deploy to DEV",
+      "job": "dev-deployment",
+      "timestamp": "2026-06-30T00:44:00+05:30",
+      "deploymentId": "DEP-30005",
+      "releaseId": "REL-2026-02",
+      "reason": "Deployment timed out while waiting for the rollout to become available.",
+      "commitSha": "085b6bc46bedb197ac802f816ac51c01594983dd",
+      "storyId": "STORY-312",
+      "featureName": "Policy Validation",
+      "confidence": "SUSPECTED",
+      "suggestedFix": "Inspect rollout events, readiness probes and deployment timeout configuration before retrying.",
+      "evidence": "Deployment DEP-30005 recorded status FAILED; workflow RUN-10011 conclusion=failure; simulated event log contains the matching error.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-004",
+      "workflowId": "RUN-10020",
+      "workflow": "Deploy to PROD",
+      "job": "prod-deployment",
+      "timestamp": "2026-07-14T00:38:00+05:30",
+      "deploymentId": "DEP-30011",
+      "releaseId": "REL-2026-03",
+      "reason": "Environment promotion failed its readiness gate.",
+      "commitSha": "0ddf600e65a64985416621beeaf9174a613789bb",
+      "storyId": "STORY-312",
+      "featureName": "Policy Validation",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Add the required RATING_REGION secret and validate the production environment contract before retrying.",
+      "evidence": "Deployment DEP-30011 recorded status FAILED; workflow RUN-10020 conclusion=failure; simulated event log contains the matching error.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-005",
+      "workflowId": "RUN-10022",
+      "workflow": "Rollback PROD",
+      "job": "prod-rollback",
+      "timestamp": "2026-07-14T10:35:00+05:30",
+      "deploymentId": "DEP-30013",
+      "releaseId": "REL-2026-03",
+      "reason": "Production rollback executed; rollback event is confirmed, initiating signal is recorded as the stated guardrail.",
+      "commitSha": "b1006a829d5a37fea5786dfb2862f44cf3592797",
+      "storyId": "STORY-312",
+      "featureName": "Policy Validation",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Keep the prior stable release active, inspect quote error telemetry and redeploy only after regression and smoke checks pass.",
+      "evidence": "Rollback deployment DEP-30013 references affected release REL-2026-03 and prior deployment id DEP-30012.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-006",
+      "workflowId": "RUN-10027",
+      "workflow": "Deploy to TEST",
+      "job": "test-deployment",
+      "timestamp": "2026-07-26T22:11:00+05:30",
+      "deploymentId": "DEP-30015",
+      "releaseId": "REL-2026-04",
+      "reason": "Environment promotion failed its readiness gate.",
+      "commitSha": "67f0855626610c82fc6cfc2db8925f1ac657f615",
+      "storyId": "STORY-316",
+      "featureName": "Policy Reporting",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Check container health endpoint, service dependency readiness and test-environment configuration.",
+      "evidence": "Deployment DEP-30015 recorded status FAILED; workflow RUN-10027 conclusion=failure; simulated event log contains the matching error.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-007",
+      "workflowId": "RUN-10032",
+      "workflow": "Integration Tests",
+      "job": "integration-tests",
+      "timestamp": "2026-08-02T21:43:00+05:30",
+      "deploymentId": null,
+      "releaseId": "REL-2026-05",
+      "reason": "Expected discount 15%, received 20%.",
+      "commitSha": "2f8216ec4eb37c927f1767aefda9ccee3a14da7d",
+      "storyId": "STORY-318",
+      "featureName": "Discount Rules Engine",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Review discount calculation precedence and add a regression test for the approved cap.",
+      "evidence": "Job Integration Tests ended with conclusion=failure; captured assertion/resolver output in this simulated log.",
+      "simulatedRecord": "true"
+    },
+    {
+      "failureId": "FAIL-008",
+      "workflowId": "RUN-10034",
+      "workflow": "Deploy to TEST",
+      "job": "test-deployment",
+      "timestamp": "2026-08-04T01:13:00+05:30",
+      "deploymentId": "DEP-30019",
+      "releaseId": "REL-2026-05",
+      "reason": "Expected discount 15%, received 20%.",
+      "commitSha": "2f8216ec4eb37c927f1767aefda9ccee3a14da7d",
+      "storyId": "STORY-318",
+      "featureName": "Discount Rules Engine",
+      "confidence": "CONFIRMED",
+      "suggestedFix": "Check container health endpoint, service dependency readiness and test-environment configuration.",
+      "evidence": "Deployment DEP-30019 recorded status FAILED; workflow RUN-10034 conclusion=failure; simulated event log contains the matching error.",
+      "simulatedRecord": "true"
+    }
+  ],
+  "evidenceFeed": [
+    {
+      "timestamp": "2026-08-12T09:00:00+05:30",
+      "source": "Jira blocker",
+      "reference": "BLK-003",
+      "storyId": "STORY-319",
+      "summary": "Regional exception matrix depends on STORY-315 effective-dated configuration."
+    },
+    {
+      "timestamp": "2026-08-04T01:13:00+05:30",
+      "source": "Deployment simulation",
+      "reference": "DEP-30019",
+      "storyId": null,
+      "summary": "TEST deployment failed for REL-2026-05"
+    },
+    {
+      "timestamp": "2026-08-03T10:00:00+05:30",
+      "source": "Jira blocker",
+      "reference": "BLK-001",
+      "storyId": "STORY-315",
+      "summary": "Approved effective-dated regional rate table has not been supplied by actuarial operations."
+    },
+    {
+      "timestamp": "2026-07-30T09:00:00+05:30",
+      "source": "Jira scope change",
+      "reference": "SCOPE-003",
+      "storyId": "STORY-318",
+      "summary": "Discount must be applied to the adjusted premium after risk and approved adjustment factors; final premium cannot be negative."
+    },
+    {
+      "timestamp": "2026-07-26T22:11:00+05:30",
+      "source": "Deployment simulation",
+      "reference": "DEP-30015",
+      "storyId": null,
+      "summary": "TEST deployment failed for REL-2026-04"
+    },
+    {
+      "timestamp": "2026-07-22T13:00:00+05:30",
+      "source": "Jira blocker",
+      "reference": "BLK-004",
+      "storyId": "STORY-318",
+      "summary": "Discount precedence regression reopened after integration test mismatch."
+    },
+    {
+      "timestamp": "2026-07-14T00:38:00+05:30",
+      "source": "Deployment simulation",
+      "reference": "DEP-30011",
+      "storyId": null,
+      "summary": "PROD deployment failed for REL-2026-03"
+    },
+    {
+      "timestamp": "2026-07-06T11:00:00+05:30",
+      "source": "Jira scope change",
+      "reference": "SCOPE-002",
+      "storyId": "STORY-312",
+      "summary": "Add an explicit declaration requirement for commercial policies above the elevated coverage threshold."
+    },
+    {
+      "timestamp": "2026-07-01T10:00:00+05:30",
+      "source": "Jira scope change",
+      "reference": "SCOPE-001",
+      "storyId": "STORY-311",
+      "summary": "Clarified that the commercial discount cap is 10% and cannot be combined with loyalty discounts to exceed the cap."
+    },
+    {
+      "timestamp": "2026-06-30T00:44:00+05:30",
+      "source": "Deployment simulation",
+      "reference": "DEP-30005",
+      "storyId": null,
+      "summary": "DEV deployment failed for REL-2026-02"
+    },
+    {
+      "timestamp": "2026-06-17T23:32:00+05:30",
+      "source": "Deployment simulation",
+      "reference": "DEP-30001",
+      "storyId": null,
+      "summary": "DEV deployment failed for REL-2026-01"
+    }
+  ],
+  "aiSummary": {
+    "headline": "Delivery is behind the planned epic date, with unresolved configuration, discount regression and review dependencies.",
+    "keyFindings": [
+      "14 of 23 stories are Done; 9 remain incomplete.",
+      "The highest-impact open items include effective-dated rate configuration and discount precedence regression.",
+      "Offline simulated workflow history includes failed attempts, retries and one production rollback.",
+      "Feature grouping is inferred from Jira language, commit messages and code modules; the ground-truth validation map is not an agent input."
+    ],
+    "numericMethod": "All numeric metrics and forecasts are calculated by deterministic formulas in calculation_rules.csv."
+  },
+  "recommendations": [
+    {
+      "priority": "High",
+      "action": "Resolve STORY-318 discount precedence regression",
+      "evidence": "TEST integration failure: expected discount 15%, received 20%; related commit and simulated workflow log are linked.",
+      "owner": "Discount Rules Engine contributors"
+    },
+    {
+      "priority": "High",
+      "action": "Obtain the approved effective-dated rate table",
+      "evidence": "Open blocker BLK-001 blocks STORY-315 and downstream regional validation.",
+      "owner": "Underwriting Product Owner"
+    },
+    {
+      "priority": "Medium",
+      "action": "Reduce PR review queue time",
+      "evidence": "Average first-review lag is 14.12 hours; review timestamps are recorded in simulated PR data.",
+      "owner": "Engineering leads"
+    }
+  ]
+}

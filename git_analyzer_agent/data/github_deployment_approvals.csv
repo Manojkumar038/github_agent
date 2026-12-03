@@ -1,0 +1,5 @@
+approval_id,release_id,environment,requested_at,decided_at,approver,decision,comment,source_status
+APR-REL-2026-01-PROD,REL-2026-01,PROD,2026-06-21T06:41:00+05:30,2026-06-21T14:41:00+05:30,Ethan Brooks,APPROVED,Production change window approved after release evidence review.,actual
+APR-REL-2026-02-PROD,REL-2026-02,PROD,2026-07-03T07:53:00+05:30,2026-07-03T15:53:00+05:30,Priya Shah,APPROVED,Production change window approved after release evidence review.,actual
+APR-REL-2026-03-PROD,REL-2026-03,PROD,2026-07-13T16:06:00+05:30,2026-07-14T00:06:00+05:30,Maya Chen,APPROVED,Production change window approved after release evidence review.,actual
+APR-REL-2026-04-PROD,REL-2026-04,PROD,2026-07-29T04:54:00+05:30,2026-07-29T12:54:00+05:30,Ravi Narayan,APPROVED,Production change window approved after release evidence review.,actual

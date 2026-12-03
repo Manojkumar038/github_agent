@@ -693,6 +693,10 @@
           "recommendation": {
             "type": "string"
           },
+          "feature_id": {
+            "type": "string",
+            "description": "Exact local Jira feature identifier when this insight is feature-scoped."
+          },
           "evidence_refs": {
             "type": "array",
             "items": {
@@ -777,6 +781,7 @@
           "enum": [
             "jira_api",
             "github_api",
+            "local_dataset",
             "synthetic_fixture",
             "derived"
           ]
@@ -922,9 +927,22 @@
           "enum": [
             "jira_api",
             "github_api",
+            "local_dataset",
             "synthetic_fixture",
             "derived"
           ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Exact source summary, such as a Git commit message; do not paraphrase when the exact text is available."
+        },
+        "occurred_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Source event timestamp when available."
         },
         "event_reality": {
           "type": "string",
@@ -993,7 +1011,7 @@
         },
         "by_source": {
           "type": "array",
-          "description": "Keep actual platform evidence and synthetic fixture evidence in separate rows. Do not combine their counts into one total.",
+          "description": "Keep local dataset evidence and runtime API evidence in separate rows. Do not combine their counts into one source total.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -1013,6 +1031,7 @@
                 "enum": [
                   "jira_api",
                   "github_api",
+                  "local_dataset",
                   "synthetic_fixture",
                   "derived"
                 ]
