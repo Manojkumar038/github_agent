@@ -1229,7 +1229,7 @@
     const table = document.createElement("table");
     table.className = "story-table";
     const columns = [
-      ["Story", "story"], ["Status", "status"], ["Commits", "commits"],
+      ["Story", "story"], ["Status", "status"], ["Age alert", "age_alert"], ["Commits", "commits"],
       ["Churn", "churn"], ["PR Lag", "pr_lag"], ["Delay", "delay"],
       ["AI Reason", "reason"], ["Sprint", "sprint"], ["Cycle time", "cycle"],
     ];
@@ -1238,12 +1238,19 @@
     columns.forEach(([label]) => headerRow.append(node("th", "", label)));
     head.append(headerRow);
     const body = document.createElement("tbody");
+    const now = Date.now();
     stories.forEach((story) => {
       const directTrace = traceability.find((record) => record.story_key === story.story_id);
       const storyInsight = insights.find((insight) => JSON.stringify(insight).includes(story.story_id));
+      const progressStartedAt = Date.parse(story.development_start_at || "");
+      const openForMoreThanTenDays =
+        String(story.story_status).trim().toLowerCase() === "in progress"
+        && Number.isFinite(progressStartedAt)
+        && now - progressStartedAt > 10 * 24 * 60 * 60 * 1000;
       const values = {
         story: `${story.story_id} · ${story.story_title}`,
         status: story.story_status,
+        age_alert: "",
         commits: directTrace ? directTrace.commit_count : "—",
         churn: "—",
         pr_lag: directTrace?.pull_request_count ? "Unavailable" : "—",
@@ -1254,8 +1261,33 @@
       };
       const row = document.createElement("tr");
       columns.forEach(([, key], index) => {
-        const cell = node("td", key === "story" ? "story-name" : "");
-        cell.textContent = formatValue(values[key]);
+        const cell = node("td", key === "story" ? "story-name" : key === "age_alert" ? "story-age-cell" : "");
+        if (key === "age_alert" && openForMoreThanTenDays) {
+          const button = node("button", "story-age-flag", "⚑");
+          button.type = "button";
+          button.setAttribute("aria-label", `${story.story_id} is open for more than 10 days`);
+          button.setAttribute("aria-expanded", "false");
+          const startedDate = new Intl.DateTimeFormat(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          }).format(new Date(progressStartedAt));
+          const message = node(
+            "span",
+            "story-age-message",
+            `In progress since ${startedDate}; open for more than 10 days.`,
+          );
+          message.hidden = true;
+          message.setAttribute("role", "status");
+          button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+            button.setAttribute("aria-expanded", String(!expanded));
+            message.hidden = expanded;
+          });
+          cell.append(button, message);
+        } else {
+          cell.textContent = formatValue(values[key]);
+        }
         if (key === "status") {
           cell.className = `story-status status-${String(story.story_status).toLowerCase().replaceAll(" ", "-")}`;
         }

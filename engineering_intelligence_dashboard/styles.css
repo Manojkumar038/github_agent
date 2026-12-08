@@ -506,6 +506,10 @@ body.report-loaded {
 .story-status.status-blocked { color: #ff7587 !important; }
 .story-status.status-done { color: #31c89c !important; }
 .story-status.status-in-review, .story-status.status-reopened { color: #ffc958 !important; }
+.story-age-cell { min-width: 76px !important; }
+.story-age-flag { display: inline-grid; width: 23px; height: 23px; place-items: center; padding: 0; border: 1px solid #735b28; border-radius: 5px; background: #302713; color: #ffd15a; font-size: 15px; line-height: 1; cursor: pointer; }
+.story-age-flag:hover, .story-age-flag:focus-visible { border-color: #ffd15a; outline: 2px solid rgb(255 209 90 / 30%); outline-offset: 1px; }
+.story-age-message { display: block; min-width: 150px; margin-top: 5px; padding: 5px 7px; border: 1px solid #735b28; border-radius: 5px; background: #302713; color: #ffe39a; font-size: 8px; line-height: 1.4; }
 .recommendation-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .recommendation-item { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 7px; color: #c0d0e7; font-size: 9px; line-height: 1.45; }
 .recommendation-number { display: grid; width: 17px; height: 17px; place-items: center; border-radius: 5px; background: #14294d; color: #85afff; font-size: 8px; font-weight: 800; }
